@@ -1,0 +1,8 @@
+Project: PrayerMode_v1
+Status: שוחזר (עם 3 עריכות שלא הוחלו)
+Last chat: 2026-07-06 | chats: 118(07-06), 119(07-06), 120(07-06), 121(07-06)
+Files: 21 | unapplied edits: 3
+Chat titles: אפליקציית מצב תפילה עם SMS אוטומטי | Android Gradle plugin version incompatib | הגדרת פרויקט APK להתקנה בטלפון | התקנת APK וטיזמון מצבי התפילה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-06:PrayerMode.zip, 2026-07-06:PrayerMode.zip, 2026-07-06:PrayerMode_installable.zip, 2026-07-06:1783445452720_זהזחיה.zip
+Last ZIP/APK you uploaded: 2026-07-06:PrayerMode (3).zip, 2026-07-06:זהזחיה.zip, 2026-07-06:PrayerMode_installable (2).zip
+Files with unapplied edits: PrefsHelper.java x2, activity_main.xml x1

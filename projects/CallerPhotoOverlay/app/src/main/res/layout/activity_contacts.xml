@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- שדה חיפוש -->
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="חיפוש איש קשר..."
+        android:textColorHint="#666688"
+        android:textColor="#ffffff"
+        android:background="#16213e"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
+        android:singleLine="true"/>
+
+    <!-- הוראות ניווט -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="↓ לרשימה  |  אישור = בחר תמונה  |  ↑ מהשורה הראשונה = חזור לחיפוש"
+        android:textColor="#666688"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:padding="6dp"
+        android:background="#0f0f1e"/>
+
+    <!-- רשימת אנשי קשר -->
+    <ListView
+        android:id="@+id/list_contacts"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#2a2a4a"
+        android:dividerHeight="1dp"
+        android:listSelector="@drawable/list_selector"
+        android:focusable="true"
+        android:focusableInTouchMode="true"/>
+
+</LinearLayout>

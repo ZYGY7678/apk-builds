@@ -1,0 +1,170 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 113 (2026-07-02) | BluePrank_extracted/BluePrank/app/src/main/java/com/example/blueprank/MainActivity.java
+--- OLD ---
+    private void runConsoleSequence(String targetName) {
+        String[] lines = new String[]{
+                "מתחיל גישה מרחוק אל " + targetName + " ...",
+                "סורק פורטים פתוחים...",
+                "עוקף אבטחה... 17%",
+                "עוקף אבטחה... 42%",
+                "עוקף אבטחה... 68%",
+                "עוקף אבטחה... 91%",
+                "גישה אושרה!",
+                "טוען רשימת קבצים...",
+                "נמצאו 214 קבצים",
+                "מוחק נתונים...",
+                "מתקין תוסף 'וירוס_בדיחה.apk'...",
+                "חוסם את מסך המכשיר...",
+                "שולח פקודת השבתה...",
+                "הפעולה הושלמה בהצלחה 😈"
+        };
+
+        long delay = 300;
+        for (final String line : lines) {
+            delay += 550;
+            postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    appendConsoleLine(line);
+                }
+            }, delay);
+        }
+
+        postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                startCountdown();
+            }
+        }, delay + 300);
+    }
+--- NEW ---
+    private void runConsoleSequence(String targetName) {
+        String[] lines = new String[]{
+                "👻 מתחיל גישה מרחוק אל " + targetName + " ...",
+                "🕵️ סורק פורטים פתוחים...",
+                "🔓 עוקף אבטחה... 17%",
+                "🔓 עוקף אבטחה... 42%",
+                "🔓 עוקף אבטחה... 68%",
+                "🔓 עוקף אבטחה... 91%",
+                "☠️ גישה אושרה!",
+                "📂 טוען רשימת קבצים...",
+                "📁 נמצאו 214 קבצים",
+                "🗑️ מוחק נתונים...",
+                "🦠 מתקין תוסף 'וירוס_בדיחה.apk'...",
+                "🔒 חוסם את מסך המכשיר...",
+                "💀 שולח פקודת השבתה...",
+                "😈 הפעולה הושלמה בהצלחה"
+        };
+
+        long delay = 500;
+        for (final String line : lines) {
+            delay += 4200;
+            postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    appendConsoleLine(line);
+                }
+            }, delay);
+        }
+
+        postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                startCountdown();
+            }
+        }, delay + 500);
+    }
+
+### chat 113 (2026-07-02) | BluePrank_extracted/BluePrank/app/src/main/java/com/example/blueprank/MainActivity.java
+--- OLD ---
+                "🦠 מתקין תוסף 'וירוס_בדיחה.apk'...",
+--- NEW ---
+                "🦠 מתקין תוסף 'וירוס_קטלני.apk'...",
+
+### chat 113 (2026-07-02) | BluePrank_extracted/BluePrank/app/src/main/java/com/example/blueprank/MainActivity.java
+--- OLD ---
+    private EditText targetNameInput;
+    private Button startButton;
+    private Button resetButton;
+    private ScrollView consoleScroll;
+    private TextView consoleText;
+    private TextView timerText;
+
+    private static final long COUNTDOWN_MILLIS = 5 * 60 * 1000;
+    private android.os.CountDownTimer countDownTimer;
+--- NEW ---
+    private EditText targetNameInput;
+    private Button startButton;
+    private Button resetButton;
+    private Button optionsButton;
+    private ScrollView consoleScroll;
+    private TextView consoleText;
+    private TextView timerText;
+
+    private final String[] durationLabels = {"1 דקה", "2 דקות", "5 דקות", "10 דקות", "30 דקות"};
+    private final long[] durationMillis = {60_000L, 120_000L, 300_000L, 600_000L, 1_800_000L};
+    private long selectedDurationMillis = 300_000L;
+    private android.os.CountDownTimer countDownTimer;
+
+### chat 113 (2026-07-02) | BluePrank_extracted/BluePrank/app/src/main/java/com/example/blueprank/MainActivity.java
+--- OLD ---
+        consoleScroll = findViewById(R.id.consoleScroll);
+        consoleText = findViewById(R.id.consoleText);
+        timerText = findViewById(R.id.timerText);
+
+        startButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startPrank();
+            }
+        });
+
+        resetButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetPrank();
+            }
+        });
+    }
+--- NEW ---
+        consoleScroll = findViewById(R.id.consoleScroll);
+        consoleText = findViewById(R.id.consoleText);
+        timerText = findViewById(R.id.timerText);
+        optionsButton = findViewById(R.id.optionsButton);
+
+        startButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startPrank();
+            }
+        });
+
+        resetButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetPrank();
+            }
+        });
+
+        optionsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showOptionsDialog();
+            }
+        });
+    }
+
+    private void showOptionsDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("כמה זמן למתוח?")
+                .setItems(durationLabels, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        selectedDurationMillis = durationMillis[which];
+                        dialog.dismiss();
+                    }
+                })
+                .show();
+    }
+

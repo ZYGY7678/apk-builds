@@ -1,0 +1,87 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 81 (2026-06-18) | sms_app/Simple-SMS-Messenger-master/app/src/main/kotlin/com/simplemobiletools/smsmessenger/adapters/ThreadAdapter.kt
+--- OLD ---
+            threadMessageSenderPhoto.beVisible()
+            threadMessageSenderPhoto.setOnClickListener {
+                val contact = message.getSender()!!
+                activity.getContactFromAddress(contact.phoneNumbers.first().normalizedNumber) {
+                    if (it != null) {
+                        activity.startContactDetailsIntent(it)
+                    }
+                }
+            }
+--- NEW ---
+            threadMessageSenderPhoto.beVisible()
+            threadMessageSenderPhoto.setOnClickListener {
+                val contact = message.getSender()
+                val phoneNumber = contact?.phoneNumbers?.firstOrNull()?.normalizedNumber
+                if (phoneNumber != null) {
+                    activity.getContactFromAddress(phoneNumber) {
+                        if (it != null) {
+                            activity.startContactDetailsIntent(it)
+                        }
+                    }
+                }
+            }
+
+### chat 81 (2026-06-18) | sms_app/Simple-SMS-Messenger-master/app/src/main/kotlin/com/simplemobiletools/smsmessenger/extensions/Context.kt
+--- OLD ---
+        val partId = cursor.getLongValue(Mms._ID)
+        val mimetype = cursor.getStringValue(Mms.Part.CONTENT_TYPE)
+        if (mimetype == "text/plain") {
+--- NEW ---
+        val partId = cursor.getLongValue(Mms._ID)
+        val mimetype = cursor.getStringValue(Mms.Part.CONTENT_TYPE) ?: ""
+        if (mimetype == "text/plain") {
+
+### chat 81 (2026-06-18) | sms_app/Simple-SMS-Messenger-master/gradle/libs.versions.toml
+--- OLD ---
+simple-commons = "b72ded2a75"
+--- NEW ---
+simple-commons = "37078b151c41bec912b9c9b34f33500775f63814"
+
+### chat 81 (2026-06-18) | sms_app/Simple-SMS-Messenger-master/app/build.gradle.kts
+--- OLD ---
+dependencies {
+    implementation(libs.simple.mobile.tools.commons)
+    implementation(libs.eventbus)
+    implementation(libs.indicator.fast.scroll)
+    implementation(libs.android.smsmms)
+    implementation(libs.shortcut.badger)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.ez.vcard)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.bundles.room)
+    ksp(libs.androidx.room.compiler)
+}
+--- NEW ---
+dependencies {
+    implementation(libs.simple.mobile.tools.commons)
+    implementation(libs.eventbus)
+    implementation(libs.indicator.fast.scroll)
+    implementation(libs.android.smsmms)
+    implementation(libs.shortcut.badger)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.ez.vcard)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.bundles.room)
+    ksp(libs.androidx.room.compiler)
+
+    constraints {
+        implementation("com.github.duolingo:rtl-viewpager:v2.0.0") {
+            because("the commit hash pulled in transitively by Simple-Commons fails to resolve on JitPack; pinning to the latest tagged release instead")
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force("com.github.duolingo:rtl-viewpager:v2.0.0")
+    }
+}
+

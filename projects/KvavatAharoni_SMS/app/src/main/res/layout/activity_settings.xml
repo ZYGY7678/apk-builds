@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <android.support.design.widget.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:titleTextColor="@android:color/white"/>
+
+    </android.support.design.widget.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- User Name -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/user_name" android:textStyle="bold" android:textSize="14sp"
+                android:layout_marginTop="8dp"/>
+            <EditText android:id="@+id/etUserName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="text"
+                android:focusable="true" android:layoutDirection="rtl"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Dark Mode -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/dark_mode" android:textSize="14sp"/>
+                <android.support.v7.widget.SwitchCompat android:id="@+id/switchDarkMode"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:focusable="true"/>
+            </LinearLayout>
+
+            <!-- Font Size -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/font_size" android:textStyle="bold" android:textSize="14sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+                <SeekBar android:id="@+id/seekFontSize" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:max="18" android:focusable="true"/>
+                <TextView android:id="@+id/tvFontSizeValue" android:layout_width="50dp"
+                    android:layout_height="wrap_content" android:textSize="14sp"
+                    android:gravity="center" android:text="14sp"/>
+            </LinearLayout>
+
+            <!-- Font Type -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/font_type" android:textStyle="bold" android:textSize="14sp"/>
+            <Spinner android:id="@+id/spinnerFontType" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:focusable="true"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Font Color -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/font_color" android:textStyle="bold" android:textSize="14sp"/>
+            <Button android:id="@+id/btnFontColor" android:layout_width="match_parent"
+                android:layout_height="48dp" android:text="@string/font_color"
+                android:focusable="true" android:layout_marginBottom="8dp"/>
+
+            <!-- BG Color -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/bg_color" android:textStyle="bold" android:textSize="14sp"/>
+            <Button android:id="@+id/btnBgColor" android:layout_width="match_parent"
+                android:layout_height="48dp" android:text="@string/bg_color"
+                android:focusable="true" android:layout_marginBottom="16dp"/>
+
+            <!-- Send Sound -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/send_sound" android:textStyle="bold" android:textSize="14sp"/>
+            <Button android:id="@+id/btnSendSound" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/send_sound"
+                android:focusable="true" android:layout_marginBottom="8dp"/>
+
+            <!-- Recv Sound -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/recv_sound" android:textStyle="bold" android:textSize="14sp"/>
+            <Button android:id="@+id/btnRecvSound" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/recv_sound"
+                android:focusable="true" android:layout_marginBottom="24dp"/>
+
+            <!-- Save -->
+            <Button android:id="@+id/btnSave" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/save"
+                android:focusable="true" android:textColor="@android:color/white"
+                android:background="?attr/colorAccent" android:layout_marginBottom="24dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

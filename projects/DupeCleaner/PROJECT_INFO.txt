@@ -1,0 +1,8 @@
+Project: DupeCleaner
+Status: חלקי
+Last chat: 2026-07-28 | chats: 170(07-27), 171(07-28)
+Files: 23 | unapplied edits: 5
+Chat titles: מהירות לפני שנגמרו הטוקנים | Android resource linking failed - missin
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-27:DupeCleaner.zip, 2026-07-28:DupeCleaner_fixed.zip
+Last ZIP/APK you uploaded: 2026-07-28:DupeCleaner_fixed (1).zip
+Files with unapplied edits: FileScanner.java x2, styles.xml x1, build.gradle x1, MainActivity.java x1

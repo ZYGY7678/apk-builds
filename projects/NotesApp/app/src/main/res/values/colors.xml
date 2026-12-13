@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2C3E50</color>
+    <color name="colorPrimaryDark">#1A252F</color>
+    <color name="colorAccent">#F39C12</color>
+
+    <color name="background">#F5F5F5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="divider">#CCCCCC</color>
+
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#555555</color>
+    <color name="text_hint">#999999</color>
+
+    <!-- Note card colors - soft pastels -->
+    <color name="note_color_0">#FFFDE7</color>
+    <color name="note_color_1">#E8F5E9</color>
+    <color name="note_color_2">#E3F2FD</color>
+    <color name="note_color_3">#FCE4EC</color>
+    <color name="note_color_4">#F3E5F5</color>
+</resources>

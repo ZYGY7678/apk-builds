@@ -1,0 +1,60 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 34 (2026-05-30) | SmsGroups/build.gradle
+--- OLD ---
+    id 'com.android.application' version '8.1.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+--- NEW ---
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+
+### chat 34 (2026-05-30) | SmsGroups/build.gradle
+--- OLD ---
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+}
+--- NEW ---
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+    id 'org.jetbrains.kotlin.kapt' version '1.9.0' apply false
+}
+
+### chat 34 (2026-05-30) | SmsGroups/build.gradle
+--- OLD ---
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+    id 'org.jetbrains.kotlin.kapt' version '1.9.0' apply false
+}
+--- NEW ---
+plugins {
+    id 'com.android.application' version '7.4.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.8.0' apply false
+}
+
+### chat 34 (2026-05-30) | SmsGroups/build.gradle
+--- OLD ---
+plugins {
+    id 'com.android.application' version '7.4.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.8.0' apply false
+}
+--- NEW ---
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+}
+
+### chat 34 (2026-05-30) | SmsGroups/build.gradle
+--- OLD ---
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.0' apply false
+}
+--- NEW ---
+plugins {
+    id 'com.android.application' version '8.7.0' apply false
+    id 'org.jetbrains.kotlin.android' version '2.0.0' apply false
+}
+

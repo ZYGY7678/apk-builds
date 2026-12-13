@@ -1,0 +1,92 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 146 (2026-07-15) | work/VideoWallpaper/app/src/main/java/com/hayakeypad/videowallpaper/SettingsActivity.java
+--- OLD ---
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.setType("video/*");
+                try {
+--- NEW ---
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_MIME_TYPES,
+                        new String[]{"video/*", "image/gif"});
+                try {
+
+### chat 146 (2026-07-15) | work/VideoWallpaper/app/src/main/java/com/hayakeypad/videowallpaper/SettingsActivity.java
+--- OLD ---
+        btnApply.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+                intent.putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                        new ComponentName(SettingsActivity.this, VideoWallpaperService.class));
+                try {
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(SettingsActivity.this,
+                            "לא ניתן לפתוח את בורר הרקעים במכשיר זה",
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+--- NEW ---
+        btnApply.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                applyLiveWallpaper();
+            }
+        });
+
+### chat 146 (2026-07-15) | work/VideoWallpaper/app/src/main/java/com/hayakeypad/videowallpaper/SettingsActivity.java
+--- OLD ---
+        String[] projection = {MediaStore.Video.Media.DATA};
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, projection, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DATA);
+                return cursor.getString(idx);
+--- NEW ---
+        // MediaColumns.DATA is the base column shared by both
+        // Video.Media and Images.Media, so this resolves video *and* gif uris.
+        String[] projection = {MediaStore.MediaColumns.DATA};
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, projection, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA);
+                return cursor.getString(idx);
+
+### chat 146 (2026-07-15) | work/VideoWallpaper/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="choose_video">בחר קובץ וידאו</string>
+    <string name="save">שמור</string>
+    <string name="apply_wallpaper">הגדר כרקע</string>
+    <string name="path_hint">נתיב לקובץ הווידאו (mp4)</string>
+--- NEW ---
+    <string name="choose_video">בחר קובץ וידאו או GIF</string>
+    <string name="save">שמור</string>
+    <string name="apply_wallpaper">הגדר כרקע</string>
+    <string name="path_hint">נתיב לקובץ וידאו (mp4) או GIF</string>
+
+### chat 146 (2026-07-15) | work/VideoWallpaper/app/src/main/java/com/hayakeypad/videowallpaper/VideoWallpaperService.java
+--- OLD ---
+            isGif = isGifPath(path);
+            if (isGif) {
+                loadGif(path);
+                if (movie != null && visible && surfaceReady) {
+                    movieStartTime = 0;
+                    gifHandler.post(gifRunnable);
+                }
+            } else {
+--- NEW ---
+            isGif = isGifPath(path);
+            if (isGif) {
+                loadGif(path);
+                if (movie != null && surfaceReady) {
+                    movieStartTime = 0;
+                    gifHandler.removeCallbacks(gifRunnable);
+                    gifHandler.post(gifRunnable);
+                }
+            } else {
+

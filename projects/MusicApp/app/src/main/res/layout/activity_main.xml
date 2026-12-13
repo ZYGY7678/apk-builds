@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1A1A2E"
+    android:layoutDirection="rtl">
+
+    <!-- שורת טאבים — אייקון + שם מתחתיו -->
+    <LinearLayout
+        android:id="@+id/tab_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#0F0F23"
+        android:focusable="false"
+        android:focusableInTouchMode="false">
+
+        <!-- כל תא טאב: LinearLayout אנכי עם אייקון + שם -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_0">
+            <TextView android:id="@+id/tab_label_0"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#FFD700"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_0"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#FFD700"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_1">
+            <TextView android:id="@+id/tab_label_1"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_1"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_2">
+            <TextView android:id="@+id/tab_label_2"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_2"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_3">
+            <TextView android:id="@+id/tab_label_3"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_3"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_4">
+            <TextView android:id="@+id/tab_label_4"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_4"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_5">
+            <TextView android:id="@+id/tab_label_5"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_5"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:padding="4dp"
+            android:focusable="false" android:id="@+id/tab_cell_6">
+            <TextView android:id="@+id/tab_label_6"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="18sp" android:textColor="#888899"
+                android:focusable="false" android:focusableInTouchMode="false"/>
+            <TextView android:id="@+id/tab_name_6"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="9sp" android:textColor="#888899"
+                android:gravity="center" android:focusable="false"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- כותרת תת-מסך -->
+    <TextView android:id="@+id/tv_sub_screen_title"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FFD700" android:textSize="14sp" android:textStyle="bold"
+        android:gravity="center" android:padding="6dp"
+        android:background="#14142A"
+        android:layoutDirection="rtl"
+        android:visibility="gone"/>
+
+    <!-- תוכן הטאבים -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout android:id="@+id/tab_central"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="visible">
+            <ListView android:id="@+id/lv_central_menu"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+            <ListView android:id="@+id/lv_music"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:visibility="gone"
+                android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+            <ListView android:id="@+id/lv_playlists"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:visibility="gone"
+                android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+            <ListView android:id="@+id/lv_playlist_songs"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:visibility="gone"
+                android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_genres"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <ListView android:id="@+id/lv_genres"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+            <ListView android:id="@+id/lv_genre_songs"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:visibility="gone"
+                android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_artists"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <ListView android:id="@+id/lv_artists"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+            <ListView android:id="@+id/lv_artist_songs"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:visibility="gone"
+                android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_albums"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <ListView android:id="@+id/lv_albums"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_folders"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <!-- עץ תיקיות מלא כמו בסייר קבצים: תיקיות ושירים באותה רשימה, עם הזחה לפי עומק -->
+            <ListView android:id="@+id/lv_folders"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_now_playing"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <ImageView android:id="@+id/iv_now_background"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" android:alpha="0.85"
+                android:visibility="invisible"/>
+
+            <View android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="#55000000"/>
+
+            <!-- מכיל הכל בטור אחד: כותרת+התקדמות, תמונת אלבום גדולה (ניתנת לשינוי גודל),
+                 ידית גרירה, רשימת השירים הבאים בתור, ולבסוף אמן/אלבום/זמן -->
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:layoutDirection="rtl">
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center_horizontal"
+                    android:padding="20dp">
+
+                    <TextView android:id="@+id/tv_now_title"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="---" android:textColor="#FFFFFF"
+                        android:textSize="22sp" android:textStyle="bold"
+                        android:gravity="center" android:paddingBottom="12dp"
+                        android:maxLines="2" android:ellipsize="end"/>
+
+                    <ProgressBar android:id="@+id/pb_now_progress"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="280dp" android:layout_height="8dp"
+                        android:max="1000" android:progress="0"
+                        android:progressDrawable="@drawable/progress_now_playing"/>
+                </LinearLayout>
+
+                <!-- תמונת האלבום הגדולה - הגודל שלה ניתן לשינוי ע"י גרירת הידית שמתחתיה -->
+                <LinearLayout android:id="@+id/ll_now_cover_container"
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="3"
+                    android:gravity="center" android:padding="12dp">
+
+                    <ImageView android:id="@+id/iv_now_cover_big"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:scaleType="centerInside"
+                        android:contentDescription="תמונת אלבום"/>
+                </LinearLayout>
+
+                <!-- ידית גרירה לשינוי הגודל בין התמונה לרשימת השירים הבאים -->
+                <LinearLayout android:id="@+id/now_drag_handle"
+                    android:layout_width="match_parent" android:layout_height="26dp"
+                    android:gravity="center" android:background="#33FFFFFF"
+                    android:clickable="true" android:focusable="false">
+                    <View android:layout_width="46dp" android:layout_height="4dp"
+                        android:background="#99FFFFFF"/>
+                </LinearLayout>
+
+                <!-- רשימת השירים הבאים בתור -->
+                <LinearLayout android:id="@+id/ll_now_next_container"
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="2"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/tv_now_next_header"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="השירים הבאים בתור" android:textColor="#AAAACC"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:gravity="right" android:padding="10dp"
+                        android:background="#22000000"/>
+
+                    <ListView android:id="@+id/lv_now_next"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:divider="#2A2A4E" android:dividerHeight="1dp"
+                        android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                        android:background="#00000000" android:layoutDirection="rtl"
+                        android:focusable="true" android:focusableInTouchMode="true"
+                        android:drawSelectorOnTop="false"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center_horizontal"
+                    android:padding="16dp">
+
+                    <TextView android:id="@+id/tv_now_artist"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="---" android:textColor="#AAAACC"
+                        android:textSize="16sp" android:gravity="center" android:paddingBottom="4dp"
+                        android:singleLine="true" android:ellipsize="end"/>
+
+                    <TextView android:id="@+id/tv_now_album"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="---" android:textColor="#888AAA"
+                        android:textSize="14sp" android:gravity="center" android:paddingBottom="10dp"
+                        android:singleLine="true" android:ellipsize="end"/>
+
+                    <TextView android:id="@+id/tv_now_time"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0:00 / 0:00" android:textColor="#FFD700"
+                        android:textSize="20sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/tab_queue"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <ListView android:id="@+id/lv_queue"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:divider="#2A2A4E" android:dividerHeight="1dp"
+                android:scrollbars="vertical" android:listSelector="@drawable/list_selector_native"
+                android:background="#1A1A2E" android:layoutDirection="rtl"
+                android:focusable="true" android:focusableInTouchMode="true"
+                android:drawSelectorOnTop="false"/>
+        </FrameLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

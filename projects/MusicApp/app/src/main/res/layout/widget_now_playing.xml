@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_widget"
+    android:padding="12dp"
+    android:layoutDirection="rtl">
+
+    <!-- תמונת אלבום גדולה + שם שיר/אמן -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/widget_album_art"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_widget_art"
+            android:scaleType="centerCrop"
+            android:src="@drawable/default_album_art"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="10dp"
+            android:orientation="vertical"
+            android:gravity="right">
+
+            <TextView
+                android:id="@+id/widget_song_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="לא מתנגן כרגע"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:gravity="right"/>
+
+            <TextView
+                android:id="@+id/widget_song_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/accent_secondary"
+                android:textSize="13sp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:gravity="right"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- כפתורי שליטה -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="10dp">
+
+        <ImageButton
+            android:id="@+id/widget_btn_next"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_widget_btn"
+            android:src="@android:drawable/ic_media_next"
+            android:contentDescription="הבא"/>
+
+        <ImageButton
+            android:id="@+id/widget_btn_play"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginLeft="14dp"
+            android:layout_marginRight="14dp"
+            android:background="@drawable/bg_widget_btn"
+            android:src="@android:drawable/ic_media_play"
+            android:contentDescription="נגן/השהה"/>
+
+        <ImageButton
+            android:id="@+id/widget_btn_prev"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_widget_btn"
+            android:src="@android:drawable/ic_media_previous"
+            android:contentDescription="קודם"/>
+    </LinearLayout>
+
+    <!-- קו מפריד -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="6dp"
+        android:background="@color/divider"/>
+
+    <!-- הבאים בתור -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="הבאים בתור"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        android:gravity="right"/>
+
+    <TextView
+        android:id="@+id/widget_next_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:gravity="right"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/widget_next_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:gravity="right"
+        android:layout_marginTop="2dp"/>
+
+</LinearLayout>

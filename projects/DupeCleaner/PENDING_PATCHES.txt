@@ -1,0 +1,243 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 171 (2026-07-28) | proj/DupeCleaner/app/src/main/res/values/styles.xml
+--- OLD ---
+    <style name="AppTheme" parent="android:Theme.Holo.Light.DarkActionBar">
+--- NEW ---
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+
+### chat 171 (2026-07-28) | proj/DupeCleaner/app/build.gradle
+--- OLD ---
+dependencies {
+}
+--- NEW ---
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
+
+### chat 171 (2026-07-28) | proj/DupeCleaner/app/src/main/java/com/duplicatecleaner/app/FileScanner.java
+--- OLD ---
+    private static final String[] MUSIC_EXT = {".mp3", ".m4a", ".ogg", ".wav", ".flac", ".aac"};
+    private static final String[] VIDEO_EXT = {".mp4", ".3gp", ".mkv", ".avi", ".mov", ".webm"};
+    private static final String[] APPS_EXT = {".apk"};
+--- NEW ---
+    private static final String[] MUSIC_EXT = {".mp3", ".m4a", ".ogg", ".wav", ".flac", ".aac"};
+    private static final String[] VIDEO_EXT = {".mp4", ".3gp", ".mkv", ".avi", ".mov", ".webm"};
+    private static final String[] APPS_EXT = {".apk"};
+    private static final String[] TEXT_EXT = {".txt", ".pdf", ".doc", ".docx", ".rtf"};
+
+    // Scan modes: which categories the user chose to include in this scan.
+    public static final int MODE_AUDIO = 0;
+    public static final int MODE_VIDEO = 1;
+    public static final int MODE_APPS = 2;
+    public static final int MODE_ALL_THREE = 3; // audio + video + apps
+    public static final int MODE_TEXT = 4;
+
+    private int scanMode = MODE_ALL_THREE;
+
+    public void setScanMode(int mode) {
+        this.scanMode = mode;
+    }
+
+### chat 171 (2026-07-28) | proj/DupeCleaner/app/src/main/java/com/duplicatecleaner/app/FileScanner.java
+--- OLD ---
+    private int categorize(String fileName) {
+        String lower = fileName.toLowerCase();
+        for (String ext : MUSIC_EXT) if (lower.endsWith(ext)) return FileEntry.CATEGORY_MUSIC;
+        for (String ext : VIDEO_EXT) if (lower.endsWith(ext)) return FileEntry.CATEGORY_VIDEO;
+        for (String ext : APPS_EXT) if (lower.endsWith(ext)) return FileEntry.CATEGORY_APPS;
+        return -1; // not a tracked type, will be skipped
+    }
+--- NEW ---
+    private int categorize(String fileName) {
+        String lower = fileName.toLowerCase();
+        int category = -1;
+        for (String ext : MUSIC_EXT) if (lower.endsWith(ext)) { category = FileEntry.CATEGORY_MUSIC; break; }
+        if (category == -1) for (String ext : VIDEO_EXT) if (lower.endsWith(ext)) { category = FileEntry.CATEGORY_VIDEO; break; }
+        if (category == -1) for (String ext : APPS_EXT) if (lower.endsWith(ext)) { category = FileEntry.CATEGORY_APPS; break; }
+        if (category == -1) for (String ext : TEXT_EXT) if (lower.endsWith(ext)) { category = FileEntry.CATEGORY_TEXT; break; }
+
+        if (category == -1) return -1; // unrecognized file type, always skipped
+
+        switch (scanMode) {
+            case MODE_AUDIO:
+                return category == FileEntry.CATEGORY_MUSIC ? category : -1;
+            case MODE_VIDEO:
+                return category == FileEntry.CATEGORY_VIDEO ? category : -1;
+            case MODE_APPS:
+                return category == FileEntry.CATEGORY_APPS ? category : -1;
+            case MODE_TEXT:
+                return category == FileEntry.CATEGORY_TEXT ? category : -1;
+            case MODE_ALL_THREE:
+            default:
+                return category == FileEntry.CATEGORY_TEXT ? -1 : category; // audio+video+apps only
+        }
+    }
+
+### chat 171 (2026-07-28) | proj/DupeCleaner/app/src/main/java/com/duplicatecleaner/app/MainActivity.java
+--- OLD ---
+import android.content.Intent;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.app.Activity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.List;
+
+public class MainActivity extends Activity {
+
+    private Button btnScan;
+    private ProgressBar progressBar;
+    private TextView tvStatus;
+    private ScanTask scanTask;
+
+    // Static holder so DuplicatesActivity can read scan results without
+    // serializing large object graphs through an Intent (API-19-friendly approach).
+    public static List<DuplicateGroup> lastScanResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        btnScan = (Button) findViewById(R.id.btnScan);
+        progressBar = (ProgressBar) findViewById(R.id.progressBar);
+        tvStatus = (TextView) findViewById(R.id.tvStatus);
+
+        btnScan.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startScan();
+            }
+        });
+
+        btnScan.requestFocus();
+    }
+
+    private void startScan() {
+        btnScan.setEnabled(false);
+        progressBar.setVisibility(View.VISIBLE);
+        tvStatus.setVisibility(View.VISIBLE);
+        tvStatus.setText(R.string.scanning);
+
+        scanTask = new ScanTask();
+        scanTask.execute();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (scanTask != null) {
+            scanTask.cancel(true);
+        }
+    }
+
+    private class ScanTask extends AsyncTask<Void, Integer, List<DuplicateGroup>> {
+
+        @Override
+        protected List<DuplicateGroup> doInBackground(Void... voids) {
+            FileScanner scanner = new FileScanner();
+            return scanner.scan(new FileScanner.ScanCallback() {
+                @Override
+                public void onProgress(int filesScanned) {
+                    publishProgress(filesScanned);
+                }
+            });
+        }
+--- NEW ---
+import android.content.Intent;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.app.Activity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.List;
+
+public class MainActivity extends Activity {
+
+    private Button btnScan;
+    private ProgressBar progressBar;
+    private TextView tvStatus;
+    private RadioGroup scanModeGroup;
+    private ScanTask scanTask;
+
+    // Static holder so DuplicatesActivity can read scan results without
+    // serializing large object graphs through an Intent (API-19-friendly approach).
+    public static List<DuplicateGroup> lastScanResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        btnScan = (Button) findViewById(R.id.btnScan);
+        progressBar = (ProgressBar) findViewById(R.id.progressBar);
+        tvStatus = (TextView) findViewById(R.id.tvStatus);
+        scanModeGroup = (RadioGroup) findViewById(R.id.scanModeGroup);
+
+        btnScan.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startScan();
+            }
+        });
+
+        btnScan.requestFocus();
+    }
+
+    private int resolveSelectedScanMode() {
+        int checkedId = scanModeGroup.getCheckedRadioButtonId();
+        if (checkedId == R.id.radioAudio) return FileScanner.MODE_AUDIO;
+        if (checkedId == R.id.radioVideo) return FileScanner.MODE_VIDEO;
+        if (checkedId == R.id.radioApps) return FileScanner.MODE_APPS;
+        if (checkedId == R.id.radioText) return FileScanner.MODE_TEXT;
+        return FileScanner.MODE_ALL_THREE;
+    }
+
+    private void startScan() {
+        btnScan.setEnabled(false);
+        progressBar.setVisibility(View.VISIBLE);
+        tvStatus.setVisibility(View.VISIBLE);
+        tvStatus.setText(R.string.scanning);
+
+        scanTask = new ScanTask(resolveSelectedScanMode());
+        scanTask.execute();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (scanTask != null) {
+            scanTask.cancel(true);
+        }
+    }
+
+    private class ScanTask extends AsyncTask<Void, Integer, List<DuplicateGroup>> {
+
+        private final int mode;
+
+        ScanTask(int mode) {
+            this.mode = mode;
+        }
+
+        @Override
+        protected List<DuplicateGroup> doInBackground(Void... voids) {
+            FileScanner scanner = new FileScanner();
+            scanner.setScanMode(mode);
+            return scanner.scan(new FileScanner.ScanCallback() {
+                @Override
+                public void onProgress(int filesScanned) {
+                    publishProgress(filesScanned);
+                }
+            });
+        }
+

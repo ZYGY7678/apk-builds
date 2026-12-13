@@ -1,0 +1,109 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 121 (2026-07-06) | prayermode/PrayerMode/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+--- NEW ---
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+
+### chat 121 (2026-07-06) | prayermode/PrayerMode/app/src/main/java/com/mitmachim/prayermode/PrefsHelper.java
+--- OLD ---
+    public static final String KEY_DARK_MODE = "dark_mode";
+
+    public static final int DEFAULT_SHACHARIT_MIN = 90;
+    public static final int DEFAULT_MINCHA_MIN = 30;
+    public static final int DEFAULT_ARVIT_MIN = 20;
+--- NEW ---
+    public static final String KEY_DARK_MODE = "dark_mode";
+
+    public static final String KEY_SCHEDULE_SHACHARIT_ENABLED = "schedule_shacharit_enabled";
+    public static final String KEY_SCHEDULE_SHACHARIT_HOUR = "schedule_shacharit_hour";
+    public static final String KEY_SCHEDULE_SHACHARIT_MINUTE = "schedule_shacharit_minute";
+
+    public static final String KEY_SCHEDULE_MINCHA_ENABLED = "schedule_mincha_enabled";
+    public static final String KEY_SCHEDULE_MINCHA_HOUR = "schedule_mincha_hour";
+    public static final String KEY_SCHEDULE_MINCHA_MINUTE = "schedule_mincha_minute";
+
+    public static final String KEY_SCHEDULE_ARVIT_ENABLED = "schedule_arvit_enabled";
+    public static final String KEY_SCHEDULE_ARVIT_HOUR = "schedule_arvit_hour";
+    public static final String KEY_SCHEDULE_ARVIT_MINUTE = "schedule_arvit_minute";
+
+    public static final int DEFAULT_SHACHARIT_MIN = 90;
+    public static final int DEFAULT_MINCHA_MIN = 30;
+    public static final int DEFAULT_ARVIT_MIN = 20;
+
+    public static final int DEFAULT_SCHEDULE_SHACHARIT_HOUR = 6;
+    public static final int DEFAULT_SCHEDULE_SHACHARIT_MINUTE = 30;
+    public static final int DEFAULT_SCHEDULE_MINCHA_HOUR = 13;
+    public static final int DEFAULT_SCHEDULE_MINCHA_MINUTE = 30;
+    public static final int DEFAULT_SCHEDULE_ARVIT_HOUR = 19;
+    public static final int DEFAULT_SCHEDULE_ARVIT_MINUTE = 30;
+
+### chat 121 (2026-07-06) | prayermode/PrayerMode/app/src/main/java/com/mitmachim/prayermode/PrefsHelper.java
+--- OLD ---
+    public static void setDarkMode(Context context, boolean enabled) {
+        get(context).edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    }
+}
+--- NEW ---
+    public static void setDarkMode(Context context, boolean enabled) {
+        get(context).edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    }
+
+    public static boolean isShacharitScheduleEnabled(Context context) {
+        return get(context).getBoolean(KEY_SCHEDULE_SHACHARIT_ENABLED, false);
+    }
+
+    public static int getShacharitScheduleHour(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_SHACHARIT_HOUR, DEFAULT_SCHEDULE_SHACHARIT_HOUR);
+    }
+
+    public static int getShacharitScheduleMinute(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_SHACHARIT_MINUTE, DEFAULT_SCHEDULE_SHACHARIT_MINUTE);
+    }
+
+    public static boolean isMinchaScheduleEnabled(Context context) {
+        return get(context).getBoolean(KEY_SCHEDULE_MINCHA_ENABLED, false);
+    }
+
+    public static int getMinchaScheduleHour(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_MINCHA_HOUR, DEFAULT_SCHEDULE_MINCHA_HOUR);
+    }
+
+    public static int getMinchaScheduleMinute(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_MINCHA_MINUTE, DEFAULT_SCHEDULE_MINCHA_MINUTE);
+    }
+
+    public static boolean isArvitScheduleEnabled(Context context) {
+        return get(context).getBoolean(KEY_SCHEDULE_ARVIT_ENABLED, false);
+    }
+
+    public static int getArvitScheduleHour(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_ARVIT_HOUR, DEFAULT_SCHEDULE_ARVIT_HOUR);
+    }
+
+    public static int getArvitScheduleMinute(Context context) {
+        return get(context).getInt(KEY_SCHEDULE_ARVIT_MINUTE, DEFAULT_SCHEDULE_ARVIT_MINUTE);
+    }
+}
+

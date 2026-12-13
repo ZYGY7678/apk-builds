@@ -1,0 +1,7 @@
+Project: Tab4uPdf
+Status: שוחזר
+Last chat: 2026-12-08 | chats: 560(12-08), 561(12-08), 562(12-08), 563(12-08)
+Files: 16 | unapplied edits: 0
+Chat titles: יצירת HTML לחיפוש והדפסת טאבים לקובץ PDF | שדרוג להורדת אקורדים ושירים מיוטיוב | הורדת שיר מיוטיוב - שגיאה 403 | הורדה מיוטיוב - שגיאה 403
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-12-08:tab4u-downloader.zip, 2026-12-08:Tab4uPdf.zip, 2026-12-08:Tab4uPdf.zip, 2026-12-08:Tab4uPdf_fixed.zip
+Last ZIP/APK you uploaded: 2026-12-08:Tab4uPdf.zip, 2026-12-08:Tab4uPdf (1).zip, 2026-12-08:Tab4uPdf (1).zip

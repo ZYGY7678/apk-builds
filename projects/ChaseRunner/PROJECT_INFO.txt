@@ -1,0 +1,7 @@
+Project: ChaseRunner
+Status: שוחזר
+Last chat: 2026-07-08 | chats: 129(07-08), 130(07-08)
+Files: 11 | unapplied edits: 0
+Chat titles: משחק רדיפה עם דמות בכובע וחליפה | הורדת קובץ בדחיפות
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-08:ChaseRunner.zip
+Last ZIP/APK you uploaded: 2026-07-08:SubwaySurfers-master.zip, 2026-07-08:ChaseRunner.zip

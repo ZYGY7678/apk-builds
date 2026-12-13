@@ -1,0 +1,8 @@
+Project: BluePrank
+Status: חלקי
+Last chat: 2026-07-02 | chats: 111(07-02), 113(07-02)
+Files: 12 | unapplied edits: 4
+Chat titles: אני רוצה שתיבנה לי אפליקציה פש... | מתיחה של 5 דקות
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-02:BluePrank.zip, 2026-07-02:BluePrank.zip
+Last ZIP/APK you uploaded: 2026-07-02:BluePrank (2).zip
+Files with unapplied edits: MainActivity.java x4

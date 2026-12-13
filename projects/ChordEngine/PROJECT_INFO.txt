@@ -1,0 +1,7 @@
+Project: ChordEngine
+Status: שוחזר
+Last chat: 2026-12-09 | chats: 570(12-09)
+Files: 31 | unapplied edits: 0
+Chat titles: שיפור דיוק מודל זיהוי אקורדים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-12-09:chord_engine.zip, 2026-12-09:ChordApp.zip
+Last ZIP/APK you uploaded: 2026-12-09:ChordSheet_v9_ready.zip

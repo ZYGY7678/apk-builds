@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">קבוצות SMS</string>
+    <string name="create_group_title">קבוצה חדשה</string>
+    <string name="pick_contacts_title">בחירת אנשי קשר</string>
+    <string name="no_groups">אין קבוצות עדיין. לחץ על + כדי ליצור קבוצה</string>
+    <string name="group_name_hint">שם הקבוצה</string>
+    <string name="my_name_hint">השם שלי (יופיע לחברי הקבוצה)</string>
+    <string name="add_members">הוסף אנשי קשר</string>
+    <string name="save">שמור</string>
+    <string name="search_contacts">חיפוש איש קשר…</string>
+    <string name="type_message">כתוב הודעה…</string>
+    <string name="send">שלח</string>
+    <string name="members">חברי קבוצה</string>
+    <string name="delete_group">מחק קבוצה</string>
+    <string name="new_group">קבוצה חדשה</string>
+    <string name="no_members_selected">לא נבחרו אנשי קשר</string>
+    <string name="group_created">הקבוצה נוצרה</string>
+    <string name="sending_failed">שליחה נכשלה</string>
+</resources>

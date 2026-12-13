@@ -1,0 +1,7 @@
+Project: SnakeGame
+Status: שוחזר
+Last chat: 2026-11-15 | chats: 499(11-15), 500(11-15)
+Files: 12 | unapplied edits: 0
+Chat titles: משחק סנייק עם מצבי מהירות | משחק סנייק עם מצבים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-11-15:SnakeGame.zip
+Last ZIP/APK you uploaded: 

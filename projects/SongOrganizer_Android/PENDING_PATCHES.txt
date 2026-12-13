@@ -1,0 +1,907 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 229 (2026-08-27) | SongOrganizer/app/build.gradle
+--- OLD ---
+        targetSdkVersion 33
+--- NEW ---
+        targetSdkVersion 19
+
+### chat 230 (2026-08-27) | work/project/SongOrganizer/app/src/main/java/com/songorganizer/app/MainActivity.java
+--- OLD ---
+                buildWordIndex();
+
+                // figure out which songs belong to at least one qualifying (2+) shared-word group
+                Set<Integer> groupedSongIndices = new HashSet<>();
+                for (List<Integer> indices : wordToSongIndices.values()) {
+                    if (indices.size() >= 2) {
+                        groupedSongIndices.addAll(indices);
+                    }
+                }
+                int ungroupedCount = songs.size() - groupedSongIndices.size();
+
+                // total work = 1 unit per song (root) + 1 unit per song-in-a-qualifying-group
+                // + 1 unit per ungrouped song (goes into "שירים שונים")
+                totalWorkUnits = songs.size();
+                for (List<Integer> indices : wordToSongIndices.values()) {
+                    if (indices.size() >= 2) {
+                        totalWorkUnits += indices.size();
+                    }
+                }
+                totalWorkUnits += ungroupedCount;
+--- NEW ---
+                buildWordIndex();
+
+                // figure out which songs belong to at least one qualifying (2+) shared TWO-WORD group
+                Set<Integer> groupedSongIndices = new HashSet<>();
+                for (List<Integer> indices : pairToSongIndices.values()) {
+                    if (indices.size() >= 2) {
+                        groupedSongIndices.addAll(indices);
+                    }
+                }
+                int ungroupedCount = songs.size() - groupedSongIndices.size();
+
+                // total work = 1 unit per song (root) + 1 unit per song-in-a-qualifying-group
+                // + 1 unit per ungrouped song (goes into "שירים שונים")
+                totalWorkUnits = songs.size();
+                for (List<Integer> indices : pairToSongIndices.values()) {
+                    if (indices.size() >= 2) {
+                        totalWorkUnits += indices.size();
+                    }
+                }
+                totalWorkUnits += ungroupedCount;
+
+### chat 230 (2026-08-27) | work/project/SongOrganizer/app/src/main/java/com/songorganizer/app/MainActivity.java
+--- OLD ---
+        private void buildWordIndex() {
+            for (int i = 0; i < songs.size(); i++) {
+                String title = songs.get(i).title;
+                String[] words = WORD_SPLIT.split(title);
+                // avoid counting the same word twice for the same song
+                List<String> seenInThisSong = new ArrayList<>();
+
+                for (String w : words) {
+                    if (w == null) continue;
+                    String word = w.trim();
+                    if (word.length() < MIN_WORD_LENGTH) continue;
+
+                    // group case-insensitively ("Song" and "song" are the same group),
+                    // otherwise minor capitalization differences between titles silently
+                    // prevent any shared-word groups (and folders) from ever forming
+                    String normalized = word.toLowerCase();
+                    if (seenInThisSong.contains(normalized)) continue;
+                    seenInThisSong.add(normalized);
+
+                    if (!wordDisplayName.containsKey(normalized)) {
+                        wordDisplayName.put(normalized, word);
+                    }
+
+                    List<Integer> list = wordToSongIndices.get(normalized);
+                    if (list == null) {
+                        list = new ArrayList<>();
+                        wordToSongIndices.put(normalized, list);
+                    }
+                    list.add(i);
+                }
+            }
+        }
+--- NEW ---
+        /**
+         * For each song, finds its set of significant words (2+ letters/digits, deduped,
+         * case-insensitive), then indexes the song under every UNIQUE PAIR of words it
+         * contains. Two songs end up in the same folder only if they share at least two
+         * words in common — e.g. songs "Beatles Let It Be" and "Beatles Yesterday Let"
+         * both contain the pair (Beatles, Let) and would be grouped into a "Beatles Let"
+         * folder. A single shared word is not enough on its own to create a folder.
+         */
+        private void buildWordIndex() {
+            List<List<String>> songWords = new ArrayList<>();
+
+            for (int i = 0; i < songs.size(); i++) {
+                String title = songs.get(i).title;
+                String[] words = WORD_SPLIT.split(title);
+                List<String> uniqueNormalizedWords = new ArrayList<>();
+
+                for (String w : words) {
+                    if (w == null) continue;
+                    String word = w.trim();
+                    if (word.length() < MIN_WORD_LENGTH) continue;
+
+                    // group case-insensitively ("Song" and "song" count as the same word),
+                    // otherwise minor capitalization differences between titles silently
+                    // prevent any shared-word pairs (and folders) from ever forming
+                    String normalized = word.toLowerCase();
+                    if (uniqueNormalizedWords.contains(normalized)) continue;
+                    uniqueNormalizedWords.add(normalized);
+
+                    if (!wordDisplayName.containsKey(normalized)) {
+                        wordDisplayName.put(normalized, word);
+                    }
+                }
+
+                songWords.add(uniqueNormalizedWords);
+            }
+
+            // index every song under each unique pair of words it contains
+            for (int i = 0; i < songWords.size(); i++) {
+                List<String> wordsInSong = songWords.get(i);
+                for (int a = 0; a < wordsInSong.size(); a++) {
+                    for (int b = a + 1; b < wordsInSong.size(); b++) {
+                        String pairKey = pairKey(wordsInSong.get(a), wordsInSong.get(b));
+                        List<Integer> list = pairToSongIndices.get(pairKey);
+                        if (list == null) {
+                            list = new ArrayList<>();
+                            pairToSongIndices.put(pairKey, list);
+                        }
+                        list.add(i);
+                    }
+                }
+            }
+        }
+
+        /** Builds a stable, order-independent key for a pair of normalized words. */
+        private String pairKey(String normalizedWordA, String normalizedWordB) {
+            return normalizedWordA.compareTo(normalizedWordB) <= 0
+                    ? normalizedWordA + "\u0001" + normalizedWordB
+                    : normalizedWordB + "\u0001" + normalizedWordA;
+        }
+
+        /** Turns a pair key back int
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+// SongOrganizer - Windows GUI version
+// Scans a folder (e.g. an SD card drive letter) for audio files, copies/moves
+// them into a root "כל השירים" folder, and groups songs that share a
+// meaningful word in their title into subfolders - same logic as the
+// console version this was upgraded from.
+--- NEW ---
+// SongOrganizer - Windows GUI version
+// Scans a folder (e.g. an SD card drive letter) for audio files - skipping
+// any folder the user has explicitly excluded - copies/moves them into a
+// root "כל השירים" folder, and groups songs that share a pair of adjacent
+// meaningful words in their title into subfolders (one folder per song, for
+// its most common shared pair - see runOrganizer() below).
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+ * Two real bugs in the previous version explain why it looked broken:
+ *
+ *   1. Every copy called CopyFileW(..., TRUE) - "fail if the destination
+ *      already exists". The very first pass, which flattens every audio file
+ *      into "כל השירים", therefore failed outright the moment two source
+ *      files anywhere on the card shared a filename - extremely common with
+ *      generic names like "01.mp3", "Recording.amr", "audio.m4a" that show
+ *      up in more than one folder. The same flag also meant that simply
+ *      running the tool a second time on an already-organized folder failed
+ *      on every single file, since the destination now already existed.
+ *   2. Word lookup while building the shared-word index did a linear scan
+ *      over every unique word seen so far, for every word of every song
+ *      (findOrAddWord). That's fine for a couple hundred songs, but on a
+ *      real phone with several thousand tracks it's effectively an O(n^2)
+ *      scan and can take a very long time to finish - which looks exactly
+ *      like "the app hangs" even though it would eventually complete.
+ *
+ * Fixes: a real hash table for word lookup, and collision-safe destination
+ * naming that never overwrites a different file and never just fails on a
+ * name clash (resolveDestPath / copyOrMove / copyIntoGroup below).
+ */
+--- NEW ---
+ * Two real bugs in an earlier version explain why it once looked broken:
+ *
+ *   1. Every copy called CopyFileW(..., TRUE) - "fail if the destination
+ *      already exists". The very first pass, which flattens every audio file
+ *      into "כל השירים", therefore failed outright the moment two source
+ *      files anywhere on the card shared a filename - extremely common with
+ *      generic names like "01.mp3", "Recording.amr", "audio.m4a" that show
+ *      up in more than one folder. The same flag also meant that simply
+ *      running the tool a second time on an already-organized folder failed
+ *      on every single file, since the destination now already existed.
+ *   2. Group-key lookup while building the shared-key index did a linear
+ *      scan over every unique key seen so far, for every key of every song.
+ *      That's fine for a couple hundred songs, but on a real phone with
+ *      several thousand tracks it's effectively an O(n^2) scan and can take
+ *      a very long time to finish - which looks exactly like "the app
+ *      hangs" even though it would eventually complete.
+ *
+ * Fixes: a real hash table for key lookup (findOrAddPair below), and
+ * collision-safe destination naming that never overwrites a different file
+ * and never just fails on a name clash (resolveDestPath / copyOrMove /
+ * copyIntoGroup below).
+ *
+ * Grouping logic (current): the group key is an ordered PAIR of adjacent
+ * meaningful words in the title - not a single word - and a song is placed
+ * in only one group folder: the one for its most-shared pair. See
+ * buildPairIndex() and the grouping block in runOrganizer() for the full
+ * rules.
+ *
+ * Folder exclusion: the user can mark specific folders (via the "הוסף
+ * תיקייה..." button) to be skipped entirely - never scanned, never
+ * recursed into, so nothing under them is ever read or copied. See
+ * isExcludedDir() / scanDir() below.
+ */
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+#define MAX_SONGS 20000
+#define MIN_WORD_LENGTH 3
+#define MAX_WORDS_PER_SONG 24
+#define MAX_UNIQUE_WORDS 40000
+#define WORD_HASH_SIZE 65536   /* power of two, > MAX_UNIQUE_WORDS so buckets stay short */
+--- NEW ---
+#define MAX_SONGS 20000
+#define MIN_WORD_LENGTH 3
+#define MAX_TOKENS_PER_TITLE 96   /* raw word tokens per title, before filtering */
+#define MAX_PAIRS_PER_SONG 64     /* distinct adjacent-word-pairs kept per song */
+#define MAX_UNIQUE_PAIRS 100000
+#define PAIR_HASH_SIZE 131072   /* power of two, > MAX_UNIQUE_PAIRS so buckets stay short */
+#define MAX_EXCLUDED_DIRS 64
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+typedef struct {
+    wchar_t path[MAX_PATH];
+    wchar_t fileName[MAX_PATH];
+    wchar_t title[MAX_PATH];
+} Song;
+
+typedef struct {
+    int songIndex;
+    int next;
+} WordNode;
+
+typedef struct {
+    wchar_t word[64];
+    wchar_t display[64];
+    int headNode;   // linked list (through nodePool) of songs sharing this word
+    int count;
+    int hashNext;   // next word entry that hashed into the same bucket
+} WordEntry;
+
+static Song *songs;
+static int songCount = 0;
+
+static WordEntry *words;
+static int wordCount = 0;
+static int wordHashTable[WORD_HASH_SIZE];
+
+static WordNode *nodePool;
+static int nodePoolCount = 0;
+
+static wchar_t rootDir[MAX_PATH];
+static const wchar_t miscDirName[] = L"שירים שונים";
+static const wchar_t rootDirName[] = L"כל השירים";
+
+static int copiedCount = 0;
+static int skippedDuplicateCount = 0;
+static int errorCount = 0;
+--- NEW ---
+typedef struct {
+    wchar_t path[MAX_PATH];
+    wchar_t fileName[MAX_PATH];
+    wchar_t title[MAX_PATH];
+} Song;
+
+/* One group key: an ORDERED pair of adjacent, meaningful words ("word",
+   "word2" hold the normalized/lowercased form used for matching; "display",
+   "display2" hold the first-seen original casing, used for the folder
+   name). "A B" and "B A" are different keys. */
+typedef struct {
+    wchar_t word[64];
+    wchar_t word2[64];
+    wchar_t display[64];
+    wchar_t display2[64];
+    int count;      // how many songs contain this exact pair
+    int hashNext;   // next entry that hashed into the same bucket
+} PairEntry;
+
+static Song *songs;
+static int songCount = 0;
+
+static PairEntry *pairs;
+static int pairCount = 0;
+static int pairHashTable[PAIR_HASH_SIZE];
+
+static wchar_t rootDir[MAX_PATH];
+static const wchar_t miscDirName[] = L"שירים שונים";
+static const wchar_t rootDirName[] = L"כל השירים";
+
+static int copiedCount = 0;
+static int skippedDuplicateCount = 0;
+static int errorCount = 0;
+
+/* Folders the user chose to skip entirely - populated from the UI before a
+   scan starts; see isExcludedDir() and the exclude-list buttons below. */
+static wchar_t excludedDirs[MAX_EXCLUDED_DIRS][MAX_PATH];
+static int excludedCount = 0;
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+static void scanDir(const wchar_t *dir) {
+--- NEW ---
+/* Case-insensitive exact-path membership test against the user's excluded
+   folder list. A folder is skipped entirely - never scanned, never
+   recursed into - the moment its own full path matches one of these, so
+   everything underneath it is skipped along with it. */
+static int isExcludedDir(const wchar_t *fullPath) {
+    for (int i = 0; i < excludedCount; i++) {
+        if (_wcsicmp(excludedDirs[i], fullPath) == 0) return 1;
+    }
+    return 0;
+}
+
+static void stripTrailingSlash(wchar_t *p) {
+    size_t len = wcslen(p);
+    while (len > 3 && p[len - 1] == L'\\') p[--len] = 0;   // keep "C:\" itself intact
+}
+
+static void scanDir(const wchar_t *dir) {
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            if (wcscmp(fd.cFileName, rootDirName) != 0) scanDir(fullPath);
+        } else {
+--- NEW ---
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            if (wcscmp(fd.cFileName, rootDirName) == 0) continue;
+            if (isExcludedDir(fullPath)) {
+                logLineW(L"  מדלג על תיקייה מוחרגת: %ls", fullPath);
+                continue;
+            }
+            scanDir(fullPath);
+        } else {
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+/* O(1)-average lookup via a real hash table instead of a linear scan over
+   every word seen so far - the old linear scan made indexing a large
+   library (thousands of songs) effectively O(n^2) and could take a very
+   long time, which looked exactly like a hung/broken engine. */
+static int findOrAddWord(const wchar_t *normalized, const wchar_t *display) {
+    unsigned int bucket = hashWord(normalized) & (WORD_HASH_SIZE - 1);
+    for (int i = wordHashTable[bucket]; i != -1; i = words[i].hashNext) {
+        if (wcscmp(words[i].word, normalized) == 0) return i;
+    }
+    if (wordCount >= MAX_UNIQUE_WORDS) return -1;
+
+    int idx = wordCount++;
+    wcsncpy(words[idx].word, normalized, 63);
+    words[idx].word[63] = 0;
+    wcsncpy(words[idx].display, display, 63);
+    words[idx].display[63] = 0;
+    words[idx].count = 0;
+    words[idx].headNode = -1;
+    words[idx].hashNext = wordHashTable[bucket];
+    wordHashTable[bucket] = idx;
+    return idx;
+}
+
+static void addSongToWord(int wi, int songIndex) {
+    if (wi < 0 || nodePoolCount >= MAX_SONGS * MAX_WORDS_PER_SONG) return;
+    int node = nodePoolCount++;
+    nodePool[node].songIndex = songIndex;
+    nodePool[node].next = words[wi].headNode;
+    words[wi].headNode = node;
+    words[wi].count++;
+}
+
+static void buildWordIndex(void) {
+    for (int i = 0; i < songCount; i++) {
+        wchar_t buf[MAX_PATH];
+        wcsncpy(buf, songs[i].title, MAX_PATH - 1);
+        buf[MAX_PATH - 1] = 0;
+
+        wchar_t seen[MAX_WORDS_PER_SONG][64];
+        int seenCount = 0;
+
+        wchar_t *p = buf;
+        while (*p) {
+            while (*p && !isWordChar(*p)) p++;
+            if (!*p) break;
+
+            wchar_t *start = p;
+            while (*p && isWordChar(*p)) p++;
+            size_t len = p - start;
+            if (len >= MIN_WORD_LENGTH && len < 64) {
+                wchar_t original[64];
+                wcsncpy(original, start, len);
+                original[len] = 0;
+
+                wchar_t normalized[64];
+                toLowerCopy(original, normalized, 64);
+
+                if (!isStopWord(normalized)) {
+                    int dup = 0;
+                    for (int k = 0; k < seenCount; k++) {
+                        if (wcscmp(seen[k], normalized) == 0) { dup = 1; break; }
+                    }
+                    if (!dup && seenCount < MAX_WORDS_PER_SONG) {
+                        wcsncpy(seen[seenCount], normalized, 63);
+                        seenCount++;
+                        int wi = findOrAddWord(normalized, original);
+                        addSongToWord(wi, i);
+                    }
+                }
+            }
+        }
+    }
+}
+--- NEW ---
+/* Combines the hashes of both words in a pair into one bucket index. Order
+   matters - "A B" and "B A" are different keys and hash differently. */
+static unsigned int hashPair(const wchar_t *w1, const wchar_t *w2) {
+    unsigned int h = hashWord(w1);
+    h = (h * 16777619u) ^ hashWord(w2);
+    return h;
+}
+
+/* O(1)-average lookup via a real hash table instead of a linear scan over
+   every pair seen so far - a linear scan would make indexing a large
+   library (thousands of songs) effectively O(n^2) and could take a very
+   long time, which would look exactly like a hung/broken engine. */
+static int findOrAddPair(const wchar_t *n1, const wchar_t *n2,
+                          const wchar_t *d1, const wchar_t *d2) {
+    unsigned int bucket = hashPair(n1, n2) & (PAIR_HASH_SIZE - 1);
+    for (int i = pairHashTable[bucket]; i != -1; i = pairs[i].hashNext) {
+        if (wcscmp(pairs[i].word, n1) == 0 && wcscmp(pairs[i].word2, n2) == 0)
+            return i;
+    }
+    if (pairCount >= MAX_UNIQUE_PAIRS) return -1;
+
+    int idx = pairCount++;
+    wcsncpy(pairs[idx].word, n1, 63);    pairs[idx].word[63] = 0;
+    wcsncpy(pairs[idx].word2, n2, 63);   pairs[idx].word2[63] = 0;
+    wcsncpy(pairs[idx].display, d1, 63);  pairs[idx].display[63] = 0;
+    wcsncpy(pairs[idx].display2, d2, 63); pairs[idx].display2[63] = 0;
+    pairs[idx].count = 0;
+    pairs[idx].hashNext = pairHashTable[bucket];
+    pairHashTable[bucket] = idx;
+    return idx;
+}
+
+typedef struct {
+    wchar_t original[64];
+    wchar_t normalized[64];
+    int significant;   // long enough (MIN_WORD_LENGTH+) and not a stop word
+} RawTok;
+
+/* Splits a title into its raw word tokens, in order, keeping stop words and
+   short words in the stream (just marked not-significant) instead of
+   dropping them. That is what lets buildPairIndex() below tell "two
+   meaningful words right next to each other" (e.g. "אהבה גדולה") apart from
+   "two meaningful words with something between them" (e.g. "אהבה של אמא"),
+   as required: a word - even a filtered-out stop word - between two content
+   words means they are NOT treated as an adjacent pair. */
+static int tokenizeTitle(const wchar_t *title, RawTok *toks, int maxToks) {
+    wchar_t buf[MAX_PATH];
+    wcsncpy(buf, title, MAX_PATH - 1);
+    buf[MAX_PATH - 1] = 0;
+
+    int n = 0;
+    wchar_t *p = buf;
+    while (*p && n < maxToks) {
+        while (*p && !isWordChar(*p)) p++;
+        if (!*p) break;
+
+        wchar_t *start = p;
+        while (*p && isWordChar(*p)) p++;
+        size_t rawLen = (size_t)(p - start);
+        size_t copyLen = rawLen < 63 ? rawLen : 63;
+
+        wcsncpy(toks[n].original, start, copyLen);
+        toks[n].original[copyLen] = 0;
+        toLowerCopy(toks[n].original, toks[n].normalized, 64);
+        toks[n].significant = (rawLen >= MIN_WORD_LENGTH) && (rawLen < 64) &&
+                               !isStopWord(toks[n].normalized);
+        n++;
+    }
+    return n;
+}
+
+/* Per song: which pair-index (into `pairs`) each of its adjacent-word-pairs
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+static int compareWordOrder(const void *pa, const void *pb) {
+    int a = *(const int *)pa;
+    int b = *(const int *)pb;
+    return words[b].count - words[a].count;
+}
+
+/* Runs the whole pipeline; logLineW/setProgress push updates to the UI thread. */
+static void runOrganizer(const wchar_t *sourcePath, int moveMode) {
+    songCount = 0; wordCount = 0; nodePoolCount = 0;
+    copiedCount = 0; skippedDuplicateCount = 0; errorCount = 0;
+    totalFilesSeen = 0; accessDeniedDirs = 0; sampleExtCount = 0;
+    for (int i = 0; i < WORD_HASH_SIZE; i++) wordHashTable[i] = -1;
+--- NEW ---
+static int comparePairOrder(const void *pa, const void *pb) {
+    int a = *(const int *)pa;
+    int b = *(const int *)pb;
+    return pairs[b].count - pairs[a].count;
+}
+
+/* Per song: the pair-index (into `pairs`) of its most-shared qualifying
+   pair, or -1 if none of its pairs is shared with another song. Filled and
+   consumed inside runOrganizer(). */
+static int bestPairOf[MAX_SONGS];
+/* Once each song's best pair is known: assignHead[p] is the first song
+   assigned to group p, assignNext[] threads through the rest - an
+   intrusive singly-linked list over song indices, one list per pair, built
+   fresh each run (a song appears in at most one list, since it has at most
+   one best pair). */
+static int assignHead[MAX_UNIQUE_PAIRS];
+static int assignNext[MAX_SONGS];
+
+/* Runs the whole pipeline; logLineW/setProgress push updates to the UI thread. */
+static void runOrganizer(const wchar_t *sourcePath, int moveMode) {
+    songCount = 0; pairCount = 0;
+    copiedCount = 0; skippedDuplicateCount = 0; errorCount = 0;
+    totalFilesSeen = 0; accessDeniedDirs = 0; sampleExtCount = 0;
+    for (int i = 0; i < PAIR_HASH_SIZE; i++) pairHashTable[i] = -1;
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+    buildWordIndex();
+
+    static int grouped[MAX_SONGS];
+    memset(grouped, 0, sizeof(grouped));
+    for (int w = 0; w < wordCount; w++) {
+        if (words[w].count >= 2) {
+            for (int node = words[w].headNode; node != -1; node = nodePool[node].next)
+                grouped[nodePool[node].songIndex] = 1;
+        }
+    }
+
+    logLineW(L"מעתיק/מעביר לתיקיית השורש...");
+--- NEW ---
+    buildPairIndex();
+
+    /* Each song joins at most one group: the one for its most-shared
+       adjacent-word-pair (a pair counts only once it's shared by 2+ songs).
+       If none of a song's pairs is shared with another song, it stays
+       ungrouped and lands in "שירים שונים" below - there is no fallback to
+       single-word matching. */
+    static int grouped[MAX_SONGS];
+    memset(grouped, 0, sizeof(grouped));
+    for (int i = 0; i < songCount; i++) {
+        int best = -1, bestCount = 0;
+        for (int k = 0; k < songPairCount[i]; k++) {
+            int pi = songPairIdx[i][k];
+            if (pairs[pi].count >= 2 && pairs[pi].count > bestCount) {
+                bestCount = pairs[pi].count;
+                best = pi;
+            }
+        }
+        bestPairOf[i] = best;
+        grouped[i] = (best != -1);
+    }
+
+    for (int p = 0; p < pairCount; p++) assignHead[p] = -1;
+    for (int i = 0; i < songCount; i++) {
+        if (grouped[i]) {
+            int p = bestPairOf[i];
+            assignNext[i] = assignHead[p];
+            assignHead[p] = i;
+        }
+    }
+
+    logLineW(L"מעתיק/מעביר לתיקיית השורש...");
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+    logLineW(L"יוצר תיקיות משותפות...");
+    int folderCount = 0;
+    static int order[MAX_UNIQUE_WORDS];
+    for (int i = 0; i < wordCount; i++) order[i] = i;
+    qsort(order, wordCount, sizeof(int), compareWordOrder);
+
+    for (int oi = 0; oi < wordCount; oi++) {
+        int w = order[oi];
+        if (words[w].count < 2) continue;
+
+        wchar_t folderName[64];
+        wcsncpy(folderName, words[w].display, 63);
+        folderName[63] = 0;
+        sanitizeFileNameInPlace(folderName);
+
+        wchar_t groupDir[MAX_PATH];
+        swprintf(groupDir, MAX_PATH, L"%ls\\%ls", rootDir, folderName);
+        if (!CreateDirectoryW(groupDir, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) {
+            DWORD err = GetLastError();
+            logLineW(L"  שגיאה ביצירת תיקיית '%ls' (קוד %d)", folderName, (int)err);
+            errorCount++;
+            continue;
+        }
+
+        int ok = 0;
+        for (int node = words[w].headNode; node != -1; node = nodePool[node].next)
+            if (copyIntoGroup(&songs[nodePool[node].songIndex], groupDir)) ok++;
+
+        logLineW(L"  %ls  -  %d שירים", folderName, ok);
+        folderCount++;
+    }
+--- NEW ---
+    logLineW(L"יוצר תיקיות משותפות...");
+    int folderCount = 0;
+    static int order[MAX_UNIQUE_PAIRS];
+    for (int i = 0; i < pairCount; i++) order[i] = i;
+    qsort(order, pairCount, sizeof(int), comparePairOrder);
+
+    for (int oi = 0; oi < pairCount; oi++) {
+        int w = order[oi];
+        if (assignHead[w] == -1) continue;   // no song actually settled here as its best pair
+
+        wchar_t folderName[136];
+        swprintf(folderName, 136, L"%ls %ls", pairs[w].display, pairs[w].display2);
+        sanitizeFileNameInPlace(folderName);
+
+        wchar_t groupDir[MAX_PATH];
+        swprintf(groupDir, MAX_PATH, L"%ls\\%ls", rootDir, folderName);
+        if (!CreateDirectoryW(groupDir, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) {
+            DWORD err = GetLastError();
+            logLineW(L"  שגיאה ביצירת תיקיית '%ls' (קוד %d)", folderName, (int)err);
+            errorCount++;
+            continue;
+        }
+
+        int ok = 0;
+        for (int node = assignHead[w]; node != -1; node = assignNext[node])
+            if (copyIntoGroup(&songs[node], groupDir)) ok++;
+
+        logLineW(L"  %ls  -  %d שירים", folderName, ok);
+        folderCount++;
+    }
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+    logLineW(L"שירים ללא שם משותף (\"%ls\"): %d", miscDirName, ungroupedCount);
+--- NEW ---
+    logLineW(L"שירים ללא זוג-מילים משותף (\"%ls\"): %d", miscDirName, ungroupedCount);
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+#define IDC_GROUPBOX1     1009
+#define IDC_GROUPBOX2     1010
+#define IDC_LABEL1        1011
+--- NEW ---
+#define IDC_GROUPBOX1     1009
+#define IDC_GROUPBOX2     1010
+#define IDC_LABEL1        1011
+#define IDC_EXCLUDE_LABEL   1012
+#define IDC_EXCLUDE_LIST    1013
+#define IDC_EXCLUDE_ADD_BTN 1014
+#define IDC_EXCLUDE_REM_BTN 1015
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+static HWND g_hMain, g_hDriveCombo, g_hPathEdit, g_hCopyRadio, g_hMoveRadio;
+static HWND g_hStartBtn, g_hLogEdit, g_hProgress, g_hBrowseBtn;
+--- NEW ---
+static HWND g_hMain, g_hDriveCombo, g_hPathEdit, g_hCopyRadio, g_hMoveRadio;
+static HWND g_hStartBtn, g_hLogEdit, g_hProgress, g_hBrowseBtn;
+static HWND g_hExcludeList, g_hExcludeAddBtn, g_hExcludeRemBtn;
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+/* Modern Explorer-style folder picker (drives, quick access, full window) -
+   the same dialog Windows itself uses, instead of the old-style tree browser. */
+static void browseForFolder(HWND owner) {
+    IFileOpenDialog *dlg = NULL;
+    HRESULT hr = CoCreateInstance(&CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER,
+        &IID_IFileOpenDialog, (void **)&dlg);
+    if (FAILED(hr) || !dlg) {
+        // fallback to the legacy tree browser if the modern dialog is unavailable
+        BROWSEINFOW bi = {0};
+        wchar_t path[MAX_PATH] = L"";
+        bi.hwndOwner = owner;
+        bi.lpszTitle = L"בחר תיקייה או כונן לסריקה";
+        bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE | BIF_EDITBOX;
+        PIDLIST_ABSOLUTE pidl = SHBrowseForFolderW(&bi);
+        if (pidl) {
+            if (SHGetPathFromIDListW(pidl, path)) SetWindowTextW(g_hPathEdit, path);
+            CoTaskMemFree(pidl);
+        }
+        return;
+    }
+
+    DWORD opts = 0;
+    dlg->lpVtbl->GetOptions(dlg, &opts);
+    dlg->lpVtbl->SetOptions(dlg, opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+    dlg->lpVtbl->SetTitle(dlg, L"בחר תיקייה או כונן לסריקה");
+
+    hr = dlg->lpVtbl->Show(dlg, owner);
+    if (SUCCEEDED(hr)) {
+        IShellItem *item = NULL;
+        hr = dlg->lpVtbl->GetResult(dlg, &item);
+        if (SUCCEEDED(hr) && item) {
+            PWSTR path = NULL;
+            hr = item->lpVtbl->GetDisplayName(item, SIGDN_FILESYSPATH, &path);
+            if (SUCCEEDED(hr) && path) {
+                SetWindowTextW(g_hPathEdit, path);
+                CoTaskMemFree(path);
+            }
+            item->lpVtbl->Release(item);
+        }
+    }
+    dlg->lpVtbl->Release(dlg);
+}
+--- NEW ---
+/* Modern Explorer-style folder picker (drives, quick access, full window) -
+   the same dialog Windows itself uses, instead of the old-style tree
+   browser. Shared by the "scan path" picker and the "exclude a folder"
+   picker below; returns 1 and fills outPath on success, 0 if cancelled. */
+static int pickFolder(HWND owner, const wchar_t *dlgTitle, wchar_t *outPath, size_t outSize) {
+    IFileOpenDialog *dlg = NULL;
+    HRESULT hr = CoCreateInstance(&CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER,
+        &IID_IFileOpenDialog, (void **)&dlg);
+    if (FAILED(hr) || !dlg) {
+        // fallback to the legacy tree browser if the modern dialog is unavailable
+        BROWSEINFOW bi = {0};
+        wchar_t path[MAX_PATH] = L"";
+        bi.hwndOwner = owner;
+        bi.lpszTitle = dlgTitle;
+        bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE | BIF_EDITBOX;
+        PIDLIST_ABSOLUTE pidl = SHBrowseForFolderW(&bi);
+        if (pidl) {
+            int ok = SHGetPathFromIDListW(pidl, path);
+            CoTaskMemFree(pidl);
+            if (ok) {
+                wcsncpy(outPath, path, outSize - 1);
+                outPath[outSize - 1] = 0;
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    DWORD opts = 0;
+    dlg->lpVtbl->GetOptions(dlg, &opts);
+    dlg->lpVtbl->SetOptions(dlg, opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+    dlg->lpVtbl->SetTitle(dlg, dlgTitle);
+
+    int result = 0;
+    hr = dlg->lpVtbl->Show(dlg, owner);
+    if (SUCCEEDED(hr)) {
+        IShellItem *item = NULL;
+        hr = dlg->lpVtbl->GetResult(dlg, &item);
+        if (SUCCEEDED(hr) && item) {
+            PWSTR path = NULL;
+            hr = item->lpVtbl->GetDisplayName(item, SIGDN_FILESYSPATH, &path);
+            if (SUCCEEDED(hr) && path) {
+                wcsncpy(outPath, path, outSize - 1);
+                outPath[outSize - 1] = 0;
+                CoTaskMemFree(path);
+                result = 1;
+            }
+            item->lpVtbl->Release(item);
+        }
+    }
+    dlg->lpVtbl->Release(dlg);
+    return result;
+}
+
+static void browseForFolder(HWND owner) {
+    wchar_t path[MAX_PATH];
+    if (pickFolder(owner, L"בחר תיקייה או כונן לסריקה", path, MAX_PATH))
+        SetWindowTextW(g_hPathEdit, path);
+}
+
+/* Opens the same picker and adds the chosen folder to the exclude list
+   (skipping exact duplicates) so scanDir()/isExcludedDir() will skip it -
+   and everything under it - entirely on the next run. */
+static void addExcludedFolder(HWND owner) {
+    if (excludedCount >= MAX_EXCLUDED_DIRS) {
+        MessageBoxW(owner, L"הגעת למספר המרבי של תיקיות להחרגה.", L"שגיאה",
+            MB_OK | MB_ICONWARNING | MB_RTLREADING);
+        return;
+    }
+    wchar_t path[MAX_PATH];
+    if (!pickFolder(owner, L"בחר תיקייה להחרגה מהסריקה", path, MAX_PATH)) return;
+    stripTrailingSlash(path);
+    if (isExcludedDir(path)) return;
+
+    wcsncpy(excludedDirs[excludedCount], path, MAX_PATH - 1);
+    excludedDirs[excludedCount][MAX_PATH - 1] = 0
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+        g_hMoveRadio = CreateWindowExW(rtl, L"BUTTON", L"העברה (מחק מקור)",
+            WS_CHILD | WS_VISIBLE | BS_AUTORADIOBUTTON,
+            0, 0, 0, 0, hwnd, (HMENU)IDC_MOVE_RADIO, NULL, NULL);
+
+        g_hStartBtn = CreateWindowExW(0, L"BUTTON", L"התחל ארגון שירים",
+--- NEW ---
+        g_hMoveRadio = CreateWindowExW(rtl, L"BUTTON", L"העברה (מחק מקור)",
+            WS_CHILD | WS_VISIBLE | BS_AUTORADIOBUTTON,
+            0, 0, 0, 0, hwnd, (HMENU)IDC_MOVE_RADIO, NULL, NULL);
+
+        CreateWindowExW(rtl, L"STATIC", L"תיקיות להחרגה מהסריקה (לא ייסרקו ולא יועתקו):",
+            WS_CHILD | WS_VISIBLE | SS_RIGHT, 20, 172, 500, 20, hwnd, (HMENU)IDC_EXCLUDE_LABEL, NULL, NULL);
+
+        g_hExcludeList = CreateWindowExW(rtl | WS_EX_CLIENTEDGE, L"LISTBOX", NULL,
+            WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_BORDER,
+            0, 0, 0, 0, hwnd, (HMENU)IDC_EXCLUDE_LIST, NULL, NULL);
+
+        g_hExcludeAddBtn = CreateWindowExW(0, L"BUTTON", L"הוסף תיקייה...",
+            WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+            0, 0, 0, 0, hwnd, (HMENU)IDC_EXCLUDE_ADD_BTN, NULL, NULL);
+
+        g_hExcludeRemBtn = CreateWindowExW(0, L"BUTTON", L"הסר נבחרת",
+            WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
+            0, 0, 0, 0, hwnd, (HMENU)IDC_EXCLUDE_REM_BTN, NULL, NULL);
+
+        g_hStartBtn = CreateWindowExW(0, L"BUTTON", L"התחל ארגון שירים",
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+        HWND all[] = { g_hDriveCombo, g_hBrowseBtn, g_hPathEdit, g_hCopyRadio,
+                       g_hMoveRadio, g_hStartBtn, g_hLogEdit };
+--- NEW ---
+        HWND all[] = { g_hDriveCombo, g_hBrowseBtn, g_hPathEdit, g_hCopyRadio,
+                       g_hMoveRadio, g_hExcludeList, g_hExcludeAddBtn, g_hExcludeRemBtn,
+                       g_hStartBtn, g_hLogEdit };
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+        } else if (dis->CtlID == IDC_BROWSE_BTN) {
+            wchar_t text[64];
+            GetWindowTextW(dis->hwndItem, text, 64);
+            drawSecondaryButton(dis, text);
+            return TRUE;
+        }
+--- NEW ---
+        } else if (dis->CtlID == IDC_BROWSE_BTN || dis->CtlID == IDC_EXCLUDE_ADD_BTN ||
+                   dis->CtlID == IDC_EXCLUDE_REM_BTN) {
+            wchar_t text[64];
+            GetWindowTextW(dis->hwndItem, text, 64);
+            drawSecondaryButton(dis, text);
+            return TRUE;
+        }
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+        if (id == IDC_BROWSE_BTN && HIWORD(wp) == BN_CLICKED) {
+            browseForFolder(hwnd);
+        } else if (id == IDC_DRIVE_COMBO && HIWORD(wp) == CBN_SELCHANGE) {
+--- NEW ---
+        if (id == IDC_BROWSE_BTN && HIWORD(wp) == BN_CLICKED) {
+            browseForFolder(hwnd);
+        } else if (id == IDC_EXCLUDE_ADD_BTN && HIWORD(wp) == BN_CLICKED) {
+            addExcludedFolder(hwnd);
+        } else if (id == IDC_EXCLUDE_REM_BTN && HIWORD(wp) == BN_CLICKED) {
+            removeSelectedExcludedFolder();
+        } else if (id == IDC_DRIVE_COMBO && HIWORD(wp) == CBN_SELCHANGE) {
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+            g_running = 1;
+            EnableWindow(g_hStartBtn, FALSE);
+            InvalidateRect(g_hStartBtn, NULL, TRUE);
+--- NEW ---
+            g_running = 1;
+            EnableWindow(g_hStartBtn, FALSE);
+            EnableWindow(g_hExcludeAddBtn, FALSE);
+            EnableWindow(g_hExcludeRemBtn, FALSE);
+            EnableWindow(g_hExcludeList, FALSE);
+            InvalidateRect(g_hStartBtn, NULL, TRUE);
+
+### chat 237 (2026-08-29) | song_organizer_gui.c
+--- OLD ---
+    case WM_APP_DONE: {
+        g_running = 0;
+        EnableWindow(g_hStartBtn, TRUE);
+        InvalidateRect(g_hStartBtn, NULL, TRUE);
+        return 0;
+    }
+--- NEW ---
+    case WM_APP_DONE: {
+        g_running = 0;
+        EnableWindow(g_hStartBtn, TRUE);
+        EnableWindow(g_hExcludeAddBtn, TRUE);
+        EnableWindow(g_hExcludeRemBtn, TRUE);
+        EnableWindow(g_hExcludeList, TRUE);
+        InvalidateRect(g_hStartBtn, NULL, TRUE);
+        return 0;
+    }
+

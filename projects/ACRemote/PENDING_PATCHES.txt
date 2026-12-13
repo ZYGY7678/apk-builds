@@ -1,0 +1,300 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 226 (2026-08-27) | ACRemote/app/src/main/java/com/zigi/acremote/IrProtocol.java
+--- OLD ---
+        public boolean ionizer;  // יונייזר/פלזמה
+        public boolean timerOn;  // טיימר כבוי/דלוק כללי
+    }
+--- NEW ---
+        public boolean ionizer;  // יונייזר/פלזמה
+        public boolean timerOn;  // טיימר כבוי/דלוק כללי
+        public boolean eco;      // חיסכון באנרגיה
+        public boolean display;  // תאורת צג
+        public int timerHours;   // 0 = כבוי, אחרת שעות עד כיבוי/הפעלה
+    }
+
+### chat 226 (2026-08-27) | ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <TextView
+        
+        android:text="@string/controls_section" />
+--- NEW ---
+    <TextView
+        android:id="@+id/controlsLabel"
+        android:text="@string/controls_section" />
+
+### chat 226 (2026-08-27) | ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <TextView
+        
+        android:text="@string/extras_section" />
+--- NEW ---
+    <TextView
+        android:id="@+id/extrasLabel"
+        android:text="@string/extras_section" />
+
+### chat 227 (2026-08-27) | ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <TextView
+        style="@style/SectionLabel"
+        android:text="@string/controls_section" />
+--- NEW ---
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/controls_section" />
+
+### chat 227 (2026-08-27) | ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <TextView
+        style="@style/SectionLabel"
+        android:text="@string/extras_section" />
+--- NEW ---
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/extras_section" />
+
+### chat 228 (2026-08-27) | acremote/ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <Spinner
+        android:id="@+id/brandSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/btn_pill"
+        android:padding="12dp"
+        android:layout_marginBottom="8dp" />
+
+    <Spinner
+        android:id="@+id/savedSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/btn_pill"
+        android:padding="12dp"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/scanBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/scan_btn" />
+--- NEW ---
+    <!-- Brand + saved-AC pickers share one row instead of stacking full-width -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp">
+
+        <Spinner
+            android:id="@+id/brandSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_pill"
+            android:padding="12dp" />
+
+        <Spinner
+            android:id="@+id/savedSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/btn_pill"
+            android:padding="12dp" />
+
+    </LinearLayout>
+
+    <!-- Secondary action - compact instead of a full heavy pill -->
+    <Button
+        android:id="@+id/scanBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:textSize="14sp"
+        android:text="@string/scan_btn" />
+
+### chat 228 (2026-08-27) | acremote/ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/controls_section" />
+
+    <Button
+        android:id="@+id/modeBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/fanBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/timerBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/extras_section" />
+
+    <Button
+        android:id="@+id/swingBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/sleepBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/turboBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/ionizerBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/ecoBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/displayBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+--- NEW ---
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/controls_section" />
+
+    <!-- Mode + Fan side by side; Timer alone below since it's 3 items -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/modeBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/fanBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/timerBtn"
+        style="@style/PillButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/extras_section" />
+
+    <!-- Extras as a compact 2-column grid instead of 6 stacked full-width bars -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/swingBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/sleepBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/turboBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/ionizerBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/ecoBtn"
+            style="@style/PillButton"
+            android:layout_width="0dp"
+            android:layout_h
+
+### chat 228 (2026-08-27) | acremote/ACRemote/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+            android:layout_weight="1" />
+
+</LinearLayout>
+</ScrollView>
+--- NEW ---
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+</LinearLayout>
+</ScrollView>
+

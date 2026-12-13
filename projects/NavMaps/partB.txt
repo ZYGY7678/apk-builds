@@ -1,0 +1,285 @@
+    /** מד מהירות עגול בסגנון Waze + שלט מגבלת מהירות קטן. המספר גולל בעדינות, ובחריגה הטבעת האדומה פועמת. */
+    public static class Speed extends View {
+        private int speed, limit;
+        private boolean over;
+        private float shown;
+        private float pulse;
+        private String unit = "קמ״ש";
+        private Pal pal;
+        private ValueAnimator numAnim, pulseAnim;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        public Speed(Context c, Pal pal) { super(c); this.pal = pal; p.setTextAlign(Paint.Align.CENTER); }
+
+        public void setPal(Pal pal) { this.pal = pal; invalidate(); }
+
+        public void set(int speed, String unit, int limit, boolean over) {
+            if (speed == this.speed && limit == this.limit && over == this.over && unit.equals(this.unit)) return;
+            boolean speedChanged = speed != this.speed;
+            this.speed = speed; this.unit = unit; this.limit = limit; this.over = over;
+            if (speedChanged) goTo(speed); else invalidate();
+            updatePulse();
+        }
+
+        private void goTo(int target) {
+            if (numAnim != null) numAnim.cancel();
+            if (!Anim.on(getContext()) || getWindowToken() == null || Math.abs(target - shown) < 1) {
+                shown = target;
+                invalidate();
+                return;
+            }
+            numAnim = ValueAnimator.ofFloat(shown, target);
+            numAnim.setDuration(320);
+            numAnim.setInterpolator(new DecelerateInterpolator());
+            numAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                public void onAnimationUpdate(ValueAnimator a) {
+                    shown = (Float) a.getAnimatedValue();
+                    invalidate();
+                }
+            });
+            numAnim.start();
+        }
+
+        private void updatePulse() {
+            boolean want = over && Anim.on(getContext()) && getWindowToken() != null;
+            if (want && pulseAnim == null) {
+                pulseAnim = ValueAnimator.ofFloat(0f, 1f);
+                pulseAnim.setDuration(900);
+                pulseAnim.setRepeatCount(ValueAnimator.INFINITE);
+                pulseAnim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    public void onAnimationUpdate(ValueAnimator a) {
+                        pulse = (Float) a.getAnimatedValue();
+                        invalidate();
+                    }
+                });
+                pulseAnim.start();
+            } else if (!want && pulseAnim != null) {
+                pulseAnim.cancel();
+                pulseAnim = null;
+                pulse = 0f;
+                invalidate();
+            }
+        }
+
+        @Override
+        protected void onAttachedToWindow() { super.onAttachedToWindow(); updatePulse(); }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (numAnim != null) { numAnim.cancel(); numAnim = null; }
+            if (pulseAnim != null) { pulseAnim.cancel(); pulseAnim = null; }
+            shown = speed;
+        }
+
+        @Override
+        protected void onDraw(Canvas cv) {
+            float m = Math.min(getWidth(), getHeight());
+            float cx = m * 0.42f, cy = m * 0.57f, R = m * 0.385f;
+            int s = Math.round(shown);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0x33000000);                       // צל רך
+            cv.drawCircle(cx, cy + m * 0.025f, R, p);
+            if (over && pulse > 0f) {                     // טבעת פועמת בחריגה
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(m * 0.04f);
+                p.setColor(Ui.alpha(pal.bad, (int) (170 * (1f - pulse))));
+                cv.drawCircle(cx, cy, R * (1f + 0.12f * pulse), p);
+                p.setStyle(Paint.Style.FILL);
+            }
+            p.setColor(over ? pal.bad : 0xFF222B34);      // עיגול כהה כמו ב-Waze, אדום בחריגה
+            cv.drawCircle(cx, cy, R, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(m * 0.035f);
+            p.setColor(over ? 0xFFFFFFFF : 0xFF4B545E);
+            cv.drawCircle(cx, cy, R, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setTypeface(Typeface.DEFAULT_BOLD);
+            p.setColor(0xFFFFFFFF);
+            p.setTextSize(m * (s >= 100 ? 0.28f : 0.36f));
+            cv.drawText(String.valueOf(s), cx, cy + m * 0.07f, p);
+            p.setTypeface(Typeface.DEFAULT);
+            p.setTextSize(m * 0.11f);
+            p.setColor(over ? 0xFFFFFFFF : 0xFFB5BFC9);
+            cv.drawText(unit, cx, cy + m * 0.22f, p);
+            if (limit > 0) {
+                float sx = m * 0.79f, sy = m * 0.2f, sr = m * 0.19f;
+                p.setColor(0x33000000);
+                cv.drawCircle(sx, sy + m * 0.015f, sr, p);
+                p.setColor(0xFFFFFFFF);
+                cv.drawCircle(sx, sy, sr, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(m * 0.045f);
+                p.setColor(0xFFE02020);
+                cv.drawCircle(sx, sy, sr, p);
+                p.setStyle(Paint.Style.FILL);
+                p.setTypeface(Typeface.DEFAULT_BOLD);
+                p.setColor(0xFF111111);
+                p.setTextSize(m * (limit >= 100 ? 0.15f : 0.19f));
+                cv.drawText(String.valueOf(limit), sx, sy + m * 0.06f, p);
+            }
+        }
+    }
+
+    /** מתג מודרני עם ידית שגולשת (במקום ה-Switch הישן של Holo). */
+    public static class Toggle extends View {
+        private boolean on;
+        private float t;
+        private ValueAnimator va;
+        private final Pal pal;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF rf = new RectF();
+
+        public Toggle(Context c, Pal pal, boolean on) {
+            super(c);
+            this.pal = pal;
+            this.on = on;
+            this.t = on ? 1f : 0f;
+            setFocusable(false);
+            setClickable(false);
+        }
+
+        public boolean isOn() { return on; }
+
+        public void set(boolean v, boolean animate) {
+            if (v == on) return;
+            on = v;
+            if (va != null) va.cancel();
+            if (!animate || !Anim.on(getContext()) || getWindowToken() == null) {
+                t = on ? 1f : 0f;
+                invalidate();
+                return;
+            }
+            va = ValueAnimator.ofFloat(t, on ? 1f : 0f);
+            va.setDuration(220);
+            va.setInterpolator(new DecelerateInterpolator());
+            va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                public void onAnimationUpdate(ValueAnimator a) {
+                    t = (Float) a.getAnimatedValue();
+                    invalidate();
+                }
+            });
+            va.start();
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) { setMeasuredDimension(dp(getContext(), 52), dp(getContext(), 32)); }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (va != null) { va.cancel(); va = null; }
+            t = on ? 1f : 0f;
+        }
+
+        @Override
+        protected void onDraw(Canvas cv) {
+            float w = getWidth(), h = getHeight();
+            float th = h * 0.78f, top = (h - th) / 2f;
+            int off = pal.dark ? 0xFF3A4C5F : 0xFFC7D2DD;
+            int col = (Integer) new ArgbEvaluator().evaluate(t, off, pal.accent);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(col);
+            rf.set(dp(getContext(), 1), top, w - dp(getContext(), 1), top + th);
+            cv.drawRoundRect(rf, th / 2f, th / 2f, p);
+            float kr = th / 2f - dp(getContext(), 3.5f);
+            float x0 = rf.left + th / 2f, x1 = rf.right - th / 2f;
+            float kx = x0 + (x1 - x0) * t, ky = top + th / 2f;
+            p.setColor(0x33000000);
+            cv.drawCircle(kx, ky + dp(getContext(), 1.2f), kr, p);
+            p.setColor(0xFFFFFFFF);
+            cv.drawCircle(kx, ky, kr, p);
+        }
+    }
+
+    /** מד הקלטה חי: מיקרופון פועם, עמודות גובה לפי העוצמה, וטבעת התקדמות עד סיום ההקלטה. */
+    public static class Wave extends View {
+        private final float[] hist = new float[9];
+        private float pulse, progress;
+        private ValueAnimator va;
+        private final Pal pal;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF rf = new RectF();
+
+        public Wave(Context c, Pal pal) {
+            super(c);
+            this.pal = pal;
+            p.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        public void level(int amp) {
+            float v = Math.min(1f, amp / 9000f);
+            for (int i = hist.length - 1; i > 0; i--) hist[i] = hist[i - 1];
+            hist[0] = hist[0] * 0.35f + v * 0.65f;
+            if (va == null) invalidate();   // כשאין אנימציה רצה, מצייר ידנית
+        }
+
+        public void setProgress(float f) { progress = Math.max(0f, Math.min(1f, f)); }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (Anim.on(getContext())) {
+                va = ValueAnimator.ofFloat(0f, 1f);
+                va.setDuration(1100);
+                va.setRepeatCount(ValueAnimator.INFINITE);
+                va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    public void onAnimationUpdate(ValueAnimator a) {
+                        pulse = (Float) a.getAnimatedValue();
+                        invalidate();
+                    }
+                });
+                va.start();
+            }
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (va != null) { va.cancel(); va = null; }
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            setMeasuredDimension(MeasureSpec.getSize(w), dp(getContext(), 120));
+        }
+
+        @Override
+        protected void onDraw(Canvas cv) {
+            Context c = getContext();
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, r = dp(c, 28);
+            // עמודות משני הצדדים
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(dp(c, 5));
+            for (int k = 0; k < hist.length; k++) {
+                float bh = dp(c, 6) + hist[k] * dp(c, 52);
+                int a = 255 - k * 20;
+                p.setColor(Ui.alpha(pal.accent, a));
+                float dx = r + dp(c, 22) + k * dp(c, 11);
+                cv.drawLine(cx + dx, cy - bh / 2f, cx + dx, cy + bh / 2f, p);
+                cv.drawLine(cx - dx, cy - bh / 2f, cx - dx, cy + bh / 2f, p);
+            }
+            // טבעת פועמת
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(Ui.alpha(0xFFFF4D4F, (int) (90 * (1f - pulse))));
+            cv.drawCircle(cx, cy, r * (1f + 0.55f * pulse), p);
+            // עיגול המיקרופון
+            p.setColor(0xFFFF4D4F);
+            cv.drawCircle(cx, cy, r, p);
+            // התקדמות עד הסוף
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(dp(c, 3));
+            p.setColor(0xFFFFFFFF);
+            rf.set(cx - r - dp(c, 5), cy - r - dp(c, 5), cx + r + dp(c, 5), cy + r + dp(c, 5));
+            cv.drawArc(rf, -90, 360f * (1f - progress), false, p);
+            // סמל מיקרופון
+            p.setStrokeWidth(dp(c, 2.6f));
+            p.setColor(0xFFFFFFFF);
+            float u = r * 0.42f;
+            rf.set(cx - u * 0.55f, cy - u * 1.3f, cx + u * 0.55f, cy + u * 0.35f);
+            cv.drawRoundRect(rf, u * 0.55f, u * 0.55f, p);
+            rf.set(cx - u * 1.0f, cy - u * 0.7f, cx + u * 1.0f, cy + u * 1.0f);
+            cv.drawArc(rf, 0, 180, false, p);
+            cv.drawLine(cx, cy + u * 1.0f, cx, cy + u * 1.5f, p);
+        }
+    }

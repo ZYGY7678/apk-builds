@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rendertheme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" map-background="#ECECEC"
+    map-background-outside="#DADADA" version="5" xmlns="http://mapsforge.org/renderTheme"
+    xsi:schemaLocation="http://mapsforge.org/renderTheme https://raw.githubusercontent.com/mapsforge/mapsforge/master/resources/renderTheme.xsd">
+
+    <!-- סגנון מפה בהשראת Waze: רקע אפור בהיר, כבישים לבנים עם מסגרת אפורה, פארקים ירוקים עדינים, מים תכלת -->
+
+    <rule e="way" k="natural" v="issea|sea">
+        <area fill="#BCDDF2" />
+    </rule>
+    <rule e="way" k="natural" v="nosea">
+        <area fill="#ECECEC" stroke="#ECECEC" stroke-width="1.0" />
+    </rule>
+    <rule e="way" k="natural" v="land">
+        <area fill="#ECECEC" stroke="#ECECEC" stroke-width="0.1" />
+    </rule>
+
+    <!-- שטחים -->
+    <rule e="way" k="landuse" v="residential|retail|commercial|industrial" zoom-min="14">
+        <area fill="#E6E6E6" />
+    </rule>
+    <rule e="way" k="amenity" v="school|college|university|hospital" zoom-min="15">
+        <area fill="#E4E4E4" />
+    </rule>
+    <rule e="way" k="leisure|tourism|landuse" v="park|zoo|picnic_site|recreation_ground|garden|village_green|common|grass|playground|pitch|sports_centre" zoom-min="13">
+        <area fill="#D4E8C8" />
+    </rule>
+    <rule e="way" k="natural|landuse" v="forest|wood|scrub|heath|grassland|meadow|orchard|farmland" zoom-min="11">
+        <area fill="#D0E4C2" />
+    </rule>
+    <rule e="way" k="landuse|amenity" v="cemetery|grave_yard" zoom-min="14">
+        <area fill="#D8E6CE" />
+    </rule>
+
+    <!-- מים -->
+    <rule e="way" k="natural|landuse" v="water|reservoir|basin">
+        <area fill="#BCDDF2" />
+    </rule>
+    <rule e="way" k="waterway" v="riverbank">
+        <area fill="#BCDDF2" />
+    </rule>
+    <rule e="way" k="waterway" v="river|canal">
+        <line stroke="#BCDDF2" stroke-width="1.2" />
+    </rule>
+    <rule e="way" k="waterway" v="stream|drain|ditch" zoom-min="14">
+        <line stroke="#BCDDF2" stroke-width="0.6" />
+    </rule>
+
+    <!-- מבנים -->
+    <rule e="way" k="building" v="*" zoom-min="16">
+        <area fill="#DEDEDE" stroke="#D3D3D3" stroke-width="0.1" />
+    </rule>
+
+    <!-- מסילות -->
+    <rule e="way" k="railway" v="rail" zoom-min="12">
+        <line stroke="#C9C9C9" stroke-width="0.5" />
+        <line stroke="#F2F2F2" stroke-dasharray="6,6" stroke-linecap="butt" stroke-width="0.3" />
+    </rule>
+
+    <!-- ===== כבישים: קודם כל המסגרות ===== -->
+    <rule e="way" k="highway" v="service|track" zoom-min="15">
+        <line stroke="#D2D2D2" stroke-width="1.3" />
+    </rule>
+    <rule e="way" k="highway" v="residential|living_street|unclassified|road|pedestrian" zoom-min="14">
+        <line stroke="#CFCFCF" stroke-width="2.0" />
+    </rule>
+    <rule e="way" k="highway" v="tertiary|tertiary_link|secondary_link|primary_link|trunk_link|motorway_link" zoom-min="12">
+        <line stroke="#C6C6C6" stroke-width="2.5" />
+    </rule>
+    <rule e="way" k="highway" v="secondary" zoom-min="10">
+        <line stroke="#C0C0C0" stroke-width="3.0" />
+    </rule>
+    <rule e="way" k="highway" v="primary|trunk" zoom-min="8">
+        <line stroke="#BBBBBB" stroke-width="3.5" />
+    </rule>
+    <rule e="way" k="highway" v="motorway">
+        <line stroke="#B4B4B4" stroke-width="4.0" />
+    </rule>
+
+    <!-- ===== כבישים: מילוי לבן ===== -->
+    <rule e="way" k="highway" v="service|track" zoom-min="15">
+        <line stroke="#FFFFFF" stroke-width="0.9" />
+    </rule>
+    <rule e="way" k="highway" v="residential|living_street|unclassified|road|pedestrian" zoom-min="14">
+        <line stroke="#FFFFFF" stroke-width="1.5" />
+    </rule>
+    <rule e="way" k="highway" v="tertiary|tertiary_link|secondary_link|primary_link|trunk_link|motorway_link" zoom-min="12">
+        <line stroke="#FFFFFF" stroke-width="2.0" />
+    </rule>
+    <rule e="way" k="highway" v="secondary" zoom-min="10">
+        <line stroke="#FFFFFF" stroke-width="2.5" />
+    </rule>
+    <rule e="way" k="highway" v="primary|trunk" zoom-min="8">
+        <line stroke="#FFFFFF" stroke-width="3.0" />
+    </rule>
+    <rule e="way" k="highway" v="motorway">
+        <line stroke="#FFFFFF" stroke-width="3.4" />
+    </rule>
+
+    <!-- שבילים -->
+    <rule e="way" k="highway" v="footway|path|steps|cycleway|bridleway" zoom-min="16">
+        <line stroke="#D6D6D6" stroke-dasharray="4,4" stroke-linecap="butt" stroke-width="0.5" />
+    </rule>
+
+    <!-- ===== שמות רחובות ===== -->
+    <rule e="way" k="highway" v="residential|living_street|unclassified|road|service" zoom-min="16">
+        <pathText fill="#7A7A7A" font-size="11" font-style="bold" k="name" priority="-6" />
+    </rule>
+    <rule e="way" k="highway" v="tertiary|secondary|primary|trunk|motorway" zoom-min="14">
+        <pathText fill="#6A6A6A" font-size="12" font-style="bold" k="name" priority="-7" />
+    </rule>
+
+    <!-- ===== שמות מקומות ===== -->
+    <rule e="node" k="place" v="suburb|neighbourhood|quarter" zoom-min="13">
+        <caption fill="#8A8A8A" font-size="13" font-style="bold" k="name" priority="20"
+            stroke="#ECECEC" stroke-width="2.0" />
+    </rule>
+    <rule e="node" k="place" v="village|hamlet" zoom-min="12">
+        <caption fill="#7E7E7E" font-size="13" font-style="bold" k="name" priority="22"
+            stroke="#ECECEC" stroke-width="2.0" />
+    </rule>
+    <rule e="node" k="place" v="town" zoom-min="8">
+        <caption fill="#707070" font-size="16" font-style="bold" k="name" priority="30"
+            stroke="#ECECEC" stroke-width="2.0" />
+    </rule>
+    <rule e="node" k="place" v="city" zoom-min="5">
+        <caption fill="#606060" font-size="18" font-style="bold" k="name" priority="40"
+            stroke="#ECECEC" stroke-width="2.0" />
+    </rule>
+    <rule e="way" k="leisure|landuse" v="park|garden|recreation_ground" zoom-min="16">
+        <caption fill="#6E8F5E" font-size="12" k="name" priority="-10" />
+    </rule>
+    <rule e="way" k="natural|landuse" v="water|reservoir|basin" zoom-min="14">
+        <caption fill="#6C9CC0" font-size="12" k="name" priority="-10" />
+    </rule>
+</rendertheme>

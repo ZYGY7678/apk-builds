@@ -1,0 +1,8 @@
+Project: GPSOfflineApp
+Status: שוחזר (עם 1 עריכות שלא הוחלו)
+Last chat: 2026-06-14 | chats: 68(06-14), 69(06-14), 70(06-14)
+Files: 20 | unapplied edits: 1
+Chat titles: אפליקציית GPS ללא אינטרנט עם מפות מובנות | בעיה בניווט מפות GPS אופליין | הוספת מפות לאפליקציה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-14:GPSOfflineApp.zip, 2026-06-14:GPSOfflineApp.zip
+Last ZIP/APK you uploaded: 2026-06-14:GPSOfflineApp.zip, 2026-06-14:202006_1_.zip, 2026-06-14:GPSOfflineApp (4).zip
+Files with unapplied edits: README.txt x1

@@ -1,0 +1,9 @@
+Project: SimpleSmsMessenger_keynav
+Status: חלקי
+Last chat: 2026-06-18 | chats: 42(06-03), 43(06-03), 81(06-18)
+Files: 21 | unapplied edits: 4
+Chat titles: התאמת אפליקציה למקשים ל-Android | שינוי אפליקציית SMS לניווט מקשים | Simple SMS Messenger codebase review
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-18:Simple-SMS-Messenger-fixed.zip, 2026-06-18:Simple-SMS-Messenger-fixed-light.zip
+Last ZIP/APK you uploaded: 2026-06-18:BBB.zip
+Missing: מחלקה חסרה: .receivers.SmsReceiver
+Files with unapplied edits: ThreadAdapter.kt x1, Context.kt x1, libs.versions.toml x1, build.gradle.kts x1

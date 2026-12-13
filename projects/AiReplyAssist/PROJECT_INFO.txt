@@ -1,0 +1,7 @@
+Project: AiReplyAssist
+Status: שוחזר
+Last chat: 2026-10-11 | chats: 379(10-11)
+Files: 11 | unapplied edits: 0
+Chat titles: אפליקציה עם כפתור צף ו-AI
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-11:AiReplyAssist.zip, 2026-10-11:AiReply-debug.apk
+Last ZIP/APK you uploaded: 

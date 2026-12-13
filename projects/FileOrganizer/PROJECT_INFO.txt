@@ -1,0 +1,7 @@
+Project: FileOrganizer
+Status: שוחזר
+Last chat: 2026-10-10 | chats: 375(10-10)
+Files: 11 | unapplied edits: 0
+Chat titles: אפליקציה לארגון קבצים בטלפון
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-10:FileOrganizer.zip
+Last ZIP/APK you uploaded: 

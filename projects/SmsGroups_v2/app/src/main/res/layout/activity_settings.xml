@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/my_name" android:textStyle="bold" android:layout_marginTop="8dp"/>
+            <EditText android:id="@+id/etMyName" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:inputType="text"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/font_size" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <SeekBar android:id="@+id/seekFontSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="32" android:min="10" android:focusable="true"/>
+            <TextView android:id="@+id/tvFontSizeVal" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/font_type" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <Spinner android:id="@+id/spinnerFontType" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/font_color" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <Button android:id="@+id/btnFontColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:text="בחר צבע גופן"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/background_color" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <Button android:id="@+id/btnBgColor" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:text="בחר צבע רקע"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/dark_mode" android:textStyle="bold"/>
+                <Switch android:id="@+id/switchDarkMode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:focusable="true"/>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/send_sound" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <Button android:id="@+id/btnSendSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:text="בחר צליל שליחה"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/receive_sound" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <Button android:id="@+id/btnReceiveSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="true" android:text="בחר צליל קבלה"/>
+
+            <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:focusable="true" android:text="שמור הגדרות"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

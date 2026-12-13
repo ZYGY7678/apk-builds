@@ -1,0 +1,8 @@
+Project: MusicPlayer
+Status: שוחזר (עם 1 עריכות שלא הוחלו)
+Last chat: 2026-06-09 | chats: 50(06-07), 51(06-07), 55(06-09), 60(06-09)
+Files: 26 | unapplied edits: 1
+Chat titles: אפליקציית מוזיקה עם מקשים לשיאומי | הנחיות לשינוי | המרת אפליקציית ADB ל-APK | Gradle dependency cache corruption error
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-07:MusicPlayer_v12.zip, 2026-06-07:MusicPlayer_v13.zip, 2026-06-09:MusicPlayer_v14_apk_ready.zip, 2026-06-09:MusicPlayer_fixed.zip
+Last ZIP/APK you uploaded: 2026-06-07:MusicPlayer (6).zip, 2026-06-09:MusicPlayer_v13.zip, 2026-06-09:musicplayer (7).zip
+Files with unapplied edits: AndroidManifest.xml x1

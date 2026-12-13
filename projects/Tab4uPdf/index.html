@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הורדת שירים מטאב 4 כ-PDF</title>
+<style>
+  body{font-family:Arial,sans-serif;max-width:640px;margin:30px auto;padding:0 16px;background:#f5f5f5}
+  h1{font-size:22px}
+  input{width:100%;box-sizing:border-box;padding:12px;font-size:17px;margin:6px 0 12px;border:1px solid #bbb;border-radius:8px}
+  button{padding:12px 22px;font-size:17px;border:0;border-radius:8px;cursor:pointer;margin-left:8px}
+  #go{background:#1a73e8;color:#fff} #stop{background:#c62828;color:#fff}
+  .bar{height:18px;background:#ddd;border-radius:9px;overflow:hidden;margin:16px 0 6px}
+  #fill{height:100%;width:0;background:#2e7d32;transition:width .3s}
+  #log{background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px;height:260px;overflow:auto;font-size:14px;white-space:pre-wrap}
+  small{color:#666}
+</style>
+</head>
+<body>
+<h1>הורדת כל השירים של זמר כ-PDF</h1>
+<label>שם הזמר</label>
+<input id="name" placeholder="למשל: אריק איינשטיין">
+<label>קישור לדף הזמר בטאב 4 <small>(אופציונלי – אם החיפוש לא מוצא)</small></label>
+<input id="url" placeholder="https://www.tab4u.com/tabs/artists/...">
+<button id="go">התחל</button><button id="stop">עצור</button>
+<div class="bar"><div id="fill"></div></div>
+<div id="count"></div>
+<div id="log"></div>
+<script>
+const $=id=>document.getElementById(id);
+$('go').onclick=()=>fetch('/start',{method:'POST',body:JSON.stringify({name:$('name').value,url:$('url').value})});
+$('stop').onclick=()=>fetch('/stop',{method:'POST',body:'{}'});
+async function tick(){
+  try{
+    const s=await (await fetch('/status')).json();
+    const pct=s.total?Math.round((s.done+s.failed)/s.total*100):0;
+    $('fill').style.width=pct+'%';
+    $('count').textContent=s.total?`נשמרו ${s.done} מתוך ${s.total}`+(s.failed?` | נכשלו ${s.failed}`:''):'';
+    const l=$('log'),bottom=l.scrollTop+l.clientHeight>=l.scrollHeight-30;
+    l.textContent=s.log.join('\n'); if(bottom) l.scrollTop=l.scrollHeight;
+    $('go').disabled=s.running;
+  }catch(e){}
+  setTimeout(tick,1000);
+}
+tick();
+</script>
+</body>
+</html>

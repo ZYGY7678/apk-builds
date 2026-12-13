@@ -1,0 +1,8 @@
+Project: ClassicHome
+Status: חלקי
+Last chat: 2026-08-06 | chats: 193(08-06), 196(08-06)
+Files: 12 | unapplied edits: 18
+Chat titles: תוספות לתפריט האפליקציות באנדרואיד | Gradle compileOnly configuration placeme
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-06:ClassicHome-Launcher-Mod-updated.zip, 2026-08-06:ClassicHome-AndroidStudio-Project.zip, 2026-08-06:ClassicHome-AndroidStudio-Project-fixed.zip
+Last ZIP/APK you uploaded: 2026-08-06:ClassicHome-AndroidStudio-Project (9).zip
+Files with unapplied edits: MainMenuActivity.java x5, HebrewDatePicker.java x3, MainMenuAdapter.java x2, strings.xml x2, HomeApplication.java x2, arrays.xml x1, styles.xml x1, dimens.xml x1

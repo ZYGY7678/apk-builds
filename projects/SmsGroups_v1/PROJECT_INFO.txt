@@ -1,0 +1,9 @@
+Project: SmsGroups_v1
+Status: חלקי
+Last chat: 2026-08-03 | chats: 32(05-28), 33(05-28), 45(06-03), 169(07-27), 184(08-03), 185(08-03)
+Files: 75 | unapplied edits: 36
+Chat titles: אפליקציית SMS עם תמיכה בקבוצות | עזרה בתיקון שגיאה | Test my function | אפליקציית הודעות קבוצתית עם SMS | זיהוי הודעות בקבוצות SMS | פתרון בעיית מקום בדיסק ב-Windows
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-05-28:smsgroups_update.zip, 2026-08-03:sms-groups-fixed.zip, 2026-08-03:sms-groups-debug.apk, 2026-08-03:sms-groups-ai-chat.zip
+Last ZIP/APK you uploaded: 2026-06-03:SMSGroups.zip, 2026-08-03:sms-groups-fixed.zip, 2026-08-03:sms-groups-fixed (1).zip
+Missing: layout חסר: activity_edit_group; layout חסר: item_msg_in; layout חסר: item_msg_out; מחלקה חסרה: .GroupChatActivity
+Files with unapplied edits: strings.xml x14, MainActivity.java x6, SettingsActivity.java x4, menu_main.xml x3, Prefs.java x2, AndroidManifest.xml x2, Notifier.java x2, activity_about.xml x1

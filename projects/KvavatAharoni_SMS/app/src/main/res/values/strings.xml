@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">קבוצת אהרוני</string>
+    <string name="create_group">יצירת קבוצה חדשה</string>
+    <string name="settings">הגדרות</string>
+    <string name="about">אודות</string>
+    <string name="new_group">קבוצה חדשה</string>
+    <string name="group_name">שם הקבוצה</string>
+    <string name="add_contact">הוסף איש קשר</string>
+    <string name="create">צור קבוצה</string>
+    <string name="send">שלח</string>
+    <string name="type_message">כתוב הודעה...</string>
+    <string name="no_messages_yet">אין הודעות עדיין</string>
+    <string name="no_groups_yet">אין קבוצות עדיין\nלחץ + להוספת קבוצה</string>
+    <string name="user_name">השם שלך (יופיע בהודעות)</string>
+    <string name="dark_mode">מצב כהה</string>
+    <string name="font_size">גודל גופן</string>
+    <string name="font_color">צבע גופן</string>
+    <string name="bg_color">צבע רקע</string>
+    <string name="font_type">סוג גופן</string>
+    <string name="send_sound">צליל שליחה</string>
+    <string name="recv_sound">צליל קבלה</string>
+    <string name="save">שמור הגדרות</string>
+    <string name="settings_saved">ההגדרות נשמרו!</string>
+    <string name="about_text">קבוצת אהרוני\nגרסה 1.0\n\nפותח על ידי @חייא שיאומי\nממתמחים טופ\n\nאפליקציה לניהול קבוצות SMS ללא אינטרנט</string>
+    <string name="enter_group_name">הכנס שם לקבוצה</string>
+    <string name="add_at_least_one_contact">הוסף לפחות איש קשר אחד</string>
+    <string name="contact_already_added">איש קשר כבר נוסף</string>
+    <string name="group_created">הקבוצה נוצרה!</string>
+    <string name="set_username_first">הגדר את שמך בהגדרות קודם</string>
+    <string name="no_members">אין חברים בקבוצה</string>
+    <string name="sms_permission_needed">נדרשת הרשאת SMS</string>
+    <string name="manage_members">נהל חברים</string>
+    <string name="remove_member">הסר</string>
+    <string name="new_message_notification">הודעה חדשה</string>
+    <string name="delete_group">מחיקת קבוצה</string>
+    <string name="delete_group_confirm">האם למחוק את הקבוצה וכל ההודעות?</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="change_group_image">שנה תמונת קבוצה</string>
+    <string name="enter_name">הכנס שם</string>
+    <string name="send_sound_set">צליל שליחה הוגדר</string>
+    <string name="recv_sound_set">צליל קבלה הוגדר</string>
+    <string name="members">חברים</string>
+    <string name="symbol">סימן</string>
+</resources>

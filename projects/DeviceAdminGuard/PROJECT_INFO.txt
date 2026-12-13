@@ -1,0 +1,7 @@
+Project: DeviceAdminGuard
+Status: שוחזר
+Last chat: 2026-10-22 | chats: 398(10-22)
+Files: 13 | unapplied edits: 0
+Chat titles: יצירת אפליקציה שמונעת גישה להגדרות מנהל
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-22:DeviceAdminGuard.zip, 2026-10-22:DeviceAdminGuard.apk
+Last ZIP/APK you uploaded: 

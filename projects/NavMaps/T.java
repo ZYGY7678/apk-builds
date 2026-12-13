@@ -1,0 +1,1 @@
+public class T { static class A extends Missing { protected void f() { super.f(); } } }

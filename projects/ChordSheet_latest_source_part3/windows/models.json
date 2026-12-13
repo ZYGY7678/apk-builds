@@ -1,0 +1,19 @@
+{
+  "_comment": "Single source of truth for the models. Same URLs/hashes as app/build.gradle.kts and .github/workflows/build.yml (Android build). Read by windows/scripts/fetch_models.py and (part 2) by the desktop app's first-run downloader.",
+  "asr": {
+    "folder": "model",
+    "base_url": "https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he/resolve/ee769a2a13b887f91572eec349458bfb0fe79e7a/sherpa-onnx",
+    "files": ["encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt"],
+    "sha256": {}
+  },
+  "sep": {
+    "folder": "sep",
+    "archive_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2",
+    "archive_sha256": "d54561979bd2e08a51e7dbd99ac36bb47564e089eefd403636dbca93e811bba2",
+    "archive_inner_dir": "sherpa-onnx-spleeter-2stems-fp16",
+    "sha256": {
+      "vocals.fp16.onnx": "24cef84aedcd1fe87c0b743ef3370ad34dc1fabf6c9014d6128a75a538c7b668",
+      "accompaniment.fp16.onnx": "d14cea55793cc531a5875f5f4da08207d1c5ab9292e8e0099a104eecb014fcc0"
+    }
+  }
+}

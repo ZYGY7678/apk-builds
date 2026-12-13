@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorPrimary">#FF6B35</item>
+        <item name="android:actionBarStyle">@style/AppActionBar</item>
+        <item name="android:textColorPrimary">#E0E0F0</item>
+        <item name="android:textColorSecondary">#9090C0</item>
+    </style>
+
+    <style name="AppActionBar" parent="android:Widget.Holo.ActionBar">
+        <item name="android:background">#252545</item>
+        <item name="android:titleTextStyle">@style/ActionBarTitle</item>
+    </style>
+
+    <style name="ActionBarTitle" parent="android:TextAppearance.Holo.Widget.ActionBar.Title">
+        <item name="android:textColor">#F0F0FF</item>
+    </style>
+
+    <!-- Settings row: horizontal, 52dp tall, padding 0 16dp -->
+    <style name="SettingsRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+    </style>
+
+    <style name="SettingsRowText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">#E0E0F0</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0.5dp</item>
+        <item name="android:background">#2D2D4A</item>
+        <item name="android:layout_marginLeft">16dp</item>
+        <item name="android:layout_marginRight">16dp</item>
+    </style>
+
+</resources>

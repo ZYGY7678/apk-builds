@@ -1,0 +1,580 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 184 (2026-08-03) | work/extracted/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="err_name_required">Please enter a group name</string>
+--- NEW ---
+    <string name="err_name_required">Please enter a group name</string>
+    <string name="auto_group_name">New group (%1$s)</string>
+
+
+### chat 184 (2026-08-03) | work/extracted/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <string name="err_name_required">נא להזין שם לקבוצה</string>
+--- NEW ---
+    <string name="err_name_required">נא להזין שם לקבוצה</string>
+    <string name="auto_group_name">קבוצה חדשה (%1$s)</string>
+
+
+### chat 184 (2026-08-03) | work/extracted/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="about_tagline">The world\'s first group messaging built on plain SMS.</string>
+--- NEW ---
+    <string name="about_tagline">The world\'s first group messaging built on plain SMS.</string>
+    <string name="about_developer">Developed by Haya Xiaomi, Mitmachim Top</string>
+
+### chat 184 (2026-08-03) | work/extracted/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <string name="about_tagline">אפליקציית הקבוצות הראשונה בעולם המבוססת על SMS בלבד.</string>
+--- NEW ---
+    <string name="about_tagline">אפליקציית הקבוצות הראשונה בעולם המבוססת על SMS בלבד.</string>
+    <string name="about_developer">פותח ע"י חייא שיאומי, מתמחים טופ</string>
+
+### chat 184 (2026-08-03) | work/extracted/app/src/main/res/layout/activity_about.xml
+--- OLD ---
+        android:text="@string/about_tagline"
+        android:alpha="0.8" />
+</LinearLayout>
+--- NEW ---
+        android:text="@string/about_tagline"
+        android:alpha="0.8" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/about_developer"
+        android:textSize="13sp"
+        android:alpha="0.6" />
+</LinearLayout>
+
+### chat 185 (2026-08-03) | sms/app/src/main/java/com/smsgroups/app/util/Prefs.java
+--- OLD ---
+    // ---- Message templates (stored as a newline-separated list) ----
+    public String templatesRaw() { return sp.getString("templates", ""); }
+    public void setTemplatesRaw(String v) { sp.edit().putString("templates", v).apply(); }
+}
+--- NEW ---
+    // ---- Message templates (stored as a newline-separated list) ----
+    public String templatesRaw() { return sp.getString("templates", ""); }
+    public void setTemplatesRaw(String v) { sp.edit().putString("templates", v).apply(); }
+
+    // ---- AI chat (Gemini) ----
+    /** Each user supplies their own key; nothing is bundled with the app or sent anywhere but Google. */
+    public String aiApiKey() { return sp.getString("ai_api_key", ""); }
+    public void setAiApiKey(String v) { sp.edit().putString("ai_api_key", v == null ? "" : v.trim()).apply(); }
+
+    public String aiModel() { return sp.getString("ai_model", "gemini-2.0-flash"); }
+    public void setAiModel(String v) { sp.edit().putString("ai_model", v).apply(); }
+}
+
+### chat 185 (2026-08-03) | sms/app/src/main/AndroidManifest.xml
+--- OLD ---
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+--- NEW ---
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+### chat 185 (2026-08-03) | sms/app/src/main/AndroidManifest.xml
+--- OLD ---
+        <activity
+            android:name=".ui.SettingsActivity"
+--- NEW ---
+        <activity
+            android:name=".ui.AiChatActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/menu/menu_main.xml
+--- OLD ---
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+--- NEW ---
+    <item
+        android:id="@+id/action_ai_chat"
+        android:title="@string/ai_chat_title"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+
+### chat 185 (2026-08-03) | sms/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+--- NEW ---
+        if (id == R.id.action_ai_chat) { startActivity(new Intent(this, AiChatActivity.class)); return true; }
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values/strings.xml
+--- OLD ---
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to SMS Groups</string>
+--- NEW ---
+    <!-- AI chat (Gemini) -->
+    <string name="ai_chat_title">AI Chat</string>
+    <string name="ai_chat_hint">Message the AI…</string>
+    <string name="ai_chat_empty">No messages yet — say hi!</string>
+    <string name="ai_api_key_title">Gemini API key</string>
+    <string name="ai_api_key_hint">Paste your API key</string>
+    <string name="ai_api_key_explain">Each person uses their own Gemini API key. Get a free one at aistudio.google.com and paste it below. It is stored only on this device.</string>
+    <string name="ai_api_key_missing">No API key saved — the chat will not work without one</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to SMS Groups</string>
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <!-- קבלת פנים -->
+    <string name="welcome_title">ברוכים הבאים ל-SMS קבוצות</string>
+--- NEW ---
+    <!-- צאט בינה מלאכותית (Gemini) -->
+    <string name="ai_chat_title">צאט AI</string>
+    <string name="ai_chat_hint">כתוב הודעה לבינה המלאכותית…</string>
+    <string name="ai_chat_empty">אין הודעות עדיין — כתבו שלום!</string>
+    <string name="ai_api_key_title">מפתח API של Gemini</string>
+    <string name="ai_api_key_hint">הדבק כאן את המפתח שלך</string>
+    <string name="ai_api_key_explain">כל משתמש צריך להזין מפתח API משלו של Gemini. אפשר לקבל מפתח חינם בכתובת aistudio.google.com ולהדביק אותו כאן. המפתח נשמר רק במכשיר הזה.</string>
+    <string name="ai_api_key_missing">לא נשמר מפתח API — הצ׳אט לא יעבוד בלעדיו</string>
+
+    <!-- קבלת פנים -->
+    <string name="welcome_title">ברוכים הבאים ל-SMS קבוצות</string>
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/menu/menu_main.xml
+--- OLD ---
+    <item
+        android:id="@+id/action_ai_chat"
+        android:title="@string/ai_chat_title"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+--- NEW ---
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+
+### chat 185 (2026-08-03) | sms/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+        if (id == R.id.action_ai_chat) { startActivity(new Intent(this, AiChatActivity.class)); return true; }
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+--- NEW ---
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+
+### chat 185 (2026-08-03) | sms/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+        list = findViewById(R.id.list);
+        TextView empty = findViewById(R.id.empty);
+        list.setEmptyView(empty);
+        adapter = new GroupAdapter(this);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener((parent, view, position, id) -> openGroup(adapter.getItem(position)));
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            showGroupActions(adapter.getItem(position));
+            return true;
+        });
+
+        findViewById(R.id.fab).setOnClickListener(v ->
+                startActivity(new Intent(this, CreateGroupActivity.class)));
+    }
+--- NEW ---
+        list = findViewById(R.id.list);
+        TextView empty = findViewById(R.id.empty);
+        list.setEmptyView(empty);
+
+        list.addHeaderView(buildAiChatRow(), null, false);
+
+        adapter = new GroupAdapter(this);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            int i = position - list.getHeaderViewsCount();
+            if (i < 0 || i >= adapter.getCount()) return;
+            openGroup(adapter.getItem(i));
+        });
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            int i = position - list.getHeaderViewsCount();
+            if (i < 0 || i >= adapter.getCount()) return false;
+            showGroupActions(adapter.getItem(i));
+            return true;
+        });
+
+        findViewById(R.id.fab).setOnClickListener(v ->
+                startActivity(new Intent(this, CreateGroupActivity.class)));
+    }
+
+    /** Builds a row that looks exactly like a regular group entry, pinned above the real groups. */
+    private View buildAiChatRow() {
+        View v = getLayoutInflater().inflate(R.layout.item_group, null, false);
+        View colorBar = v.findViewById(R.id.color_bar);
+        ImageView avatar = v.findViewById(R.id.avatar);
+        TextView name = v.findViewById(R.id.name);
+        TextView time = v.findViewById(R.id.time);
+        TextView preview = v.findViewById(R.id.preview);
+        TextView flags = v.findViewById(R.id.flags);
+        View badge = v.findViewById(R.id.badge);
+
+        int color = 0xFF1E88E5;
+        colorBar.setBackgroundColor(color);
+        name.setText(R.string.ai_chat_title);
+        time.setText("");
+        preview.setText(R.string.ai_chat_row_preview);
+        flags.setText("🤖");
+        badge.setVisibility(View.GONE);
+        avatar.setImageDrawable(com.smsgroups.app.util.AvatarUtil.avatar("AI", color, Prefs.get(this).roundAvatars()));
+
+        v.setOnClickListener(view -> startActivity(new Intent(this, AiChatActivity.class)));
+        v.setBackgroundResource(android.R.color.transparent);
+        return v;
+    }
+
+### chat 185 (2026-08-03) | sms/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+import android.widget.EditText;
+import android.widget.LinearLayout;
+--- NEW ---
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="ai_chat_empty">No messages yet — say hi!</string>
+--- NEW ---
+    <string name="ai_chat_empty">No messages yet — say hi!</string>
+    <string name="ai_chat_row_preview">Chat with an AI assistant</string>
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <string name="ai_chat_empty">אין הודעות עדיין — כתבו שלום!</string>
+--- NEW ---
+    <string name="ai_chat_empty">אין הודעות עדיין — כתבו שלום!</string>
+    <string name="ai_chat_row_preview">שיחה עם עוזר בינה מלאכותית</string>
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="ai_api_key_explain">Each person uses their own Gemini API key. Get a free one at aistudio.google.com and paste it below. It is stored only on this device.</string>
+--- NEW ---
+    <string name="ai_api_key_explain">Each person uses their own Gemini API key. Get one and see instructions here: https://mitmachim.top/post/1207480 — then paste it below. It is stored only on this device.</string>
+
+### chat 185 (2026-08-03) | sms/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <string name="ai_api_key_explain">כל משתמש צריך להזין מפתח API משלו של Gemini. אפשר לקבל מפתח חינם בכתובת aistudio.google.com ולהדביק אותו כאן. המפתח נשמר רק במכשיר הזה.</string>
+--- NEW ---
+    <string name="ai_api_key_explain">כל משתמש צריך להזין מפתח API משלו של Gemini. אפשר לקבל מפתח ולראות הוראות בקישור: https://mitmachim.top/post/1207480 ואז להדביק אותו כאן. המפתח נשמר רק במכשיר הזה.</string>
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/menu/menu_main.xml
+--- OLD ---
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+--- NEW ---
+    <item
+        android:id="@+id/action_ai_chat"
+        android:title="@string/ai_chat_title"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/action_stats"
+        android:title="@string/action_stats"
+        android:showAsAction="never" />
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+--- NEW ---
+        if (id == R.id.action_ai_chat) { startActivity(new Intent(this, AiChatActivity.class)); return true; }
+        if (id == R.id.action_stats) { startActivity(new Intent(this, StatsActivity.class)); return true; }
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/MainActivity.java
+--- OLD ---
+        list = findViewById(R.id.list);
+        TextView empty = findViewById(R.id.empty);
+        list.setEmptyView(empty);
+
+        list.addHeaderView(buildAiChatRow(), null, false);
+
+        adapter = new GroupAdapter(this);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            int i = position - list.getHeaderViewsCount();
+            if (i < 0 || i >= adapter.getCount()) return;
+            openGroup(adapter.getItem(i));
+        });
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            int i = position - list.getHeaderViewsCount();
+            if (i < 0 || i >= adapter.getCount()) return false;
+            showGroupActions(adapter.getItem(i));
+            return true;
+        });
+
+        findViewById(R.id.fab).setOnClickListener(v ->
+                startActivity(new Intent(this, CreateGroupActivity.class)));
+    }
+
+    /** Builds a row that looks exactly like a regular group entry, pinned above the real groups. */
+    private View buildAiChatRow() {
+        View v = getLayoutInflater().inflate(R.layout.item_group, null, false);
+        View colorBar = v.findViewById(R.id.color_bar);
+        ImageView avatar = v.findViewById(R.id.avatar);
+        TextView name = v.findViewById(R.id.name);
+        TextView time = v.findViewById(R.id.time);
+        TextView preview = v.findViewById(R.id.preview);
+        TextView flags = v.findViewById(R.id.flags);
+        View badge = v.findViewById(R.id.badge);
+
+        int color = 0xFF1E88E5;
+        colorBar.setBackgroundColor(color);
+        name.setText(R.string.ai_chat_title);
+        time.setText("");
+        preview.setText(R.string.ai_chat_row_preview);
+        flags.setText("🤖");
+        badge.setVisibility(View.GONE);
+        avatar.setImageDrawable(com.smsgroups.app.util.AvatarUtil.avatar("AI", color, Prefs.get(this).roundAvatars()));
+
+        v.setOnClickListener(view -> startActivity(new Intent(this, AiChatActivity.class)));
+        v.setBackgroundResource(android.R.color.transparent);
+        return v;
+    }
+--- NEW ---
+        list = findViewById(R.id.list);
+        TextView empty = findViewById(R.id.empty);
+        list.setEmptyView(empty);
+
+        adapter = new GroupAdapter(this);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener((parent, view, position, id) -> openGroup(adapter.getItem(position)));
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            showGroupActions(adapter.getItem(position));
+            return true;
+        });
+
+        findViewById(R.id.fab).setOnClickListener(v ->
+                startActivity(new Intent(this, CreateGroupActivity.class)));
+    }
+
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/values/strings.xml
+--- OLD ---
+    <string name="ai_api_key_missing">No API key saved — the chat will not work without one</string>
+--- NEW ---
+    <string name="ai_api_key_missing">No API key saved — the chat will not work without one</string>
+    <string name="ai_api_key_open_link">🔗 Open link to get an API key</string>
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <string name="ai_api_key_missing">לא נשמר מפתח API — הצ׳אט לא יעבוד בלעדיו</string>
+--- NEW ---
+    <string name="ai_api_key_missing">לא נשמר מפתח API — הצ׳אט לא יעבוד בלעדיו</string>
+    <string name="ai_api_key_open_link">🔗 פתח קישור לקבלת מפתח API</string>
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/util/Prefs.java
+--- OLD ---
+    public String aiModel() { return sp.getString("ai_model", "gemini-2.0-flash"); }
+    public void setAiModel(String v) { sp.edit().putString("ai_model", v).apply(); }
+}
+--- NEW ---
+    public String aiModel() { return sp.getString("ai_model", "gemini-2.0-flash"); }
+    public void setAiModel(String v) { sp.edit().putString("ai_model", v).apply(); }
+
+    // ---- Sounds (send / receive), empty string = silenced ----
+    public String sendSoundUri() { return sp.getString("send_sound_uri", defaultSoundUri()); }
+    public void setSendSoundUri(String v) { sp.edit().putString("send_sound_uri", v == null ? "" : v).apply(); }
+
+    public String receiveSoundUri() { return sp.getString("receive_sound_uri", defaultSoundUri()); }
+    public void setReceiveSoundUri(String v) { sp.edit().putString("receive_sound_uri", v == null ? "" : v).apply(); }
+
+    private static String defaultSoundUri() {
+        android.net.Uri u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+        return u != null ? u.toString() : "";
+    }
+}
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/sms/SmsSender.java
+--- OLD ---
+        if (!recipients.isEmpty()) {
+            deliver(ctx, g, text, msgId, recipients);
+        }
+        broadcastChanged(ctx, g.id, msgId);
+--- NEW ---
+        if (!recipients.isEmpty()) {
+            deliver(ctx, g, text, msgId, recipients);
+        }
+        com.smsgroups.app.util.SoundUtil.playSend(ctx);
+        broadcastChanged(ctx, g.id, msgId);
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/sms/Notifier.java
+--- OLD ---
+        if (nm.getNotificationChannel(CHANNEL) == null) {
+            NotificationChannel ch = new NotificationChannel(
+                    CHANNEL, c.getString(R.string.groups_title), NotificationManager.IMPORTANCE_HIGH);
+            ch.enableVibration(true);
+            nm.createNotificationChannel(ch);
+        }
+--- NEW ---
+        if (nm.getNotificationChannel(CHANNEL) == null) {
+            NotificationChannel ch = new NotificationChannel(
+                    CHANNEL, c.getString(R.string.groups_title), NotificationManager.IMPORTANCE_HIGH);
+            ch.enableVibration(true);
+            ch.setSound(null, null); // we play the user's chosen sound ourselves, to support "no sound" too
+            nm.createNotificationChannel(ch);
+        }
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/sms/Notifier.java
+--- OLD ---
+        nm.notify((int) g.id, b.build());
+    }
+--- NEW ---
+        nm.notify((int) g.id, b.build());
+        com.smsgroups.app.util.SoundUtil.playReceive(c);
+    }
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/layout/activity_settings.xml
+--- OLD ---
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/app_lock"
+            android:textStyle="bold" />
+--- NEW ---
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/sounds_title"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/send_sound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/send_sound" />
+
+        <Button
+            android:id="@+id/receive_sound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/receive_sound" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/app_lock"
+            android:textStyle="bold" />
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/values/strings.xml
+--- OLD ---
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to SMS Groups</string>
+--- NEW ---
+    <!-- Sounds -->
+    <string name="sounds_title">Sounds</string>
+    <string name="send_sound">Send sound…</string>
+    <string name="receive_sound">Receive sound…</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to SMS Groups</string>
+
+### chat 185 (2026-08-03) | sms2/app/src/main/res/values-iw/strings.xml
+--- OLD ---
+    <!-- קבלת פנים -->
+    <string name="welcome_title">ברוכים הבאים ל-SMS קבוצות</string>
+--- NEW ---
+    <!-- צלילים -->
+    <string name="sounds_title">צלילים</string>
+    <string name="send_sound">צליל שליחה…</string>
+    <string name="receive_sound">צליל קבלה…</string>
+
+    <!-- קבלת פנים -->
+    <string name="welcome_title">ברוכים הבאים ל-SMS קבוצות</string>
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/SettingsActivity.java
+--- OLD ---
+        setupLock();
+        setupBackup();
+    }
+--- NEW ---
+        setupLock();
+        setupBackup();
+        setupSounds();
+    }
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/SettingsActivity.java
+--- OLD ---
+    private static final int REQ_RESTORE = 91;
+--- NEW ---
+    private static final int REQ_RESTORE = 91;
+    private static final int REQ_SEND_SOUND = 92;
+    private static final int REQ_RECEIVE_SOUND = 93;
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/SettingsActivity.java
+--- OLD ---
+    // ------------------------------------------------------- Backup / restore
+--- NEW ---
+    // ----------------------------------------------------------------- Sounds
+
+    private void setupSounds() {
+        findViewById(R.id.send_sound).setOnClickListener(v ->
+                pickSound(REQ_SEND_SOUND, prefs.sendSoundUri()));
+        findViewById(R.id.receive_sound).setOnClickListener(v ->
+                pickSound(REQ_RECEIVE_SOUND, prefs.receiveSoundUri()));
+    }
+
+    /** Opens the system sound picker; it already offers a "Silent" option to cancel the sound. */
+    private void pickSound(int requestCode, String currentUri) {
+        Intent i = new Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_NOTIFICATION);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false);
+        Uri existing = (currentUri != null && currentUri.length() > 0) ? Uri.parse(currentUri) : null;
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing);
+        startActivityForResult(i, requestCode);
+    }
+
+    // ------------------------------------------------------- Backup / restore
+
+### chat 185 (2026-08-03) | sms2/app/src/main/java/com/smsgroups/app/ui/SettingsActivity.java
+--- OLD ---
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_RESTORE && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            Uri uri = data.getData();
+            boolean ok = BackupUtil.restore(this, uri);
+            Toast.makeText(this, ok ? R.string.restore_done : R.string.restore_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+--- NEW ---
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_RESTORE && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            Uri uri = data.getData();
+            boolean ok = BackupUtil.restore(this, uri);
+            Toast.makeText(this, ok ? R.string.restore_done : R.string.restore_failed, Toast.LENGTH_LONG).show();
+        }
+        if (requestCode == REQ_SEND_SOUND || requestCode == REQ_RECEIVE_SOUND) {
+            Uri picked = data != null
+                    ? data.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+                    : null;
+            String value = picked != null ? picked.toString() : ""; // empty = user chose "Silent"
+            if (requestCode == REQ_SEND_SOUND) prefs.setSendSoundUri(value);
+            else prefs.setReceiveSoundUri(value);
+        }
+    }
+

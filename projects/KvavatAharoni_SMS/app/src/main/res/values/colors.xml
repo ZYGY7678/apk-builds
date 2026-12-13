@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1976D2</color>
+    <color name="colorPrimaryDark">#0D47A1</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="colorPrimaryDark_dark">#121212</color>
+    <color name="colorPrimary_dark">#1E1E1E</color>
+    <color name="colorAccent_dark">#BB86FC</color>
+    <color name="msgSentBg">#DCF8C6</color>
+    <color name="msgRecvBg">#FFFFFF</color>
+    <color name="msgSentBg_dark">#005C4B</color>
+    <color name="msgRecvBg_dark">#2A2F32</color>
+    <color name="chatBg">#ECE5DD</color>
+    <color name="chatBg_dark">#0D1117</color>
+    <color name="selectedItem">#E3F2FD</color>
+</resources>

@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bustimes.app'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.bustimes.app"
+        minSdk 19
+        targetSdk 28
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // keep the 10 MB timetable uncompressed so it can be copied quickly on first launch
+    aaptOptions {
+        noCompress 'dat'
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}

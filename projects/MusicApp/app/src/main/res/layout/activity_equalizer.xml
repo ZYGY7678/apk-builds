@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A2E">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎚️ אקולייזר"
+            android:textColor="#FFD700"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="24dp"/>
+
+        <!-- Enable/disable -->
+        <LinearLayout
+            android:id="@+id/row_eq_enabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="הפעל אקולייזר"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/tv_eq_enabled_val"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="כבוי"
+                android:textColor="#FFD700"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="16dp"/>
+
+        <!-- Bass -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="עומק (Bass)"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingBottom="4dp"/>
+
+        <LinearLayout
+            android:id="@+id/row_eq_bass"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <SeekBar
+                android:id="@+id/sb_eq_bass"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"/>
+
+            <TextView
+                android:id="@+id/tv_eq_bass_val"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:textColor="#FFD700"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:paddingLeft="8dp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="16dp"/>
+
+        <!-- Mid -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="אמצע (Mid)"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingBottom="4dp"/>
+
+        <LinearLayout
+            android:id="@+id/row_eq_mid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <SeekBar
+                android:id="@+id/sb_eq_mid"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"/>
+
+            <TextView
+                android:id="@+id/tv_eq_mid_val"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:textColor="#FFD700"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:paddingLeft="8dp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="16dp"/>
+
+        <!-- Treble -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="צלילים גבוהים (Treble)"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingBottom="4dp"/>
+
+        <LinearLayout
+            android:id="@+id/row_eq_treble"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <SeekBar
+                android:id="@+id/sb_eq_treble"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"/>
+
+            <TextView
+                android:id="@+id/tv_eq_treble_val"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:textColor="#FFD700"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:paddingLeft="8dp"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="24dp"/>
+
+        <Button
+            android:id="@+id/btn_eq_reset"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="אפס לברירת מחדל"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:background="#2A2A4E"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ניווט: חצים למעלה/מטה בין שדות&#10;חצים שמאל/ימין לשינוי ערך, מרכז/אישור להפעלה/כיבוי או איפוס"
+            android:textColor="#666688"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:paddingTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

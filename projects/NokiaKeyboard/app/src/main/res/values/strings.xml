@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">מקלדת נוקיה</string>
+    <string name="keyboard_name">מקלדת נוקיה</string>
+    <string name="emoji_picker">בורר אימוג\'ים</string>
+    <string name="setup_title">הגדרת מקלדת נוקיה</string>
+    <string name="step1_title">שלב 1: הפעלת המקלדת</string>
+    <string name="step1_desc">לחץ על הכפתור למטה כדי להפעיל את מקלדת נוקיה בהגדרות המערכת.</string>
+    <string name="step1_btn">פתח הגדרות שפה וקלט</string>
+    <string name="step2_title">שלב 2: הגדרה כברירת מחדל</string>
+    <string name="step2_desc">לאחר ההפעלה, לחץ למטה כדי להגדיר את מקלדת נוקיה כמקלדת ברירת מחדל.</string>
+    <string name="step2_btn">הגדר כברירת מחדל</string>
+    <string name="done_msg">ההגדרה הושלמה! מקלדת נוקיה מוכנה לשימוש.</string>
+    <string name="hint_star">* לחיצה ארוכה = תפריט אפשרויות</string>
+</resources>

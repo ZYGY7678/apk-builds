@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1a1a2e</color>
+    <color name="colorPrimaryDark">#16213e</color>
+    <color name="colorAccent">#FFD700</color>
+    <color name="ic_launcher_background">#1a1a2e</color>
+    <color name="gps_active">#00FF88</color>
+    <color name="gps_waiting">#FFD700</color>
+    <color name="gps_error">#FF4444</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="overlay_bg">#CC000000</color>
+</resources>

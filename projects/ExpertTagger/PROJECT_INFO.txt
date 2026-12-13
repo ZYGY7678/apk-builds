@@ -1,0 +1,7 @@
+Project: ExpertTagger
+Status: שוחזר
+Last chat: 2026-10-09 | chats: 374(10-09)
+Files: 17 | unapplied edits: 0
+Chat titles: בעיה בסקריפט סריקת רשימת המומחים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-09:ExpertTagger.zip
+Last ZIP/APK you uploaded: 2026-10-09:פורום מתמחים טופ 2.9 (mitmachim.top).apk

@@ -1,0 +1,8 @@
+Project: CallerPhotoOverlay
+Status: חלקי
+Last chat: 2026-06-13 | chats: 49(06-07), 61(06-10), 63(06-10), 66(06-13)
+Files: 18 | unapplied edits: 0
+Chat titles: תוסף לחייגן שיאומי עם תמונות | תמיכה בכל התמונות וקיצור דרך לכפתור 5 | AudioManager playDtmfTone method not fou | התקנה דרך APK והגדרת קיצור דרך לתמונה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-10:CallerPhotoOverlay_updated.zip, 2026-06-10:CallerPhotoOverlay_fixed.zip, 2026-06-10:CallerPhotoOverlay.zip, 2026-06-13:HAIIGAN_updated.zip
+Last ZIP/APK you uploaded: 2026-06-10:CallerPhotoOverlay (6).zip, 2026-06-10:CallerPhotoOverlay_updated (1).zip, 2026-06-13:תמונות לאנשי קשר.zip
+Missing: drawable חסר: ic_no_photo

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="הגדרות"
+        android:textColor="#00FF00"
+        android:textSize="22sp"
+        android:typeface="monospace"
+        android:gravity="center"
+        android:paddingBottom="24dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מהירות"
+        android:textColor="#00FF00"
+        android:textSize="14sp"
+        android:typeface="monospace"
+        android:gravity="right"
+        android:paddingBottom="6dp" />
+
+    <RadioGroup
+        android:id="@+id/rgSpeed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="20dp">
+
+        <RadioButton android:id="@+id/rbSlow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="איטי"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+
+        <RadioButton android:id="@+id/rbNormal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="רגיל"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+
+        <RadioButton android:id="@+id/rbFast"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="מהיר"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="גודל רשת"
+        android:textColor="#00FF00"
+        android:textSize="14sp"
+        android:typeface="monospace"
+        android:gravity="right"
+        android:paddingBottom="6dp" />
+
+    <RadioGroup
+        android:id="@+id/rgGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="20dp">
+
+        <RadioButton android:id="@+id/rbSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="קטן"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+
+        <RadioButton android:id="@+id/rbMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="בינוני"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+
+        <RadioButton android:id="@+id/rbLarge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="גדול"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="צליל"
+        android:textColor="#00FF00"
+        android:textSize="14sp"
+        android:typeface="monospace"
+        android:gravity="right"
+        android:paddingBottom="6dp" />
+
+    <RadioGroup
+        android:id="@+id/rgSound"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="30dp">
+
+        <RadioButton android:id="@+id/rbSoundOn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="פועל"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+
+        <RadioButton android:id="@+id/rbSoundOff"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="כבוי"
+            android:textColor="#00FF00"
+            android:typeface="monospace"
+            android:gravity="center" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="שמור"
+        android:textColor="#000000"
+        android:background="#00FF00"
+        android:typeface="monospace" />
+
+</LinearLayout>

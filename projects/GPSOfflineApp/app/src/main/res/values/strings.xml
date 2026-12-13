@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GPS אופליין ישראל</string>
+    <string name="gps_waiting">ממתין לאות GPS...</string>
+    <string name="gps_active">GPS פעיל</string>
+    <string name="gps_disabled">GPS כבוי</string>
+    <string name="btn_zoom_in">זום +</string>
+    <string name="btn_zoom_out">זום -</string>
+    <string name="btn_follow">עקוב</string>
+    <string name="btn_info">מידע</string>
+</resources>

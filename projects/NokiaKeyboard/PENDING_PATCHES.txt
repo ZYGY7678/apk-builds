@@ -1,0 +1,55 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 91 (2026-06-27) | project/NokiaKeyboard/app/src/main/AndroidManifest.xml
+--- OLD ---
+            android:name=".EmojiPickerActivity"
+            android:label="בורר אימוג'ים"
+--- NEW ---
+            android:name=".EmojiPickerActivity"
+            android:label="@string/emoji_picker"
+
+### chat 91 (2026-06-27) | project/NokiaKeyboard/app/src/main/AndroidManifest.xml
+--- OLD ---
+        <activity
+            android:name=".EmojiPickerActivity"
+            android:label="@string/emoji_picker"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Star Menu Activity -->
+        <activity
+            android:name=".StarMenuActivity"
+            android:label="תפריט מהיר"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="stateHidden" />
+
+        <!-- Symbols Picker Activity -->
+        <activity
+            android:name=".SymbolsPickerActivity"
+            android:label="סימנים מיוחדים"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:windowSoftInputMode="stateHidden" />
+--- NEW ---
+        <activity
+            android:name=".EmojiPickerActivity"
+            android:label="@string/emoji_picker"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:windowSoftInputMode="stateHidden"
+            android:exported="false" />
+
+        <!-- Star Menu Activity -->
+        <activity
+            android:name=".StarMenuActivity"
+            android:label="תפריט מהיר"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="stateHidden"
+            android:exported="false" />
+
+        <!-- Symbols Picker Activity -->
+        <activity
+            android:name=".SymbolsPickerActivity"
+            android:label="סימנים מיוחדים"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:windowSoftInputMode="stateHidden"
+            android:exported="false" />
+

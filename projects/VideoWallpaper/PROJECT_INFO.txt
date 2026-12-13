@@ -1,0 +1,8 @@
+Project: VideoWallpaper
+Status: חלקי
+Last chat: 2026-07-15 | chats: 143(07-15), 144(07-15), 146(07-15)
+Files: 13 | unapplied edits: 5
+Chat titles: אפליקציית רקע דינמי לאנדרואיד | קומפילציה של קובץ זיפ | תיקון בורר הרקעים וקבלת תמיכה בגיפים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-15:VideoWallpaper.zip, 2026-07-15:VideoWallpaper-release.apk, 2026-07-15:VideoWallpaper_fixed.zip
+Last ZIP/APK you uploaded: 2026-07-15:VideoWallpaper.zip, 2026-07-15:VideoWallpaper.zip
+Files with unapplied edits: SettingsActivity.java x3, strings.xml x1, VideoWallpaperService.java x1

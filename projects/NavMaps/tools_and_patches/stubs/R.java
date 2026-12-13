@@ -1,0 +1,2 @@
+package com.example.navmaps;
+public final class R { public static final class anim { public static final int nm_in=1, nm_out=2, nm_hold=3; } public static final class mipmap { public static final int ic_launcher=4; } public static final class raw { public static final int cacert=5, waze_theme=6; } }

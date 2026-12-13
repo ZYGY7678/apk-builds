@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">הערות</string>
+    <string name="edit_note">עריכת הערה</string>
+    <string name="search_hint">חיפוש הערות…</string>
+    <string name="note_title_hint">כותרת</string>
+    <string name="note_content_hint">כתוב כאן…</string>
+    <string name="no_notes">אין הערות עדיין</string>
+    <string name="tap_to_add">לחץ על + להוספת הערה חדשה</string>
+    <string name="delete_note">מחיקת הערה</string>
+    <string name="delete_confirm">האם למחוק הערה זו?</string>
+    <string name="delete">מחק</string>
+    <string name="cancel">ביטול</string>
+    <string name="save">שמור</string>
+    <string name="untitled">ללא כותרת</string>
+    <string name="empty_note_discarded">הערה ריקה לא נשמרה</string>
+</resources>

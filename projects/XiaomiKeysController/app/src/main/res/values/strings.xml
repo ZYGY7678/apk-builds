@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xiaomi Keys Controller</string>
+    <string name="settings_title">הגדרות</string>
+
+    <!-- Mode -->
+    <string name="current_mode_label">מצב פעיל</string>
+    <string name="mode_mouse">שליטת עכבר</string>
+    <string name="mode_keys">שליטת מקשים</string>
+    <string name="mode_mouse_desc">לחץ ✱ כדי לעבור למקשים</string>
+    <string name="mode_keys_desc">לחץ ✱ כדי לעבור לעכבר</string>
+    <string name="mode_switched_mouse">✱ הופעל — מצב עכבר</string>
+    <string name="mode_switched_keys">✱ הופעל — מצב מקשים</string>
+
+    <!-- Buttons -->
+    <string name="btn_toggle">✱ החלף מצב</string>
+    <string name="btn_open_settings">⚙ הגדרות מתקדמות</string>
+    <string name="btn_save">שמור הגדרות</string>
+
+    <!-- Sections -->
+    <string name="section_key_map">מיפוי מקשים</string>
+    <string name="section_pointer_speed">מהירות סמן</string>
+    <string name="section_scroll_speed">מהירות גלילה</string>
+    <string name="section_accel">האצה</string>
+    <string name="section_pointer_options">אפשרויות עכבר</string>
+    <string name="section_general">כללי</string>
+
+    <!-- Speeds -->
+    <string name="pointer_speed_label">מהירות תזוזה (DPI)</string>
+    <string name="scroll_speed_label">מהירות גלילה</string>
+    <string name="preset_slow">איטי</string>
+    <string name="preset_normal">רגיל</string>
+    <string name="preset_fast">מהיר</string>
+    <string name="scroll_line">שורה</string>
+    <string name="scroll_page">דף</string>
+
+    <!-- Acceleration -->
+    <string name="accel_off">כבויה</string>
+    <string name="accel_low">נמוכה</string>
+    <string name="accel_high">גבוהה</string>
+
+    <!-- Switches -->
+    <string name="sw_smooth">תנועה חלקה</string>
+    <string name="sw_diagonal">תנועה אלכסונית</string>
+    <string name="sw_fn_fast">Fn = מהיר</string>
+    <string name="sw_shift_slow">Shift = איטי</string>
+    <string name="sw_fn_lock">Fn Lock</string>
+    <string name="sw_click_pause">לחיצה בעצירה</string>
+    <string name="sw_save_mode">שמור מצב אחרי סגירה</string>
+
+    <!-- Key map -->
+    <string name="star_key_hint">לחץ על מקש ✱ בכל שלב כדי להחליף מצב</string>
+    <string name="keymap_star_action">החלפת מצב</string>
+    <string name="keymap_star_desc">עכבר ↔ מקשים</string>
+    <string name="keymap_arrows">תנועת סמן</string>
+    <string name="keymap_enter">לחיצה שמאלית (Left click)</string>
+    <string name="keymap_del">לחיצה ימנית (Right click)</string>
+    <string name="keymap_fn_up">גלילה למעלה</string>
+
+    <!-- Toast -->
+    <string name="settings_saved">ההגדרות נשמרו ✓</string>
+</resources>

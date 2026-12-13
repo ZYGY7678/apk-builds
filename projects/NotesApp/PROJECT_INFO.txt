@@ -1,0 +1,7 @@
+Project: NotesApp
+Status: שוחזר
+Last chat: 2026-06-01 | chats: 38(06-01)
+Files: 28 | unapplied edits: 0
+Chat titles: אפליקציית הערות פשוטה לאנדרואיד
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-01:NotesApp.zip
+Last ZIP/APK you uploaded: 

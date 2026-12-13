@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/contentList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/loading" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/offlineBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#B00020"
+        android:textColor="#FFFFFF"
+        android:padding="8dp"
+        android:gravity="center"
+        android:text="@string/offline_message"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="#F2F2F2">
+
+        <Button android:id="@+id/navHome" style="@style/NavButton" android:text="@string/nav_home" />
+        <Button android:id="@+id/navRecent" style="@style/NavButton" android:text="@string/nav_recent" />
+        <Button android:id="@+id/navPopular" style="@style/NavButton" android:text="@string/nav_popular" />
+        <Button android:id="@+id/navSearch" style="@style/NavButton" android:text="@string/nav_search" />
+        <Button android:id="@+id/navLogin" style="@style/NavButton" android:text="@string/nav_login" />
+    </LinearLayout>
+</LinearLayout>

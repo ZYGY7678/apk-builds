@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">מנקה כפילויות</string>
+    <string name="duplicates_title">קבצים כפולים</string>
+    <string name="btn_scan">סרוק קבצים כפולים</string>
+    <string name="scanning">סורק... אנא המתן</string>
+    <string name="no_duplicates">לא נמצאו קבצים כפולים</string>
+    <string name="category_music">מוזיקה</string>
+    <string name="category_video">וידאו</string>
+    <string name="category_apps">אפליקציות</string>
+    <string name="category_text">קבצי טקסט</string>
+    <string name="scan_mode_audio">שמע</string>
+    <string name="scan_mode_video">וידאו</string>
+    <string name="scan_mode_apps">אפליקציות</string>
+    <string name="scan_mode_all_three">שלושתם (שמע, וידאו, אפליקציות)</string>
+    <string name="scan_mode_text">קבצי טקסט</string>
+    <string name="btn_delete_selected">מחק קבצים מסומנים</string>
+    <string name="confirm_delete_title">אישור מחיקה</string>
+    <string name="confirm_delete_message">האם למחוק את כל הקבצים המסומנים? פעולה זו אינה הפיכה.</string>
+    <string name="btn_confirm">אישור</string>
+    <string name="btn_cancel">ביטול</string>
+    <string name="deleting">מוחק קבצים...</string>
+    <string name="delete_done">הקבצים נמחקו בהצלחה</string>
+    <string name="storage_conflict_title">כפילות בין כרטיס זיכרון לזיכרון פנימי</string>
+    <string name="storage_conflict_message">נמצא קובץ כפול הן בזיכרון הפנימי והן בכרטיס הזיכרון. מה ברצונך לעשות?</string>
+    <string name="btn_delete_internal">מחק מהזיכרון הפנימי</string>
+    <string name="btn_delete_sdcard">מחק מכרטיס הזיכרון</string>
+    <string name="btn_skip">דלג</string>
+    <string name="has_album_art">עם תמונת אלבום</string>
+    <string name="no_album_art">ללא תמונת אלבום</string>
+</resources>

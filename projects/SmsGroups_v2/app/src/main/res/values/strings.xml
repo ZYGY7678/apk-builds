@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS קבוצות</string>
+    <string name="settings">הגדרות</string>
+    <string name="about">אודות</string>
+    <string name="new_group">קבוצה חדשה</string>
+    <string name="send">שלח</string>
+    <string name="search_contacts">חפש אנשי קשר</string>
+    <string name="add_contact">הוסף איש קשר</string>
+    <string name="create_group">צור קבוצה</string>
+    <string name="group_name">שם קבוצה</string>
+    <string name="type_message">כתוב הודעה...</string>
+    <string name="no_groups">אין קבוצות עדיין\nלחץ + ליצירת קבוצה</string>
+    <string name="my_name">השם שלי</string>
+    <string name="font_size">גודל גופן</string>
+    <string name="font_color">צבע גופן</string>
+    <string name="font_type">סוג גופן</string>
+    <string name="background_color">צבע רקע</string>
+    <string name="dark_mode">מצב כהה</string>
+    <string name="send_sound">צליל שליחה</string>
+    <string name="receive_sound">צליל קבלה</string>
+    <string name="contact_images">תמונות אנשי קשר</string>
+    <string name="about_text">פותח על ידי\n@חייא שיאומי ממתמחים טופ</string>
+</resources>

@@ -1,0 +1,2 @@
+rootProject.name = "NokiaKeyboard"
+include ':app'

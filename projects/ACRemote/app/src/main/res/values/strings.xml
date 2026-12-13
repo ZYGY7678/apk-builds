@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">שלט מזגן</string>
+    <string name="power">הפעלה/כיבוי</string>
+    <string name="temp_up">חם יותר +</string>
+    <string name="temp_down">קר יותר -</string>
+    <string name="mode">מצב</string>
+    <string name="no_ir">המכשיר הזה לא כולל משדר אינפרא-אדום</string>
+    <string name="scan_btn">סריקת מזגן חדש</string>
+    <string name="scan_intro">לחץ \'התחל סריקה\' וכוון את המכשיר למזגן. ברגע שהמזגן יגיב (יידלק/יכבה) - עצור מיד ושמור.</string>
+    <string name="start_scan">התחל סריקה</string>
+    <string name="stop_scan">עצור סריקה</string>
+    <string name="save_ac">שמור מזגן זה</string>
+    <string name="ac_name_hint">שם המזגן (לדוגמה: סלון)</string>
+    <string name="saved_toast">נשמר בהצלחה</string>
+    <string name="no_saved">אין עדיין מזגן שמור. לחץ \'סריקת מזגן חדש\'</string>
+    <string name="fan_speed">מהירות מאוורר</string>
+    <string name="swing">כנפיים נעות</string>
+    <string name="sleep_mode">מצב שינה</string>
+    <string name="turbo">טורבו</string>
+    <string name="ionizer">יונייזר</string>
+    <string name="mode_label">מצב</string>
+    <string name="eco_mode">חיסכון באנרגיה</string>
+    <string name="display_light">תאורת צג</string>
+    <string name="timer">טיימר</string>
+    <string name="timer_off">כבוי</string>
+    <string name="controls_section">בקרות</string>
+    <string name="extras_section">אפשרויות נוספות</string>
+</resources>

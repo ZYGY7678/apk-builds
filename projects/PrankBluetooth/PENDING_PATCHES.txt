@@ -1,0 +1,73 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 108 (2026-07-02) | PrankBluetooth/app/build.gradle
+--- OLD ---
+android {
+    compileSdkVersion 33
+    buildToolsVersion "33.0.1"
+
+    defaultConfig {
+        applicationId "com.haya.prankbt"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_7
+        targetCompatibility JavaVersion.VERSION_1_7
+    }
+}
+--- NEW ---
+android {
+    namespace 'com.haya.prankbt'
+    compileSdkVersion 36
+
+    defaultConfig {
+        applicationId "com.haya.prankbt"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+### chat 109 (2026-07-02) | project/PrankBluetooth/app/build.gradle
+--- OLD ---
+    compileSdkVersion 33
+    buildToolsVersion "33.0.1"
+--- NEW ---
+    compileSdkVersion 34
+    buildToolsVersion "34.0.0"
+
+### chat 109 (2026-07-02) | project/PrankBluetooth/app/build.gradle
+--- OLD ---
+    compileSdkVersion 34
+    buildToolsVersion "34.0.0"
+--- NEW ---
+    compileSdkVersion 34
+
+### chat 110 (2026-07-02) | prank_fix/app/build.gradle
+--- OLD ---
+    compileSdkVersion 34
+--- NEW ---
+    compileSdkVersion 36
+

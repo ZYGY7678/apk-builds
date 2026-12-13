@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stand-in for the OEM duoqin_list_divider_inset drawable
+  (tools/framework/1.apk). The original asset couldn't be recovered from
+  the framework APK, so this is a simple thin line as a placeholder for
+  compiling/previewing in Android Studio. The real device still uses the
+  actual OEM divider when built via build_and_deploy.py.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#33000000" />
+    <size android:height="1px" />
+</shape>

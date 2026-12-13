@@ -1,0 +1,7 @@
+Project: SnakeNokia
+Status: שוחזר
+Last chat: 2026-06-09 | chats: 47(06-04), 48(06-05), 59(06-09)
+Files: 22 | unapplied edits: 0
+Chat titles: אפליקציית סנייק לאנדרואיד 4.4.4 | המשך שיחה | התקנת APK ללא ADB
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-05:SnakeNokia_v3_hebrew.zip, 2026-06-09:SnakeNokia_v3_signed.zip, 2026-06-09:SnakeNokia_v3_final.zip, 2026-06-09:SnakeNokia_v4.zip
+Last ZIP/APK you uploaded: 2026-06-09:SnakeNokia_v3_hebrew.zip

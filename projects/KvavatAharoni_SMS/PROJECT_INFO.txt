@@ -1,0 +1,9 @@
+Project: KvavatAharoni_SMS
+Status: חלקי
+Last chat: 2026-06-16 | chats: 37(05-30), 46(06-03), 76(06-16), 77(06-16)
+Files: 48 | unapplied edits: 15
+Chat titles: Weigh a hard decision | יצירת אפליקציית APK | הוספת מחיקת צאטים ואנשים ותקנת התקנה דרך | התקנה דרך APK והסרת קבוצות ומשתמשים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-05-30:KvavatAharoni.zip, 2026-06-03:קבוצת-אהרוני-1_1-com_aharoni_kvavat.apk, 2026-06-16:SmsGroups_updated.zip, 2026-06-16:SmsGroups_updated.zip
+Last ZIP/APK you uploaded: 2026-06-03:קבוצת-אהרוני-1.0-com.aharoni.kvavat.apK, 2026-06-16:SMS.zip, 2026-06-16:SMS.zip
+Missing: drawable חסר: ic_group_default
+Files with unapplied edits: SmsReceiver.smali x5, GroupChatActivity.smali x3, AndroidManifest.xml x3, DatabaseHelper.smali x2, menu_chat.xml x1, R$id.smali x1

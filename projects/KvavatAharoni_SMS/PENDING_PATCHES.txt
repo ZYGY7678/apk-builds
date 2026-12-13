@@ -1,0 +1,679 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 46 (2026-06-03) | app_decoded/res/menu/menu_chat.xml
+--- OLD ---
+    <item android:id="@id/action_change_image" android:title="@string/change_group_image" app:showAsAction="never" />
+    <item android:id="@id/action_delete_group" android:title="@string/delete_group" app:showAsAction="never" />
+--- NEW ---
+    <item android:id="@id/action_change_image" android:title="@string/change_group_image" app:showAsAction="never" />
+    <item android:id="@id/action_manage_members" android:title="@string/manage_members" app:showAsAction="never" />
+    <item android:id="@id/action_delete_group" android:title="@string/delete_group" app:showAsAction="never" />
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/R$id.smali
+--- OLD ---
+.field public static final action_delete_group:I = 0x7f080011
+--- NEW ---
+.field public static final action_delete_group:I = 0x7f080011
+
+.field public static final action_manage_members:I = 0x7f080050
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/db/DatabaseHelper.smali
+--- OLD ---
+.method public addMemberToGroup(JJ)V
+    .locals 5
+    .param p1, "groupId"    # J
+    .param p3, "contactId"    # J
+
+    .line 243
+    invoke-virtual {p0}, Lcom/aharoni/kvavat/db/DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    .line 244
+    .local v0, "db":Landroid/database/sqlite/SQLiteDatabase;
+    new-instance v1, Landroid/content/ContentValues;
+
+    invoke-direct {v1}, Landroid/content/ContentValues;-><init>()V
+
+    .line 245
+    .local v1, "cv":Landroid/content/ContentValues;
+    const-string v2, "group_id"
+
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+
+    .line 246
+    const-string v2, "contact_id"
+
+    invoke-static {p3, p4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+
+    .line 247
+    const/4 v2, 0x0
+
+    const/4 v3, 0x4
+
+    const-string v4, "group_members"
+
+    invoke-virtual {v0, v4, v2, v1, v3}, Landroid/database/sqlite/SQLiteDatabase;->insertWithOnConflict(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+
+    .line 248
+    return-void
+.end method
+
+
+--- NEW ---
+.method public addMemberToGroup(JJ)V
+    .locals 5
+    .param p1, "groupId"    # J
+    .param p3, "contactId"    # J
+
+    .line 243
+    invoke-virtual {p0}, Lcom/aharoni/kvavat/db/DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    .line 244
+    .local v0, "db":Landroid/database/sqlite/SQLiteDatabase;
+    new-instance v1, Landroid/content/ContentValues;
+
+    invoke-direct {v1}, Landroid/content/ContentValues;-><init>()V
+
+    .line 245
+    .local v1, "cv":Landroid/content/ContentValues;
+    const-string v2, "group_id"
+
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+
+    .line 246
+    const-string v2, "contact_id"
+
+    invoke-static {p3, p4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+
+    .line 247
+    const/4 v2, 0x0
+
+    const/4 v3, 0x4
+
+    const-string v4, "group_members"
+
+    invoke-virtual {v0, v4, v2, v1, v3}, Landroid/database/sqlite/SQLiteDatabase;->insertWithOnConflict(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+
+    .line 248
+    return-void
+.end method
+
+.method public removeMemberFromGroup(JJ)V
+    .locals 4
+    .param p1, "groupId"    # J
+    .param p3, "contactId"    # J
+
+    invoke-virtual {p0}, Lcom/aharoni/kvavat/db/DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    .local v0, "db":Landroid/database/sqlite/SQLiteDatabase;
+    const-string v1, "group_members"
+
+    const-string v2, "group_id=? AND contact_id=?"
+
+    new-array v3, 0x2, [Ljava/lang/String;
+
+    long-to-int p1, p1
+
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    aput-object p1, v3, p2
+
+    long-to-int p3, p3
+
+    invoke-static {p3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object p3
+
+    const/4 p4, 0x1
+
+    aput-object p3, v3, p4
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+
+    return-void
+.end method
+
+
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/GroupChatActivity.smali
+--- OLD ---
+    .line 208
+    :cond_1
+    const v1, 0x7f080011
+
+    if-ne v0, v1, :cond_2
+--- NEW ---
+    .line 208
+    :cond_1
+    const v1, 0x7f080050
+
+    if-ne v0, v1, :cond_1b
+
+    .line 209
+    new-instance v1, Landroid/content/Intent;
+
+    invoke-direct {v1, p0, Lcom/aharoni/kvavat/ManageMembersActivity;->class}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v2, p0, Lcom/aharoni/kvavat/GroupChatActivity;->group:Lcom/aharoni/kvavat/model/Group;
+
+    invoke-virtual {v2}, Lcom/aharoni/kvavat/model/Group;->getId()J
+
+    move-result-wide v2
+
+    const-string v0, "group_id"
+
+    invoke-virtual {v1, v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
+
+    invoke-virtual {p0, v1}, Lcom/aharoni/kvavat/GroupChatActivity;->startActivity(Landroid/content/Intent;)V
+
+    return v2
+
+    :cond_1b
+    const v1, 0x7f080011
+
+    if-ne v0, v1, :cond_2
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/receiver/SmsReceiver.smali
+--- OLD ---
+    .line 57
+    move-object/from16 v8, p1
+
+    invoke-virtual {v8, v7}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    goto :goto_1
+--- NEW ---
+    .line 57
+    move-object/from16 v8, p1
+
+    invoke-virtual {v8, v7}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    # Build and show notification
+    const-string v7, "kvavat_messages"
+
+    invoke-static {p1, v7}, Landroid/app/NotificationChannel;->new(Ljava/lang/String;Ljava/lang/String;I)Landroid/app/NotificationChannel;
+
+    const/16 v8, 0x3
+
+    new-instance v7, Landroid/app/NotificationChannel;
+
+    const-string v9, "kvavat_messages"
+
+    const-string v10, "\u05e7\u05d1\u05d5\u05e6\u05ea \u05d0\u05d4\u05e8\u05d5\u05e0\u05d9"
+
+    invoke-direct {v7, v9, v10, v8}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {p1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    const-string v8, "notification"
+
+    invoke-virtual {p1, v8}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/app/NotificationManager;
+
+    invoke-virtual {v8, v7}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    new-instance v7, Landroid/support/v4/app/NotificationCompat$Builder;
+
+    const-string v9, "kvavat_messages"
+
+    invoke-direct {v7, p1, v9}, Landroid/support/v4/app/NotificationCompat$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    const-string v9, "\u05d4\u05d5\u05d3\u05e2\u05d4 \u05d7\u05d3\u05e9\u05d4"
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    invoke-virtual/range {v20 .. v20}, Lcom/aharoni/kvavat/model/Group;->getName()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    const v9, 0x7f060000
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setSmallIcon(I)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setAutoCancel(Z)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Landroid/support/v4/app/NotificationCompat$Builder;->build()Landroid/app/Notification;
+
+    move-result-object v7
+
+    const/16 v9, 0x1
+
+    invoke-virtual {v8, v9, v7}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+
+    goto :goto_1
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/receiver/SmsReceiver.smali
+--- OLD ---
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 27
+--- NEW ---
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 30
+
+### chat 46 (2026-06-03) | app_decoded/AndroidManifest.xml
+--- OLD ---
+        <activity android:name="com.aharoni.kvavat.AboutActivity" android:parentActivityName="com.aharoni.kvavat.MainActivity"/>
+--- NEW ---
+        <activity android:name="com.aharoni.kvavat.AboutActivity" android:parentActivityName="com.aharoni.kvavat.MainActivity"/>
+        <activity android:name="com.aharoni.kvavat.ManageMembersActivity" android:parentActivityName="com.aharoni.kvavat.GroupChatActivity"/>
+
+### chat 46 (2026-06-03) | app_decoded/AndroidManifest.xml
+--- OLD ---
+    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+    <uses-permission android:name="android.permission.READ_SMS"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+--- NEW ---
+    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <uses-permission android:name="android.permission.RECEIVE_SMS"/>
+    <uses-permission android:name="android.permission.READ_SMS"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/GroupChatActivity.smali
+--- OLD ---
+    .line 208
+    :cond_1
+    const v1, 0x7f080050
+
+    if-ne v0, v1, :cond_1b
+
+    .line 209
+    new-instance v1, Landroid/content/Intent;
+
+    invoke-direct {v1, p0, Lcom/aharoni/kvavat/ManageMembersActivity;->class}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v2, p0, Lcom/aharoni/kvavat/GroupChatActivity;->group:Lcom/aharoni/kvavat/model/Group;
+
+    invoke-virtual {v2}, Lcom/aharoni/kvavat/model/Group;->getId()J
+
+    move-result-wide v2
+
+    const-string v0, "group_id"
+
+    invoke-virtual {v1, v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
+
+    invoke-virtual {p0, v1}, Lcom/aharoni/kvavat/GroupChatActivity;->startActivity(Landroid/content/Intent;)V
+
+    return v2
+
+    :cond_1b
+    const v1, 0x7f080011
+
+    if-ne v0, v1, :cond_2
+--- NEW ---
+    .line 208
+    :cond_1
+    const v1, 0x7f080050
+
+    if-ne v0, v1, :cond_1b
+
+    .line 209
+    new-instance v1, Landroid/content/Intent;
+
+    invoke-direct {v1, p0, Lcom/aharoni/kvavat/ManageMembersActivity;->class}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v0, p0, Lcom/aharoni/kvavat/GroupChatActivity;->group:Lcom/aharoni/kvavat/model/Group;
+
+    invoke-virtual {v0}, Lcom/aharoni/kvavat/model/Group;->getId()J
+
+    move-result-wide v0
+
+    const-string v2, "group_id"
+
+    invoke-virtual {v1, v2, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;J)Landroid/content/Intent;
+
+    invoke-virtual {p0, v1}, Lcom/aharoni/kvavat/GroupChatActivity;->startActivity(Landroid/content/Intent;)V
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_1b
+    const v1, 0x7f080011
+
+    if-ne v0, v1, :cond_2
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/GroupChatActivity.smali
+--- OLD ---
+    .line 209
+    new-instance v1, Landroid/content/Intent;
+
+    invoke-direct {v1, p0, Lcom/aharoni/kvavat/ManageMembersActivity;->class}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v0, p0, Lcom/aharoni/kvavat/GroupChatActivity;->group:Lcom/aharoni/kvavat/model/Group;
+--- NEW ---
+    .line 209
+    new-instance v1, Landroid/content/Intent;
+
+    const-class v0, Lcom/aharoni/kvavat/ManageMembersActivity;
+
+    invoke-direct {v1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    iget-object v0, p0, Lcom/aharoni/kvavat/GroupChatActivity;->group:Lcom/aharoni/kvavat/model/Group;
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/db/DatabaseHelper.smali
+--- OLD ---
+
+.method public removeMemberFromGroup(JJ)V
+    .locals 4
+    .param p1, "groupId"    # J
+    .param p3, "contactId"    # J
+
+    invoke-virtual {p0}, Lcom/aharoni/kvavat/db/DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    .local v0, "db":Landroid/database/sqlite/SQLiteDatabase;
+    const-string v1, "group_members"
+
+    const-string v2, "group_id=? AND contact_id=?"
+
+    new-array v3, 0x2, [Ljava/lang/String;
+
+    long-to-int p1, p1
+
+    invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    aput-object p1, v3, p2
+
+    long-to-int p3, p3
+
+    invoke-static {p3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object p3
+
+    const/4 p4, 0x1
+
+    aput-object p3, v3, p4
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+
+    return-void
+.end method
+
+
+--- NEW ---
+
+.method public removeMemberFromGroup(JJ)V
+    .locals 4
+    .param p1, "groupId"    # J (p1,p2)
+    .param p3, "contactId"  # J (p3,p4)
+
+    invoke-virtual {p0}, Lcom/aharoni/kvavat/db/DatabaseHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+
+    move-result-object v0
+
+    const-string v1, "group_members"
+
+    const-string v2, "group_id=? AND contact_id=?"
+
+    const/4 v3, 0x2
+
+    new-array v3, v3, [Ljava/lang/String;
+
+    invoke-static {p1, p2}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    aput-object v1, v3, v2
+
+    invoke-static {p3, p4}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    aput-object v1, v3, v2
+
+    const-string v1, "group_members"
+
+    const-string v2, "group_id=? AND contact_id=?"
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/database/sqlite/SQLiteDatabase;->delete(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+
+    return-void
+.end method
+
+
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/receiver/SmsReceiver.smali
+--- OLD ---
+    .line 57
+    move-object/from16 v8, p1
+
+    invoke-virtual {v8, v7}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    # Build and show notification
+    const-string v7, "kvavat_messages"
+
+    invoke-static {p1, v7}, Landroid/app/NotificationChannel;->new(Ljava/lang/String;Ljava/lang/String;I)Landroid/app/NotificationChannel;
+
+    const/16 v8, 0x3
+
+    new-instance v7, Landroid/app/NotificationChannel;
+
+    const-string v9, "kvavat_messages"
+
+    const-string v10, "\u05e7\u05d1\u05d5\u05e6\u05ea \u05d0\u05d4\u05e8\u05d5\u05e0\u05d9"
+
+    invoke-direct {v7, v9, v10, v8}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    invoke-virtual {p1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    const-string v8, "notification"
+
+    invoke-virtual {p1, v8}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/app/NotificationManager;
+
+    invoke-virtual {v8, v7}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    new-instance v7, Landroid/support/v4/app/NotificationCompat$Builder;
+
+    const-string v9, "kvavat_messages"
+
+    invoke-direct {v7, p1, v9}, Landroid/support/v4/app/NotificationCompat$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    const-string v9, "\u05d4\u05d5\u05d3\u05e2\u05d4 \u05d7\u05d3\u05e9\u05d4"
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    invoke-virtual/range {v20 .. v20}, Lcom/aharoni/kvavat/model/Group;->getName()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    const v9, 0x7f060000
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setSmallIcon(I)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    const/4 v9, 0x1
+
+    invoke-virtual {v7, v9}, Landroid/support/v4/app/NotificationCompat$Builder;->setAutoCancel(Z)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Landroid/support/v4/app/NotificationCompat$Builder;->build()Landroid/app/Notification;
+
+    move-result-object v7
+
+    const/16 v9, 0x1
+
+    invoke-virtual {v8, v9, v7}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+
+    goto :goto_1
+--- NEW ---
+    .line 57
+    move-object/from16 v8, p1
+
+    invoke-virtual {v8, v7}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    # Show notification via helper
+    move-object/from16 v7, p1
+
+    invoke-virtual/range {v20 .. v20}, Lcom/aharoni/kvavat/model/Group;->getName()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v7, v8}, Lcom/aharoni/kvavat/receiver/SmsReceiver;->showNotification(Landroid/content/Context;Ljava/lang/String;)V
+
+    goto :goto_1
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/receiver/SmsReceiver.smali
+--- OLD ---
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 30
+--- NEW ---
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 27
+
+### chat 46 (2026-06-03) | app_decoded/smali/com/aharoni/kvavat/receiver/SmsReceiver.smali
+--- OLD ---
+    :cond_6
+    move-object/from16 v8, p1
+
+    return-void
+.end method
+
+--- NEW ---
+    :cond_6
+    move-object/from16 v8, p1
+
+    return-void
+.end method
+
+.method public static showNotification(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 8
+    .param p0, "context"    # Landroid/content/Context;
+    .param p1, "groupName"  # Ljava/lang/String;
+
+    const/4 v0, 0x3
+
+    new-instance v1, Landroid/app/NotificationChannel;
+
+    const-string v2, "kvavat_msg"
+
+    const-string v3, "\u05e7\u05d1\u05d5\u05e6\u05ea \u05d0\u05d4\u05e8\u05d5\u05e0\u05d9"
+
+    invoke-direct {v1, v2, v3, v0}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    const-string v2, "notification"
+
+    invoke-virtual {p0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/app/NotificationManager;
+
+    invoke-virtual {v2, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    new-instance v1, Landroid/support/v4/app/NotificationCompat$Builder;
+
+    const-string v3, "kvavat_msg"
+
+    invoke-direct {v1, p0, v3}, Landroid/support/v4/app/NotificationCompat$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    const-string v3, "\u05d4\u05d5\u05d3\u05e2\u05d4 \u05d7\u05d3\u05e9\u05d4"
+
+    invoke-virtual {v1, v3}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentTitle(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Landroid/support/v4/app/NotificationCompat$Builder;->setContentText(Ljava/lang/CharSequence;)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v1
+
+    const v3, 0x7f060000
+
+    invoke-virtual {v1, v3}, Landroid/support/v4/app/NotificationCompat$Builder;->setSmallIcon(I)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v1
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Landroid/support/v4/app/NotificationCompat$Builder;->setAutoCancel(Z)Landroid/support/v4/app/NotificationCompat$Builder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/support/v4/app/NotificationCompat$Builder;->build()Landroid/app/Notification;
+
+    move-result-object v1
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3, v1}, Landroid/app/NotificationManager;->notify(ILandroid/app/Notification;)V
+
+    return-void
+.end method
+
+
+### chat 76 (2026-06-16) | SmsGroups_modified/app/src/main/AndroidManifest.xml
+--- OLD ---
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <application
+--- NEW ---
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+

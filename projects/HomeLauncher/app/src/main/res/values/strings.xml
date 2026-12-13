@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Simple Player</string>
+    <string name="settings_title">הגדרות</string>
+    <string name="apps_title">אפליקציות</string>
+    <string name="files_title">קבצים</string>
+    <string name="playlist_title">רשימת השמעה</string>
+    <string name="player_title">נגן</string>
+    <string name="music">מוזיקה</string>
+    <string name="clock">שעון</string>
+    <string name="disc">דיסק</string>
+    <string name="folder">קבצים</string>
+    <string name="radio">רדיו</string>
+    <string name="settings">הגדרות</string>
+    <string name="apps">אפליקציות</string>
+    <string name="display_settings">תצוגה</string>
+    <string name="bluetooth_title">בלוטות\'</string>
+    <string name="bluetooth_on">מופעל</string>
+    <string name="bluetooth_off">כבוי</string>
+    <string name="bluetooth_toggle">הפעל / כבה בלוטות\'</string>
+    <string name="paired_devices">מכשירים מזווגים</string>
+    <string name="no_bluetooth_support">אין תמיכה בבלוטות\' במכשיר זה</string>
+    <string name="no_paired_devices">אין מכשירים מזווגים</string>
+    <string name="about">אודות</string>
+    <string name="brightness_label">בהירות מסך</string>
+    <string name="brightness_note">בהירות זו נשלטת מקומית בתוך האפליקציה בלבד ולא נשלחת לשום הגדרה במערכת.</string>
+    <string name="about_note">המידע כאן נקרא מקומית מהאפליקציה עצמה בלבד.</string>
+    <string name="record_title">הקלטה</string>
+    <string name="record_start">התחל הקלטה</string>
+    <string name="record_stop">עצור הקלטה</string>
+    <string name="record_play">נגן הקלטה אחרונה</string>
+    <string name="record_status_idle">מוכן להקלטה</string>
+    <string name="record_status_recording">מקליט...</string>
+    <string name="record_note">ההקלטה נשמרת מקומית בתוך אחסון האפליקציה בלבד ולא נשלחת לשום מקום.</string>
+    <string name="home_edit_title">עריכת מסך הבית</string>
+    <string name="home_edit_note">בחר אילו ריבועים יופיעו במסך הבית. כל 4 ריבועים מסומנים יוצרים מסך אחד, וגוללים ימינה/שמאלה כדי לעבור בין המסכים.</string>
+    <string name="row_home_edit">עריכת מסך הבית</string>
+    <string name="no_network_note">האפליקציה פועלת ללא אינטרנט, ללא Wi-Fi וללא נתונים — הכל מתבצע מקומית בתוך המכשיר.</string>
+    <string name="no_files_found">לא נמצאו קבצי מוזיקה במכשיר</string>
+    <string name="play">נגן</string>
+    <string name="pause">עצור</string>
+</resources>

@@ -1,0 +1,8 @@
+Project: ACRemote
+Status: חלקי
+Last chat: 2026-08-27 | chats: 226(08-27), 227(08-27), 228(08-27)
+Files: 17 | unapplied edits: 8
+Chat titles: זמן רב שלא התקשרנו | תיקון קריסת אפליקציה באנדרואיד 4.4.4 | חיפוש תדרים מדוייקים למזגנים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-27:ACRemote.zip, 2026-08-27:ACRemote_fixed.zip, 2026-08-27:ACRemote_fixed.zip
+Last ZIP/APK you uploaded: 2026-08-27:ACRemote (5).zip, 2026-08-27:ACRemote_fixed (5).zip
+Files with unapplied edits: activity_main.xml x7, IrProtocol.java x1

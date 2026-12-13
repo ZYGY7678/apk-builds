@@ -1,0 +1,8 @@
+Project: VcfContactsUpdater
+Status: חלקי
+Last chat: 2026-10-07 | chats: 348(10-07)
+Files: 16 | unapplied edits: 0
+Chat titles: שלום
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-07:VcfContactsUpdater.zip, 2026-10-07:VcfContactsUpdater.apk, 2026-10-07:Contacts_local_storage-9_exported.apk
+Last ZIP/APK you uploaded: 2026-10-07:אנשי קשר 1.0 (com.simple.contacts)_015234.apk, 2026-10-07:Contacts_local_storage-9.apk
+Missing: layout חסר: activity_call_log; layout חסר: page_log

@@ -1,0 +1,143 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/src/main/java/com/example/navmaps/MainActivity.java
+--- OLD ---
+    private static String describe(Throwable t) {
+        String m = t.getMessage();
+--- NEW ---
+    /** חישוב מסלול אופליין: על המכשיר, מתוך הכבישים שבקובץ המפה, בלי אינטרנט. */
+    private void routeOffline(final double oLat, final double oLon, final double dLat, final double dLon,
+                              final String name, final boolean reroute, final int prof) {
+        final String mapPath = Prefs.sp(this).getString(KEY_PATH, null);
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    if (mapPath == null || !new File(mapPath).isFile())
+                        throw new Exception("לא נבחרה מפה. בחר קובץ מפה כדי לחשב מסלול אופליין");
+                    OfflineRouter.Result r;
+                    OfflineMapRoads src = new OfflineMapRoads(new File(mapPath));
+                    try {
+                        r = OfflineRouter.route(src, oLat, oLon, dLat, dLon, prof, new OfflineRouter.Cancel() {
+                            public boolean isCancelled() { return false; }
+                        });
+                    } finally {
+                        src.close();
+                    }
+                    final double dist = r.dist;
+                    final double dur = adjustDuration(r.dist, r.dur);
+                    final List<LatLong> pts = new ArrayList<LatLong>();
+                    for (int i = 0; i < r.lat.length; i++) pts.add(new LatLong(r.lat[i], r.lon[i]));
+                    if (pts.size() < 2) throw new Exception("מסלול ריק");
+                    final List<Step> st = new ArrayList<Step>();
+                    for (OfflineRouter.Step o : r.steps) {
+                        Step s = new Step();
+                        s.lat = o.lat; s.lon = o.lon; s.dist = o.dist;
+                        s.type = o.type; s.mod = o.mod; s.name = o.name; s.exit = o.exit;
+                        st.add(s);
+                    }
+                    runOnUiThread(new Runnable() { public void run() {
+                        try {
+                            applyRoute(pts, st, dist, dur, name, dLat, dLon, reroute);
+                        } catch (Throwable t) {
+                            rerouting = false;
+                            showStatus("הצגת המסלול נכשלה");
+                            toast("הצגת המסלול נכשלה: " + describe(t));
+                        }
+                    }});
+                } catch (final Throwable t) {
+                    final String msg = (t instanceof OutOfMemoryError)
+                            ? "אין מספיק זיכרון לחישוב המסלול במכשיר. נסה יעד קרוב יותר" : describe(t);
+                    runOnUiThread(new Runnable() { public void run() {
+                        rerouting = false;
+                        if (!reroute) {
+                            showDestOnly(dLat, dLon, name);
+                            toast("אי אפשר לחשב מסלול (" + msg + "). היעד מוצג על המפה.");
+                        }
+                    }});
+                }
+            }
+        }).start();
+    }
+
+    private static String describe(Throwable t) {
+        String m = t.getMe
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/src/main/java/com/example/navmaps/Prefs.java
+--- OLD ---
+    public static final String AUTO_REROUTE = "auto_reroute";
+--- NEW ---
+    public static final String OFFLINE_ROUTE = "offline_route"; // חישוב מסלול אופליין מתוך המפה (ברירת מחדל: כן)
+    public static final String AUTO_REROUTE = "auto_reroute";
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/build.gradle
+--- OLD ---
+        versionCode 25
+        versionName '1.22'
+--- NEW ---
+        versionCode 26
+        versionName '1.23'
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/src/main/java/com/example/navmaps/Ui.java
+--- OLD ---
+    public static class Sheet extends Dialog {
+        public static class Builder {
+--- NEW ---
+    /** חלון הסבר על ניווט המקשים (נפתח בהפעלה הראשונה, ותמיד זמין בהגדרות). */
+    public static final String KEYS_HELP =
+            "חצים: הזזת המפה\n"
+            + "1: חיפוש יעד (בזמן חיפוש פעיל – ביטול החיפוש; בתצוגת מסלול – ניקוי המסלול)\n"
+            + "2: זום פנימה\n"
+            + "3: השתקה / הפעלת הכרזות קוליות\n"
+            + "4: פרטי המסלול (מהירות, שעת הגעה, זמן ומרחק)\n"
+            + "5: המיקום שלי (מרכוז המפה)\n"
+            + "OK (מקש האמצע): בתצוגת מסלול – יציאה לדרך; אחרת – המיקום שלי. בשדה חיפוש – מפעיל חיפוש\n"
+            + "6: חישוב מסלול מחדש\n"
+            + "7: חיפוש באזור (תחנות דלק, חנויות ועוד)\n"
+            + "8: זום החוצה\n"
+            + "9: נגן מוזיקה (בפעם הראשונה תישאל איזה נגן)\n"
+            + "0: בחירת קובץ מפה\n"
+            + "* ו-#: ניתנים להגדרה (ברירת מחדל: * זום פנימה, # זום החוצה)\n"
+            + "MENU: תפריט אפשרויות (מפה, מועדפים, הגדרות ועוד)\n"
+            + "חזור: ניקוי מסלול, או סיום ניווט פעיל (באישור)\n"
+            + "מקשי עוצמת הקול: זום פנימה / החוצה\n\n"
+            + "ההסבר הזה זמין תמיד בהגדרות > מקשים ומוזיקה > הסבר על ניווט המקשים.";
+
+    public static void showKeysHelp(Activity a, Pal pal) {
+        Context c = a;
+        TextView t = new TextView(c);
+        t.setText(KEYS_HELP);
+        t.setTextSize(15);
+        t.setTextColor(pal.text);
+        t.setLineSpacing(0, 1.15f);
+        t.setPadding(dp(c, 4), 0, dp(c, 4), dp(c, 8));
+        int maxH = Math.max(dp(c, 200), (int) (c.getResources().getDisplayMetrics().heightPixels * 0.6f));
+        MaxScroll sc = new MaxScroll(c, maxH);
+        sc.addView(t, new ScrollView.LayoutParams(-1, -2));
+        new Sheet.Builder(a, pal).setTitle("ניווט במקשים").setView(sc)
+                .setPositiveButton("הבנתי", null).show();
+    }
+
+    public static class Sheet extends Dialog {
+        public static class Builder {
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/src/main/java/com/example/navmaps/SettingsActivity.java
+--- OLD ---
+        choice("מקש *", Prefs.KEY_STAR, 0, MainActivity.KEY_ACTIONS);
+--- NEW ---
+        action("הסבר על ניווט המקשים", "מה כל מקש עושה באפליקציה", new Runnable() {
+            public void run() { Ui.showKeysHelp(SettingsActivity.this, pal); }
+        });
+        choice("מקש *", Prefs.KEY_STAR, 0, MainActivity.KEY_ACTIONS);
+
+### chat 433 (2026-10-31) | claude-0/-home-claude/90fc444c-d026-50c8-830d-be5b6f30dd5b/scratchpad/proj/app/src/main/java/com/example/navmaps/MainActivity.java
+--- OLD ---
+        if (b == null) showSplash();
+--- NEW ---
+        if (b == null) showSplash();
+        if (b == null && !Prefs.b(this, Prefs.KEYS_HELP_SEEN, false)) {
+            Prefs.sp(this).edit().putBoolean(Prefs.KEYS_HELP_SEEN, true).apply();
+            handler.postDelayed(new Runnable() {
+                public void run() { if (!isFinishing()) Ui.showKeysHelp(MainActivity.this, pal); }
+            }, 1700);
+        }
+

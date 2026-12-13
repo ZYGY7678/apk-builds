@@ -1,0 +1,7 @@
+Project: XiaomiKeysController
+Status: שוחזר
+Last chat: 2026-05-16 | chats: 1(05-16)
+Files: 25 | unapplied edits: 0
+Chat titles: אפליקציית שיאומי מקשים עם בקרת עכבר
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-05-16:XiaomiKeysController.zip
+Last ZIP/APK you uploaded: 

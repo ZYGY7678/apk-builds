@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">מצב תפילה</string>
+    <string name="settings_title">הגדרות</string>
+    <string name="btn_shacharit">שחרית</string>
+    <string name="btn_mincha">מנחה</string>
+    <string name="btn_arvit">ערבית</string>
+    <string name="btn_stop">בטל מצב תפילה</string>
+    <string name="btn_settings">הגדרות</string>
+    <string name="status_active">מצב תפילה פעיל: %1$s (נותרו %2$s דקות)</string>
+    <string name="status_inactive">מצב תפילה כבוי</string>
+    <string name="default_sms_message">מחילה, אני בתפילה כרגע אחזור אליך מאוחר יותר</string>
+    <string name="label_dark_mode">מצב כהה</string>
+    <string name="label_sched_enable">הפעל תזמון אוטומטי</string>
+    <string name="hint_hour">שעה (0-23)</string>
+    <string name="hint_minute">דקה (0-59)</string>
+    <string name="label_has_sms">שלח הודעת SMS למתקשרים</string>
+    <string name="label_message">תוכן ההודעה</string>
+    <string name="label_shacharit_duration">משך שחרית (בדקות)</string>
+    <string name="label_mincha_duration">משך מנחה (בדקות)</string>
+    <string name="label_arvit_duration">משך ערבית (בדקות)</string>
+    <string name="btn_save">שמור</string>
+    <string name="saved_toast">ההגדרות נשמרו</string>
+</resources>

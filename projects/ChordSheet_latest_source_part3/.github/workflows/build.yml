@@ -1,0 +1,190 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # ONNX Runtime נבנה מקוד מקור: החבילות המוכנות דורשות API 21 ומעלה.
+  # המאגר microsoft/onnxruntime לא זמין יותר ב-GitHub; משתמשים בעותק (fork) של intel עם אותו קוד.
+  ORT_REPO: https://github.com/intel/onnxruntime.git
+  ORT_VERSION: v1.16.0
+  NDK_VERSION: 25.2.9519653   # NDK r25c - האחרון שתומך ב-API 19
+
+jobs:
+  # בניית ORT לכל ארכיטקטורה במקביל:
+  #  armeabi-v7a / API 19 - המכשיר (Qin 1S+)
+  #  x86_64 / API 21      - בדיקה במחשב ב"גשר" (ארכיטקטורות 64 ביט מתחילות ב-API 21)
+  ort:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - abi: armeabi-v7a
+            api: 19
+          - abi: arm64-v8a
+            api: 21
+    steps:
+      - name: Install NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      # בניית ORT לוקחת כ-20 דקות, לכן שומרים במטמון. לשינוי דגלי הבנייה - להעלות את v1 בסוף המפתח.
+      - name: Restore ONNX Runtime from cache
+        id: ort-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ort-out
+          key: ort-${{ env.ORT_VERSION }}-${{ matrix.abi }}-api${{ matrix.api }}-ndk${{ env.NDK_VERSION }}-v1
+
+      - name: Build ONNX Runtime
+        if: steps.ort-cache.outputs.cache-hit != 'true'
+        env:
+          ABI: ${{ matrix.abi }}
+          API: ${{ matrix.api }}
+        run: |
+          python3 -m pip install --quiet "cmake>=3.26,<3.30" ninja
+          # בלי submodules: התלויות יורדות דרך cmake/deps.txt (FetchContent)
+          git clone --depth 1 --branch "$ORT_VERSION" "$ORT_REPO" ort-src
+          # הארכיון של Eigen ב-GitLab השתנה ולא עובר בדיקת SHA1 שב-deps.txt, לכן מורידים ישירות
+          git clone --depth 1 --branch 3.4 https://gitlab.com/libeigen/eigen.git eigen-src
+          EIGEN_DIR="$PWD/eigen-src"
+          cd ort-src
+          python3 tools/ci_build/build.py \
+            --build_dir ../ort-build \
+            --config MinSizeRel \
+            --android \
+            --android_sdk_path "$ANDROID_HOME" \
+            --android_ndk_path "$NDK_HOME" \
+            --android_abi "$ABI" \
+            --android_api "$API" \
+            --build_shared_lib \
+            --skip_tests \
+            --skip_submodule_sync \
+            --parallel \
+            --compile_no_warning_as_error \
+            --cmake_generator Ninja \
+            --cmake_extra_defines "FETCHCONTENT_SOURCE_DIR_EIGEN=$EIGEN_DIR"
+          cd ..
+          mkdir -p "ort-out/lib/$ABI" ort-out/include
+          cp ort-build/MinSizeRel/libonnxruntime.so "ort-out/lib/$ABI/"
+          cp ort-src/include/onnxruntime/core/session/*.h ort-out/include/
+          "$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-unneeded "ort-out/lib/$ABI/libonnxruntime.so"
+          rm -rf ort-src ort-build eigen-src
+
+      # שומרים במטמון מיד אחרי הבנייה, גם אם שלב מאוחר יותר ייכשל
+      - name: Save ONNX Runtime to cache
+        if: steps.ort-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ort-out
+          key: ${{ steps.ort-cache.outputs.cache-primary-key }}
+
+      - name: Show ORT library info
+        run: |
+          ls -la "ort-out/lib/${{ matrix.abi }}"
+          "$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" -d "ort-out/lib/${{ matrix.abi }}/libonnxruntime.so" | grep -E "NEEDED|SONAME" || true
+
+  app:
+    needs: ort
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare binary assets (BTC weights + launcher icons)
+        run: |
+          python3 -m pip install --quiet numpy pillow
+          curl -fL --retry 3 -o btc_model.pt https://raw.githubusercontent.com/jayg996/BTC-ISMIR19/master/test/btc_model.pt
+          echo "71c2c5db17e8c43b8a9a9da5db36ef2d667158c07a214eba16344c154c00bf54  btc_model.pt" | sha256sum -c -
+          mkdir -p app/src/main/assets
+          python3 tools/convert_btc.py btc_model.pt app/src/main/assets/btc_majmin.bin
+          echo "6c1aebbb5434d48c90375cc526bb58af2c0e1b3c9355e612d32fec63580af76a  app/src/main/assets/btc_majmin.bin" | sha256sum -c -
+          python3 tools/make_icons.py .
+          # Vocal separation models (Spleeter 2stems fp16, from k2-fsa/sherpa-onnx releases)
+          curl -fL --retry 3 -o spleeter.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2
+          echo "d54561979bd2e08a51e7dbd99ac36bb47564e089eefd403636dbca93e811bba2  spleeter.tar.bz2" | sha256sum -c -
+          tar xjf spleeter.tar.bz2
+          mkdir -p app/src/main/assets/sep
+          cp sherpa-onnx-spleeter-2stems-fp16/vocals.fp16.onnx sherpa-onnx-spleeter-2stems-fp16/accompaniment.fp16.onnx app/src/main/assets/sep/
+          echo "24cef84aedcd1fe87c0b743ef3370ad34dc1fabf6c9014d6128a75a538c7b668  app/src/main/assets/sep/vocals.fp16.onnx" | sha256sum -c -
+          echo "d14cea55793cc531a5875f5f4da08207d1c5ab9292e8e0099a104eecb014fcc0  app/src/main/assets/sep/accompaniment.fp16.onnx" | sha256sum -c -
+      - name: Install NDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" > /dev/null
+      - name: Restore ORT armeabi-v7a
+        uses: actions/cache/restore@v4
+        with:
+          path: ort-out
+          key: ort-${{ env.ORT_VERSION }}-armeabi-v7a-api19-ndk${{ env.NDK_VERSION }}-v1
+          fail-on-cache-miss: true
+      - name: Restore ORT arm64-v8a
+        uses: actions/cache/restore@v4
+        with:
+          path: ort-out
+          key: ort-${{ env.ORT_VERSION }}-arm64-v8a-api21-ndk${{ env.NDK_VERSION }}-v1
+          fail-on-cache-miss: true
+      - name: Place ORT into app
+        run: |
+          mkdir -p app/src/main/cpp/ort
+          cp -r ort-out/* app/src/main/cpp/ort/
+          find app/src/main/cpp/ort -maxdepth 3 | head -20
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      # ---- 1) FULL apk: every model inside (the zipformer ones are downloaded by Gradle itself, the separation ones above) ----
+      - name: Build FULL apk (all models inside)
+        run: |
+          gradle :app:assembleDebug --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/ChordSheet-Full.apk
+          ls -la dist
+          unzip -l dist/ChordSheet-Full.apk | grep -E "assets/(model|sep)/"
+
+      # ---- 2) Model pack zip: the same models in one file, for the light apk (settings > model pack) ----
+      - name: Build model pack zip
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          root = "app/src/main/assets"
+          # stored (not deflated): the models do not compress, and the phone reads stored entries faster
+          with zipfile.ZipFile("dist/ChordSheet-Models.zip", "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+              for d in ("model", "sep"):
+                  for f in sorted(os.listdir(os.path.join(root, d))):
+                      z.write(os.path.join(root, d, f), d + "/" + f)
+          with zipfile.ZipFile("dist/ChordSheet-Models.zip") as z:
+              assert z.testzip() is None
+              names = z.namelist()
+              print("\n".join(names))
+              need = ["model/encoder.int8.onnx", "model/decoder.int8.onnx", "model/joiner.int8.onnx", "model/tokens.txt",
+                      "sep/vocals.fp16.onnx", "sep/accompaniment.fp16.onnx"]
+              missing = [n for n in need if n not in names]
+              assert not missing, missing
+          PY
+          ls -la dist
+
+      # ---- 3) LIGHT apk: no models inside ----
+      - name: Build LIGHT apk (no models inside)
+        run: |
+          rm -rf app/src/main/assets/model app/src/main/assets/sep
+          # clean first: incremental packaging would leave the removed models as dead space inside the apk
+          gradle :app:clean :app:assembleDebug --no-daemon -PbundleModels=false
+          cp app/build/outputs/apk/debug/app-debug.apk dist/ChordSheet-Light.apk
+          ls -la dist
+          test "$(stat -c %s dist/ChordSheet-Light.apk)" -lt 100000000 || { echo "light apk is too big"; exit 1; }
+          if unzip -l dist/ChordSheet-Light.apk | grep -E "assets/(model|sep)/"; then echo "light apk must not contain models"; exit 1; fi
+
+      - name: Publish as GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" dist/ChordSheet-Full.apk dist/ChordSheet-Light.apk dist/ChordSheet-Models.zip \
+            --title "ChordSheet #${{ github.run_number }}" \
+            --notes "ChordSheet-Full.apk: every model inside (transcription, vocal separation). ChordSheet-Light.apk: no models; import ChordSheet-Models.zip in settings > model pack."

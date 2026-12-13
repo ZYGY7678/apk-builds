@@ -1,0 +1,8 @@
+Project: NokiaKeyboard
+Status: שוחזר (עם 2 עריכות שלא הוחלו)
+Last chat: 2026-06-27 | chats: 90(06-27), 91(06-27), 92(06-27)
+Files: 23 | unapplied edits: 2
+Chat titles: מקלדת נוקיה קלאסית לאנדרואיד | שגיאה בחילוץ משאב ב-AAPT | מקלדת עברית ואנגלית
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-27:NokiaKeyboardV2_fixed.zip, 2026-06-27:NokiaKeyboardV2_fixed_letters.zip, 2026-06-27:NokiaKeyboardV3_qinpad_logic.zip, 2026-06-27:NokiaKeyboardV4_final.zip
+Last ZIP/APK you uploaded: 2026-06-27:NokiaKeyboardV2 (2).zip, 2026-06-27:NokiaKeyboardV2_fixed (3).zip, 2026-06-27:QinPad_0.3_(us.chronovir.qinpad)[1].apk
+Files with unapplied edits: AndroidManifest.xml x2

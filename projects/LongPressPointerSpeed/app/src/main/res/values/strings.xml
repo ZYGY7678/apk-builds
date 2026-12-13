@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">מהירות עכבר - לחיצה ארוכה על 0</string>
+    <string name="start_service">הפעל מעקב</string>
+    <string name="stop_service">עצור מעקב</string>
+    <string name="status_running">השירות פועל</string>
+    <string name="status_stopped">השירות מופסק</string>
+    <string name="channel_name">מעקב מקש 0</string>
+    <string name="notif_text">מאזין ללחיצה ארוכה על מקש 0 כדי לשנות את מהירות העכבר</string>
+    <string name="hold_ms_label">משך לחיצה ארוכה (מילישניות)</string>
+    <string name="speeds_label">רשימת מהירויות עכבר (בין 7- ל-7, מופרדות בפסיק)</string>
+    <string name="check_root">בדוק הרשאת שורש (su)</string>
+    <string name="root_ok">קיימת הרשאת שורש</string>
+    <string name="root_missing">אין הרשאת שורש - לא הצלחתי להריץ su</string>
+    <string name="speed_changed">מהירות העכבר שונתה ל-%1$d</string>
+    <string name="speed_change_failed">שינוי מהירות העכבר נכשל</string>
+</resources>

@@ -1,0 +1,7 @@
+Project: GeminiAgent
+Status: שוחזר
+Last chat: 2026-11-16 | chats: 504(11-16), 505(11-16), 506(11-16)
+Files: 25 | unapplied edits: 0
+Chat titles: בניית סוכן אנדרואיד עם מפתחות גימיני | ממשק שיחה מודרני עם Gemini | העתקת טקסט אוטומטית מדפים
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-11-16:GeminiAgent_v2.zip, 2026-11-16:GeminiAgent_v3.zip, 2026-11-16:GeminiAgent_v4.zip, 2026-11-16:GeminiAgent_v5.zip
+Last ZIP/APK you uploaded: 2026-11-16:GeminiAgent (1).zip, 2026-11-16:GeminiAgent_v3.zip

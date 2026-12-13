@@ -1,0 +1,7 @@
+Project: AppLocker
+Status: שוחזר
+Last chat: 2026-07-26 | chats: 168(07-26)
+Files: 24 | unapplied edits: 0
+Chat titles: אפליקציית נעילה לא ניתנת להסרה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-26:AppLocker.zip
+Last ZIP/APK you uploaded: 

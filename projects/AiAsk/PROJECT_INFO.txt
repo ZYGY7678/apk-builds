@@ -1,0 +1,7 @@
+Project: AiAsk
+Status: שוחזר
+Last chat: 2026-10-29 | chats: 420(10-29), 421(10-29)
+Files: 22 | unapplied edits: 0
+Chat titles: סקריפט טרמפמונקי לעוזר AI | הוספת שליטה בגודל כפתור ובאפליקציות
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-29:AiAsk.zip, 2026-10-29:AiAsk.apk, 2026-10-29:AiAsk_v1.3.apk, 2026-10-29:AiAsk_v1.4.apk
+Last ZIP/APK you uploaded: 2026-10-29:AiAsk (2).apk

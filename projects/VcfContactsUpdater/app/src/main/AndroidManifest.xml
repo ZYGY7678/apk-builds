@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="x.y"><uses-sdk android:minSdkVersion="19"/><application/></manifest>

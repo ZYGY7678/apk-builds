@@ -1,0 +1,45 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 34
+    namespace "com.example.callerphotooverlay"
+
+    defaultConfig {
+        applicationId "com.example.callerphotooverlay"
+        minSdkVersion 19
+        targetSdkVersion 34
+        versionCode 2
+        versionName "1.1"
+    }
+
+    // === Signing: Release APK ניתן להתקנה ישירה ללא ADB ===
+    signingConfigs {
+        release {
+            // המפתח נוצר אוטומטית בעת ה-Build
+            storeFile     file("${rootDir}/release.keystore")
+            storePassword "callerphoto123"
+            keyAlias      "callerphotokey"
+            keyPassword   "callerphoto123"
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled   false
+            signingConfig   signingConfigs.release
+            // מאפשר התקנה ישירה דרך קובץ APK (ללא ADB)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

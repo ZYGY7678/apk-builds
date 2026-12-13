@@ -1,0 +1,7 @@
+Project: HebrewSttTest
+Status: שוחזר
+Last chat: 2026-12-04 | chats: 554(12-04)
+Files: 7 | unapplied edits: 0
+Chat titles: הרצת מודל תמלול בעברית על אנדרואיד 4
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-12-04:HebrewSttTest.zip
+Last ZIP/APK you uploaded: 

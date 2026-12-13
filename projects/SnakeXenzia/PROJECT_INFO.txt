@@ -1,0 +1,7 @@
+Project: SnakeXenzia
+Status: שוחזר
+Last chat: 2026-10-27 | chats: 403(10-27), 404(10-27), 405(10-27), 406(10-27), 407(10-27)
+Files: 40 | unapplied edits: 0
+Chat titles: יצירת משחק סנייק בסגנון נוקיה 225 | משחק מבוך עם מפה אחת | כלי בנייה וקומפילציה בגיטהאב | שיפור ממשק משחק עם רשת ונקודות | המשך
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-27:SnakeXenzia.zip, 2026-10-27:SnakeXenzia.apk, 2026-10-27:SnakeXenzia_project.zip, 2026-10-27:SnakeXenzia_modified.apk
+Last ZIP/APK you uploaded: 2026-10-27:SnakeXenzia (1).zip, 2026-10-27:SnakeXenzia (2).apk, 2026-10-27:SnakeXenzia (2).apk

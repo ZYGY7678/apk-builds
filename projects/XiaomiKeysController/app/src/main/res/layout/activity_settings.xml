@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A2E">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ══ POINTER SPEED ══════════════════════════════════════════ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/section_pointer_speed"
+            android:textColor="#9090C0"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/pointer_speed_label"
+                    android:textColor="#E0E0F0"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tv_pointer_speed_val"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:text="5"
+                    android:textColor="#FF6B35"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:gravity="end" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/sb_pointer_speed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="9"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <Button android:id="@+id/btn_speed_slow"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/preset_slow"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" android:layout_marginEnd="4dp" />
+
+                <Button android:id="@+id/btn_speed_normal"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/preset_normal"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" android:layout_marginEnd="4dp" />
+
+                <Button android:id="@+id/btn_speed_fast"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/preset_fast"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ══ SCROLL SPEED ══════════════════════════════════════════ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/section_scroll_speed"
+            android:textColor="#9090C0"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/scroll_speed_label"
+                    android:textColor="#E0E0F0"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tv_scroll_speed_val"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:text="3"
+                    android:textColor="#FF6B35"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:gravity="end" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/sb_scroll_speed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="7"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <Button android:id="@+id/btn_scroll_line"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/scroll_line"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" android:layout_marginEnd="4dp" />
+
+                <Button android:id="@+id/btn_scroll_normal"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/preset_normal"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" android:layout_marginEnd="4dp" />
+
+                <Button android:id="@+id/btn_scroll_page"
+                    android:layout_width="0dp" android:layout_height="36dp"
+                    android:layout_weight="1" android:text="@string/scroll_page"
+                    android:textSize="12sp" android:background="@drawable/bg_preset_btn"
+                    android:textColor="#9090C0" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ══ ACCELERATION ══════════════════════════════════════════ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/section_accel"
+            android:textColor="#9090C0"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <RadioGroup
+                android:id="@+id/rg_accel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton android:id="@+id/rb_accel_off"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/accel_off"
+                    android:textColor="#E0E0F0" android:buttonTint="#FF6B35" />
+
+                <RadioButton android:id="@+id/rb_accel_low"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/accel_low"
+                    android:textColor="#E0E0F0" android:buttonTint="#FF6B35"
+                    android:checked="true" />
+
+                <RadioButton android:id="@+id/rb_accel_high"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="@string/accel_high"
+                    android:textColor="#E0E0F0" android:buttonTint="#FF6B35" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- ══ POINTER OPTIONS ════════════════════════════════════════ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/section_pointer_options"
+            android:textColor="#9090C0"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:layout_marginBottom="16dp">
+
+            <!-- Smooth -->
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_smooth" />
+                <Switch android:id="@+id/sw_smooth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <!-- Diagonal -->
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_diagonal" />
+                <Switch android:id="@+id/sw_diagonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <!-- Fn fast -->
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_fn_fast" />
+                <Switch android:id="@+id/sw_fn_fast"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <!-- Shift slow -->
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_shift_slow" />
+                <Switch android:id="@+id/sw_shift_slow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ══ GENERAL ════════════════════════════════════════════════ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/section_general"
+            android:textColor="#9090C0"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_fn_lock" />
+                <Switch android:id="@+id/sw_fn_lock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_click_pause" />
+                <Switch android:id="@+id/sw_click_pause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <LinearLayout style="@style/SettingsRow">
+                <TextView style="@style/SettingsRowText"
+                    android:text="@string/sw_save_mode" />
+                <Switch android:id="@+id/sw_save_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/btn_save"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@drawable/bg_btn_mouse"
+            android:layout_marginBottom="16dp" />
+
+    </LinearLayout>
+</ScrollView>

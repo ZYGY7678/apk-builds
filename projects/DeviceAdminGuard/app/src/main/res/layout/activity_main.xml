@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="rtl">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:id="@+id/tvService" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"/>
+        <Button android:id="@+id/btnAccess" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="פתח הגדרות נגישות"/>
+
+        <TextView android:id="@+id/tvState" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:layout_marginTop="16dp"/>
+
+        <EditText android:id="@+id/etPass" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="סיסמה"
+            android:inputType="textPassword"/>
+        <Button android:id="@+id/btnOn" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="הפעל הגנה"/>
+        <Button android:id="@+id/btnOff" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="כבה הגנה (דורש סיסמה)"/>
+        <Button android:id="@+id/btnPause" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="השהה 10 דקות (דורש סיסמה)"/>
+
+        <EditText android:id="@+id/etNew" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="סיסמה חדשה"
+            android:inputType="textPassword" android:layout_marginTop="16dp"/>
+        <Button android:id="@+id/btnSetPass" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="שמור סיסמה חדשה (דורש סיסמה נוכחית אם קיימת)"/>
+    </LinearLayout>
+</ScrollView>

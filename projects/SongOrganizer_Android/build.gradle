@@ -1,0 +1,26 @@
+// Top-level build file. Android Studio (or `gradlew`) will download the
+// Android Gradle Plugin listed here the first time you sync/build - this
+// machine has no internet access, so that download has to happen on yours.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // A version range that comfortably supports minSdk 19 (Android 4.4.4)
+        // with modern-enough Android Studio. If your Android Studio suggests
+        // upgrading this, that's fine - it won't affect minSdkVersion below.
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

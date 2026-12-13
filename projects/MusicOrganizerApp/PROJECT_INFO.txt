@@ -1,0 +1,7 @@
+Project: MusicOrganizerApp
+Status: שוחזר
+Last chat: 2026-08-16 | chats: 225(08-16)
+Files: 14 | unapplied edits: 0
+Chat titles: אפליקציית ארגון שירים לפי זמר
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-16:MusicOrganizerApp.zip, 2026-08-16:MusicOrganizer.apk, 2026-08-16:MusicOrganizer-Fixed.apk, 2026-08-16:MusicOrganizerApp.apk
+Last ZIP/APK you uploaded: 2026-08-16:MusicOrganizerApp.zip

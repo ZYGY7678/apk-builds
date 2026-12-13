@@ -1,0 +1,4 @@
+// Add this module to your app project: copy the "chordengine" folder next to your app and
+// add   include ':chordengine'   to your settings.gradle, then in app/build.gradle:
+//   implementation project(':chordengine')
+include ':chordengine'

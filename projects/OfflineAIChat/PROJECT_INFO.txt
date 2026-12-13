@@ -1,0 +1,8 @@
+Project: OfflineAIChat
+Status: חלקי
+Last chat: 2026-12-03 | chats: 549(12-03)
+Files: 10 | unapplied edits: 0
+Chat titles: בינה מלאכותית אופליין לאנדרואיד 4.4.4
+Last ZIP/APK sent by Claude (look for these on phone/PC): 
+Last ZIP/APK you uploaded: 
+Missing: מחלקה חסרה: .MainActivity

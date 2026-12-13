@@ -1,0 +1,19 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 33
+    defaultConfig {
+        applicationId "com.hebrewvoice.ime"
+        minSdkVersion 19
+        targetSdkVersion 28   // keeps old-device behaviour; no scoped-storage surprises
+        versionCode 1
+        versionName "0.1"
+        ndk { abiFilters 'armeabi-v7a' }
+    }
+    aaptOptions { noCompress 'onnx' }          // big model files stay uncompressed
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes { release { minifyEnabled false } }
+}

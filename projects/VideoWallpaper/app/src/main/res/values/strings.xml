@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">רקע וידאו</string>
+    <string name="choose_video">בחר קובץ וידאו / GIF</string>
+    <string name="save">שמור</string>
+    <string name="apply_wallpaper">הגדר כרקע</string>
+    <string name="path_hint">נתיב לקובץ וידאו (mp4) או GIF</string>
+    <string name="saved_msg">הנתיב נשמר</string>
+    <string name="no_file_chosen">לא נבחר קובץ</string>
+</resources>

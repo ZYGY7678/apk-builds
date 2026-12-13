@@ -1,0 +1,183 @@
+name: Build Windows
+
+# Part 1 (done): native DLLs + checks that the ORIGINAL engines run on a desktop JVM + model download script.
+# Part 2 (done): desktop engine layer windows/desktop (Gradle/Kotlin, no UI) + ffmpeg + headless end-to-end test.
+# Part 3 (done): Swing UI + jpackage -> ChordSheet.exe (zip in the artifact; attached to a GitHub Release on tags).
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ORT_VERSION: "1.16.3"   # same API level (16) as the header in app/src/main/cpp/ort/include
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # ---- ONNX Runtime for Windows: take the official DLL from the PyPI wheel, make the import library ourselves ----
+      # (our C++ calls only OrtGetApiBase directly; everything else goes through the function table it returns)
+      - name: Get onnxruntime.dll and create onnxruntime.lib
+        shell: pwsh
+        run: |
+          python -m pip download "onnxruntime==$env:ORT_VERSION" --only-binary=:all: --platform win_amd64 --python-version 3.11 --no-deps -d ortwheel
+          $whl = Get-ChildItem ortwheel\*.whl | Select-Object -First 1
+          Copy-Item $whl.FullName ortwheel\ort.zip
+          Expand-Archive ortwheel\ort.zip -DestinationPath ortwheel\x -Force
+          New-Item -ItemType Directory -Force build, windows\out\native | Out-Null
+          Copy-Item ortwheel\x\onnxruntime\capi\onnxruntime.dll windows\out\native\
+          Copy-Item ortwheel\x\onnxruntime\capi\onnxruntime_providers_shared.dll windows\out\native\ -ErrorAction SilentlyContinue
+          "LIBRARY onnxruntime`r`nEXPORTS`r`n    OrtGetApiBase`r`n" | Set-Content -Encoding ascii build\onnxruntime.def
+          lib /nologo /def:build\onnxruntime.def /machine:x64 /out:build\onnxruntime.lib
+          Get-ChildItem build, windows\out\native | Format-Table Name, Length
+
+      # ---- ozer.dll: the same asr_jni.cpp / separator.cpp / sep_jni.cpp as on Android ----
+      - name: Build ozer.dll
+        shell: pwsh
+        run: |
+          cmake -S windows/native -B build/native -A x64 "-DORT_LIB=$env:GITHUB_WORKSPACE\build\onnxruntime.lib"
+          cmake --build build/native --config Release
+          Copy-Item build\native\Release\ozer.dll windows\out\native\
+          # Visual C++ runtime that onnxruntime.dll needs (present on the runner; shipped next to the exe later)
+          foreach ($n in 'msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll') {
+            Copy-Item "$env:SystemRoot\System32\$n" windows\out\native\ -ErrorAction SilentlyContinue
+          }
+          Get-ChildItem windows\out\native | Format-Table Name, Length
+
+      # ---- Checks that run the ORIGINAL code on a desktop JVM ----
+      - name: Smoke test - original BtcEngine.java (chords) on desktop JVM
+        shell: pwsh
+        run: |
+          javac -d build/classes app/src/main/java/com/chordsheet/app/BtcEngine.java windows/test/BtcSmoke.java
+          java -cp build/classes BtcSmoke app/src/main/assets/btc_majmin.bin
+
+      - name: Smoke test - ozer.dll + onnxruntime.dll load through the original Native.java
+        shell: pwsh
+        run: |
+          javac -d build/classes app/src/main/java/il/ozerishi/Native.java windows/test/NativeSmoke.java
+          java "-Djava.library.path=$env:GITHUB_WORKSPACE\windows\out\native" -cp build/classes NativeSmoke
+
+      # ---- Models: same files/URLs/hashes as the Android build (windows/models.json) ----
+      - name: Download models (and zip them like the Android model pack)
+        shell: pwsh
+        run: python windows/scripts/fetch_models.py windows/out/models --zip windows/out/ChordSheet-Models.zip
+
+      # ---- PART 2: desktop engine layer ----
+      - name: Get ffmpeg.exe (replaces Android MediaCodec; shipped with the app)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip" -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffx -Force
+          New-Item -ItemType Directory -Force windows\out\ffmpeg | Out-Null
+          Copy-Item (Get-ChildItem ffx -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName windows\out\ffmpeg\
+          & windows\out\ffmpeg\ffmpeg.exe -hide_banner -version | Select-Object -First 1
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build desktop engine layer (Gradle, original sources + android shim)
+        if: ${{ hashFiles('windows/desktop/build.gradle.kts') != '' }}
+        shell: pwsh
+        run: |
+          gradle -p windows/desktop installDist --no-daemon
+
+      - name: Headless end-to-end test (decode -> chords -> separation -> lyrics -> sheet -> library/export/tone)
+        if: ${{ hashFiles('windows/desktop/build.gradle.kts') != '' }}
+        shell: pwsh
+        run: |
+          $ws = $env:GITHUB_WORKSPACE
+          $home_ = "$ws\windows\out\home"
+          New-Item -ItemType Directory -Force $home_ | Out-Null
+          # same layout the app uses: asr1\ (transcription) and sep\ (vocal separation)
+          if (Test-Path "$ws\windows\out\models\model") { Copy-Item "$ws\windows\out\models\model" "$home_\asr1" -Recurse -Force }
+          if (Test-Path "$ws\windows\out\models\sep") { Copy-Item "$ws\windows\out\models\sep" "$home_\sep" -Recurse -Force }
+          $ff = "$ws\windows\out\ffmpeg\ffmpeg.exe"
+          # 10 s test tone: C major triad (C4+E4+G4)
+          & $ff -v error -f lavfi -i "sine=frequency=261.63:duration=10" -f lavfi -i "sine=frequency=329.63:duration=10" -f lavfi -i "sine=frequency=392:duration=10" -filter_complex "amix=inputs=3:normalize=0" -y "$ws\windows\out\sample.wav"
+          $env:CHORDSHEET_HOME = $home_
+          $env:CHORDSHEET_FFMPEG = $ff
+          java "-Djava.library.path=$ws\windows\out\native" "-Dfile.encoding=UTF-8" -cp "windows\desktop\build\install\ChordSheet\lib\*" com.chordsheet.app.HeadlessTestKt "$ws\windows\out\sample.wav" --accurate 2>&1 | Tee-Object -FilePath "$ws\windows\out\headless.log"
+          if ($LASTEXITCODE -ne 0) { throw "headless test failed" }
+
+      # ---- PART 3: ChordSheet.exe (jpackage app-image: bundles its own Java, no install needed) ----
+      - name: Package ChordSheet.exe (jpackage)
+        if: ${{ hashFiles('windows/desktop/build.gradle.kts') != '' }}
+        shell: pwsh
+        run: |
+          $ws = $env:GITHUB_WORKSPACE
+          $lib = "$ws\windows\desktop\build\install\ChordSheet\lib"
+          Get-ChildItem $lib | Format-Table Name, Length
+          $iconArg = @()
+          try {
+            python -m pip install pillow --quiet
+            python -c "from PIL import Image; im=Image.open('app/src/main/res/mipmap-xxxhdpi/ic_launcher.png').convert('RGBA'); im.save('windows/out/icon.ico', sizes=[(256,256),(64,64),(48,48),(32,32),(16,16)])"
+            if (Test-Path "$ws\windows\out\icon.ico") { $iconArg = @('--icon', "$ws\windows\out\icon.ico") }
+          } catch { Write-Host "no icon: $_" }
+          New-Item -ItemType Directory -Force windows\dist | Out-Null
+          jpackage --type app-image --name ChordSheet --input $lib --main-jar chordsheet-desktop.jar --main-class com.chordsheet.app.MainKt `
+                   --dest windows\dist @iconArg `
+                   --java-options "-Dfile.encoding=UTF-8" --java-options "-Xmx2g" --java-options "-Djava.library.path=`$APPDIR\native"
+          if ($LASTEXITCODE -ne 0) { throw "jpackage failed" }
+          $app = "$ws\windows\dist\ChordSheet\app"
+          New-Item -ItemType Directory -Force "$app\native", "$app\ffmpeg" | Out-Null
+          Copy-Item "$ws\windows\out\native\*" "$app\native" -Force
+          Copy-Item "$ws\windows\out\ffmpeg\ffmpeg.exe" "$app\ffmpeg" -Force
+          Get-ChildItem "$ws\windows\dist\ChordSheet" | Format-Table Name
+          Compress-Archive -Path "$ws\windows\dist\ChordSheet" -DestinationPath "$ws\windows\out\ChordSheet-Windows.zip" -Force
+          Get-Item "$ws\windows\out\ChordSheet-Windows.zip" | Format-Table Name, Length
+
+      - name: Launch test - ChordSheet.exe starts and stays up
+        if: ${{ hashFiles('windows/desktop/build.gradle.kts') != '' }}
+        shell: pwsh
+        run: |
+          $ws = $env:GITHUB_WORKSPACE
+          $env:CHORDSHEET_HOME = "$ws\windows\out\home-launch"
+          $p = Start-Process "$ws\windows\dist\ChordSheet\ChordSheet.exe" -PassThru
+          Start-Sleep -Seconds 12
+          if ($p.HasExited) { throw "ChordSheet.exe exited early with code $($p.ExitCode)" }
+          Write-Host "ChordSheet.exe is running (pid $($p.Id))"
+          Stop-Process -Id $p.Id -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChordSheet-Windows
+          path: windows/dist/ChordSheet
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ChordSheet-Windows-native
+          path: |
+            windows/out/native
+            windows/out/ChordSheet-Models.zip
+            windows/out/ChordSheet-Windows.zip
+            windows/out/headless.log
+            windows/out/home/cache/test.pdf
+          if-no-files-found: warn
+
+      - name: Attach to GitHub Release (tags only)
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            windows/out/ChordSheet-Windows.zip
+            windows/out/ChordSheet-Models.zip

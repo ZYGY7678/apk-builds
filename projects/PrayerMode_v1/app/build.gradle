@@ -1,0 +1,38 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.mitmachim.prayermode"
+    compileSdkVersion 34
+
+    defaultConfig {
+        applicationId "com.mitmachim.prayermode2"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("release.keystore")
+            storePassword "prayermode123"
+            keyAlias "prayermode"
+            keyPassword "prayermode123"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

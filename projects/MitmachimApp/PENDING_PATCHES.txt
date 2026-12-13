@@ -1,0 +1,363 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 162 (2026-07-20) | work/MitmachimApp/app/src/main/java/com/mitmachim/app/ui/MainActivity.java
+--- OLD ---
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                offlineBanner.setVisibility(View.VISIBLE);
+            }
+--- NEW ---
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                offlineBanner.setVisibility(View.VISIBLE);
+                offlineBanner.setText("שגיאת טעינה (" + errorCode + "): " + description);
+            }
+
+### chat 162 (2026-07-20) | work/MitmachimApp/app/src/main/java/com/mitmachim/app/ui/MainActivity.java
+--- OLD ---
+        settings.setDisplayZoomControls(false);
+--- NEW ---
+        settings.setDisplayZoomControls(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " Chrome/90.0.4430.91");
+
+### chat 162 (2026-07-20) | work/MitmachimApp/app/src/main/java/com/mitmachim/app/ui/MainActivity.java
+--- OLD ---
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.TextView;
+
+import com.mitmachim.app.R;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String BASE_URL = "https://mitmachim.top/";
+
+    private WebView webView;
+    private TextView offlineBanner;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        webView = findViewById(R.id.webView);
+        offlineBanner = findViewById(R.id.offlineBanner);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        settings.setSupportZoom(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " Chrome/90.0.4430.91");
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                offlineBanner.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                offlineBanner.setVisibility(View.VISIBLE);
+                offlineBanner.setText("שגיאת טעינה (" + errorCode + "): " + description);
+            }
+        });
+
+        findViewById(R.id.navHome).setOnClickListener(v -> webView.loadUrl(BASE_URL));
+        findViewById(R.id.navRecent).setOnClickListener(v -> webView.loadUrl(BASE_URL + "recent"));
+        findViewById(R.id.navPopular).setOnClickListener(v -> webView.loadUrl(BASE_URL + "popular"));
+        findViewById(R.id.navSearch).setOnClickListener(v -> webView.loadUrl(BASE_URL + "search"));
+        findViewById(R.id.navLogin).setOnClickListener(v -> webView.loadUrl(BASE_URL + "login"));
+
+        webView.loadUrl(BASE_URL);
+    }
+
+    /**
+     * Xiaomi QIN 1+ physical numeric keypad shortcuts for bottom nav.
+     * The WebView itself already supports DPAD navigation between links
+     * out of the box on API 19.
+     */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_1: webView.loadUrl(BASE_URL); return true;
+            case KeyEvent.KEYCODE_2: webView.loadUrl(BASE_URL + "recent"); return true;
+            case KeyEvent.KEYCODE_3: webView.loadUrl(BASE_URL + "popular"); return true;
+            case KeyEvent.KEYCODE_4: webView.loadUrl(BASE_URL + "search"); return true;
+            case KeyEvent.KEYCODE_5: webView.loadUrl(BASE_URL + "login"); return true;
+     
+--- NEW ---
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.view.KeyEvent;
+import android.widget.TextView;
+
+import com.mitmachim.app.R;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String BASE_URL = "https://mitmachim.top/";
+    private static final String CHROME_PACKAGE = "com.android.chrome";
+
+    private TextView offlineBanner;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        offlineBanner = findViewById(R.id.offlineBanner);
+
+        findViewById(R.id.navHome).setOnClickListener(v -> openInBrowser(BASE_URL));
+        findViewById(R.id.navRecent).setOnClickListener(v -> openInBrowser(BASE_URL + "recent"));
+        findViewById(R.id.navPopular).setOnClickListener(v -> openInBrowser(BASE_URL + "popular"));
+        findViewById(R.id.navSearch).setOnClickListener(v -> openInBrowser(BASE_URL + "search"));
+        findViewById(R.id.navLogin).setOnClickListener(v -> openInBrowser(BASE_URL + "login"));
+
+        openInBrowser(BASE_URL);
+    }
+
+    /**
+     * The device's built-in system WebView component is broken/outdated on
+     * this hardware, but the Chrome app itself renders the site correctly.
+     * So instead of an embedded WebView, launch the real Chrome browser.
+     */
+    private void openInBrowser(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        if (isChromeInstalled()) {
+            intent.setPackage(CHROME_PACKAGE);
+        }
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            offlineBanner.setText("לא ניתן לפתוח דפדפן: " + e.getMessage());
+            offlineBanner.setVisibility(android.view.View.VISIBLE);
+        }
+    }
+
+    private boolean isChromeInstalled() {
+        try {
+            getPackageManager().getPackageInfo(CHROME_PACKAGE, PackageManager.GET_ACTIVITIES);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Xiaomi QIN 1+ physical numeric keypad shortcuts for bottom nav.
+     */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_1: openInBrowser(BASE_URL); return true;
+            case KeyEvent.KEYCODE_2: openInBrowser(BASE_URL + "recent"); return true;
+            case KeyEvent.KEYCODE_3: openInBrowser(BASE_URL + "popular"); return true;
+            case KeyEvent.KEYCODE_4: openInBrowser(BASE_URL + "search"); return true;
+            case KeyEvent.KEYCODE_5: openInBrowser(BASE_URL + "login"); return true;
+            default:
+                return super.onKeyDown(keyCode, event);
+        }
+    }
+}
+
+### chat 162 (2026-07-20) | work/MitmachimApp/app/src/main/java/com/mitmachim/app/ui/MainActivity.java
+--- OLD ---
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.view.KeyEvent;
+import android.widget.TextView;
+
+import com.mitmachim.app.R;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String BASE_URL = "https://mitmachim.top/";
+    private static final String CHROME_PACKAGE = "com.android.chrome";
+
+    private TextView offlineBanner;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        offlineBanner = findViewById(R.id.offlineBanner);
+
+        findViewById(R.id.navHome).setOnClickListener(v -> openInBrowser(BASE_URL));
+        findViewById(R.id.navRecent).setOnClickListener(v -> openInBrowser(BASE_URL + "recent"));
+        findViewById(R.id.navPopular).setOnClickListener(v -> openInBrowser(BASE_URL + "popular"));
+        findViewById(R.id.navSearch).setOnClickListener(v -> openInBrowser(BASE_URL + "search"));
+        findViewById(R.id.navLogin).setOnClickListener(v -> openInBrowser(BASE_URL + "login"));
+
+        openInBrowser(BASE_URL);
+    }
+
+    /**
+     * The device's built-in system WebView component is broken/outdated on
+     * this hardware, but the Chrome app itself renders the site correctly.
+     * So instead of an embedded WebView, launch the real Chrome browser.
+     */
+    private void openInBrowser(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        if (isChromeInstalled()) {
+            intent.setPackage(CHROME_PACKAGE);
+        }
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            offlineBanner.setText("לא ניתן לפתוח דפדפן: " + e.getMessage());
+            offlineBanner.setVisibility(android.view.View.VISIBLE);
+        }
+    }
+
+    private boolean isChromeInstalled() {
+        try {
+            getPackageManager().getPackageInfo(CHROME_PACKAGE, PackageManager.GET_ACTIVITIES);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+--- NEW ---
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.support.customtabs.CustomTabsIntent;
+import android.support.v7.app.AppCompatActivity;
+import android.view.KeyEvent;
+import android.widget.TextView;
+
+import com.mitmachim.app.R;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String BASE_URL = "https://mitmachim.top/";
+
+    private TextView offlineBanner;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        offlineBanner = findViewById(R.id.offlineBanner);
+
+        findViewById(R.id.navHome).setOnClickListener(v -> openInApp(BASE_URL));
+        findViewById(R.id.navRecent).setOnClickListener(v -> openInApp(BASE_URL + "recent"));
+        findViewById(R.id.navPopular).setOnClickListener(v -> openInApp(BASE_URL + "popular"));
+        findViewById(R.id.navSearch).setOnClickListener(v -> openInApp(BASE_URL + "search"));
+        findViewById(R.id.navLogin).setOnClickListener(v -> openInApp(BASE_URL + "login"));
+
+        openInApp(BASE_URL);
+    }
+
+    /**
+     * The device's system WebView component is broken/outdated, so a plain
+     * embedded WebView can't render the site. Chrome Custom Tabs uses the
+     * same working Chrome rendering engine but shows the page as an overlay
+     * on top of this app (no address bar, no tab switcher, colored toolbar,
+     * back button returns straight into the app) instead of switching to a
+     * separate Chrome app/task.
+     */
+    private void openInApp(String url) {
+        try {
+            CustomTabsIntent customTabsIntent = new CustomTabsIntent.Builder()
+                    .setShowTitle(true)
+                    .build();
+            customTabsIntent.launchUrl(this, Uri.parse(url));
+        } catch (Exception e) {
+            // Fall back to a normal browser intent if no Custom Tabs provider exists.
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (Exception e2) {
+                offlineBanner.setText("לא ניתן לפתוח את מיתמחים: " + e2.getMessage());
+                offlineBanner.setVisibility(android.view.View.VISIBLE);
+            }
+        }
+    }
+
+### chat 162 (2026-07-20) | work/MitmachimApp/app/src/main/java/com/mitmachim/app/ui/MainActivity.java
+--- OLD ---
+            case KeyEvent.KEYCODE_1: openInBrowser(BASE_URL); return true;
+            case KeyEvent.KEYCODE_2: openInBrowser(BASE_URL + "recent"); return true;
+            case KeyEvent.KEYCODE_3: openInBrowser(BASE_URL + "popular"); return true;
+            case KeyEvent.KEYCODE_4: openInBrowser(BASE_URL + "search"); return true;
+            case KeyEvent.KEYCODE_5: openInBrowser(BASE_URL + "login"); return true;
+--- NEW ---
+            case KeyEvent.KEYCODE_1: openInApp(BASE_URL); return true;
+            case KeyEvent.KEYCODE_2: openInApp(BASE_URL + "recent"); return true;
+            case KeyEvent.KEYCODE_3: openInApp(BASE_URL + "popular"); return true;
+            case KeyEvent.KEYCODE_4: openInApp(BASE_URL + "search"); return true;
+            case KeyEvent.KEYCODE_5: openInApp(BASE_URL + "login"); return true;
+
+### chat 159 (2026-07-20) | MitmachimApp/app/src/main/AndroidManifest.xml
+--- OLD ---
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.topic.TopicActivity" android:exported="false" />
+        <activity android:name=".ui.login.LoginActivity" android:exported="false" />
+--- NEW ---
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.topic.TopicActivity" android:exported="false" />
+        <activity android:name=".ui.login.LoginActivity" android:exported="false" />
+
+### chat 159 (2026-07-20) | MitmachimApp/app/build.gradle
+--- OLD ---
+    defaultConfig {
+        applicationId "com.example.mitmachim"
+        minSdk 19          // Android 4.4.4 (KitKat) — oldest supported device
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+--- NEW ---
+    defaultConfig {
+        applicationId "com.example.mitmachim"
+        minSdk 19          // Android 4.4.4 (KitKat) — oldest supported device
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true   // required for core library desugaring below API 21
+    }
+
+### chat 159 (2026-07-20) | MitmachimApp/app/build.gradle
+--- OLD ---
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+}
+--- NEW ---
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
+

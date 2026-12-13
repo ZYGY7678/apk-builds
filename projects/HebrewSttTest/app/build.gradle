@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.hestt'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.hestt"
+        minSdk 19
+        // targetSdk 19: הרשאות ניתנות בהתקנה, בלי בקשות בזמן ריצה
+        targetSdk 19
+        versionCode 1
+        versionName "0.1"
+        ndk {
+            abiFilters 'armeabi-v7a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // חתימת debug על גרסת release: בלי דגל debuggable/testOnly, מותקן רגיל
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    // לא לדחוס את קבצי המודל (טעינה מהירה יותר וקריאה בלי פריסה בזיכרון)
+    androidResources {
+        noCompress 'onnx'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

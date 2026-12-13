@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@drawable/bg_header_round"
+        android:paddingLeft="16.0dip"
+        android:paddingTop="16.0dip"
+        android:paddingRight="16.0dip"
+        android:paddingBottom="14.0dip"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layoutDirection="locale">
+        <TextView
+            android:textSize="24.0sp"
+            android:textStyle="bold"
+            android:textColor="#ffffffff"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/recent_calls"
+            android:textAlignment="viewStart" />
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@id/category_bar"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12.0dip"
+            android:layoutDirection="ltr" />
+    </LinearLayout>
+    <androidx.viewpager.widget.ViewPager
+        android:id="@id/pager"
+        android:layout_width="fill_parent"
+        android:layout_height="0.0dip"
+        android:layout_weight="1.0"
+        android:layoutDirection="ltr" />
+</LinearLayout>

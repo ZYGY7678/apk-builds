@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.offline.audiostudio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.offline.audiostudio"
+        minSdk 19
+        targetSdk 34
+        multiDexEnabled false
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // המודל (39MB) נשמר ב-APK ללא דחיסה – טעינה אמינה ומהירה יותר ב-Dalvik של 4.4
+    androidResources {
+        noCompress 'bin'
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// ללא תלויות חיצוניות – כל המנוע כתוב ב-Java טהור ורץ מקומית על המכשיר
+dependencies {
+}

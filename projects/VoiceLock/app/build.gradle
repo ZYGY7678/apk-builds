@@ -1,0 +1,19 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 28
+    defaultConfig {
+        applicationId "com.voicelock"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        encoding "UTF-8"
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    lintOptions { abortOnError false }
+}

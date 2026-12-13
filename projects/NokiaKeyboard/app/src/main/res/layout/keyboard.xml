@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/keyboard_bg"
+    android:padding="3dp">
+
+    <!-- Candidate / preview bar -->
+    <LinearLayout
+        android:id="@+id/candidate_bar"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:background="#111111"
+        android:gravity="center_vertical"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp">
+
+        <TextView
+            android:id="@+id/tv_preview"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:text=""
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/tv_mode_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#AAAAAA"
+            android:textSize="11sp"
+            android:text="עב" />
+    </LinearLayout>
+
+    <!-- Row 1: 1, 2 אבג, 3 דהו -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp">
+
+        <Button android:id="@+id/key_1"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="1&#10;.,!?" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_2"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="2&#10;אבג" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_3"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/key_bg"
+            android:text="3&#10;דהו" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+    <!-- Row 2: 4 זחט, 5 יכל, 6 מנס -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp">
+
+        <Button android:id="@+id/key_4"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="4&#10;זחט" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_5"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="5&#10;יכל" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_6"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/key_bg"
+            android:text="6&#10;מנס" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+    <!-- Row 3: 7 עפצ, 8 קרש, 9 תםן -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp">
+
+        <Button android:id="@+id/key_7"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="7&#10;עפצ" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_8"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="8&#10;קרש" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_9"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/key_bg"
+            android:text="9&#10;תםן" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+    <!-- Row 4: * (emoji), 0 space, # (mode/shift) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp">
+
+        <Button android:id="@+id/key_star"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/special_key_bg"
+            android:text="*&#10;😊" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_0"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/key_bg"
+            android:text="0&#10; _+" android:textColor="@color/key_text"
+            android:textSize="12sp" android:textStyle="bold"
+            android:lineSpacingMultiplier="0.9"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_hash"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/special_key_bg"
+            android:text="#&#10;עב/en/123" android:textColor="@color/key_text"
+            android:textSize="10sp" android:textStyle="bold"
+            android:focusable="true" android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+    <!-- Row 5: Delete, Space, Enter/Send -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="2dp">
+
+        <Button android:id="@+id/key_delete"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginRight="2dp"
+            android:background="@drawable/delete_key_bg"
+            android:text="⌫" android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_space"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="2" android:layout_marginRight="2dp"
+            android:background="@drawable/special_key_bg"
+            android:text="SPACE" android:textColor="@color/key_text"
+            android:textSize="12sp"
+            android:focusable="true" android:focusableInTouchMode="true" />
+
+        <Button android:id="@+id/key_enter"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/send_key_bg"
+            android:text="↵" android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:focusable="true" android:focusableInTouchMode="true" />
+    </LinearLayout>
+
+</LinearLayout>

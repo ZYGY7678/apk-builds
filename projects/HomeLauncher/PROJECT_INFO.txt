@@ -1,0 +1,7 @@
+Project: HomeLauncher
+Status: שוחזר
+Last chat: 2026-09-03 | chats: 251(09-03)
+Files: 40 | unapplied edits: 0
+Chat titles: בניית אפליקציית נגן מוסיקה מינימליסטית
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-09-03:HomeLauncher.zip
+Last ZIP/APK you uploaded: 

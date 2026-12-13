@@ -1,0 +1,7 @@
+Project: HardMute
+Status: שוחזר
+Last chat: 2026-11-23 | chats: 508(11-23), 509(11-23)
+Files: 13 | unapplied edits: 0
+Chat titles: אפליקציה לכיבוי מיקרופון באנדרואיד | קימפול
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-11-23:HardMute.zip, 2026-11-23:HardMute.apk
+Last ZIP/APK you uploaded: 2026-11-23:HardMute.zip

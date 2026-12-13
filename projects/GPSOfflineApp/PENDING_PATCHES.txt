@@ -1,0 +1,18 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 69 (2026-06-14) | GPSOfflineApp/GPSOfflineApp/app/src/main/assets/maps/README.txt
+--- OLD ---
+placeholder
+--- NEW ---
+שים כאן את קובץ ה-.mbtiles של ישראל, לדוגמה: israel.mbtiles
+
+הקובץ יועתק אוטומטית בהפעלה הראשונה לאזור הנגיש של האפליקציה
+ויהיה זמין לתמיד באופליין - בלי צורך באינטרנט.
+
+איפה להשיג קובץ mbtiles לישראל:
+- extract.bbbike.org -> Israel and Palestine -> mbtiles format
+- maptiler.com -> ניתן להוריד/להמיר אזורים ל-mbtiles
+
+חשוב: גודל הקובץ ישפיע על גודל ה-APK הסופי.
+
+

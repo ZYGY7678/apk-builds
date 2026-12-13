@@ -1,0 +1,7 @@
+Project: VocalIsolator
+Status: שוחזר
+Last chat: 2026-08-10 | chats: 208(08-10)
+Files: 10 | unapplied edits: 0
+Chat titles: התאמת קוד לאנדרואיד 4.4.4
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-10:VocalIsolator.zip
+Last ZIP/APK you uploaded: 2026-08-10:ultimatevocalremovergui-master.zip

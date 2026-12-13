@@ -1,0 +1,690 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 214 (2026-08-12) | work/app/src/main/res/values/styles.xml
+--- OLD ---
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="colorPrimary">#0F0F23</item>
+        <item name="colorPrimaryDark">#0F0F23</item>
+        <item name="colorAccent">#FFD700</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+--- NEW ---
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+
+### chat 214 (2026-08-12) | work/app/src/main/java/com/musicapp/app/MainActivity.java
+--- OLD ---
+            File file = new File(song.getPath());
+            Uri uri = android.support.v4.content.FileProvider.getUriForFile(
+                    this, getPackageName() + ".fileprovider", file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+--- NEW ---
+            File file = new File(song.getPath());
+            Uri uri = Uri.fromFile(file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+
+### chat 214 (2026-08-12) | work/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+import android.support.v4.app.NotificationCompat;
+import android.support.v4.media.app.NotificationCompat.MediaStyle;
+--- NEW ---
+
+
+### chat 214 (2026-08-12) | work/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setShowWhen(false)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT))
+                .setStyle(new MediaStyle()
+                        .setShowActionsInCompactView(0, 1, 2));
+
+        Notification notif = builder.build();
+--- NEW ---
+        Notification.Builder builder = new Notification.Builder(this)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setPriority(Notification.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT));
+
+        Notification notif = builder.build();
+
+### chat 214 (2026-08-12) | work2/app/src/main/res/values/styles.xml
+--- OLD ---
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="colorPrimary">#0F0F23</item>
+        <item name="colorPrimaryDark">#0F0F23</item>
+        <item name="colorAccent">#FFD700</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+--- NEW ---
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+
+### chat 214 (2026-08-12) | work2/app/src/main/java/com/musicapp/app/MainActivity.java
+--- OLD ---
+            File file = new File(song.getPath());
+            Uri uri = android.support.v4.content.FileProvider.getUriForFile(
+                    this, getPackageName() + ".fileprovider", file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+--- NEW ---
+            File file = new File(song.getPath());
+            Uri uri = Uri.fromFile(file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+
+### chat 214 (2026-08-12) | work2/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+import android.support.v4.app.NotificationCompat;
+import android.support.v4.media.app.NotificationCompat.MediaStyle;
+--- NEW ---
+
+
+### chat 214 (2026-08-12) | work2/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setShowWhen(false)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT))
+                .setStyle(new MediaStyle()
+                        .setShowActionsInCompactView(0, 1, 2));
+
+        Notification notif = builder.build();
+--- NEW ---
+        Notification.Builder builder = new Notification.Builder(this)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setPriority(Notification.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT));
+
+        Notification notif = builder.build();
+
+### chat 214 (2026-08-12) | work3/app/src/main/res/values/styles.xml
+--- OLD ---
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="colorPrimary">#0F0F23</item>
+        <item name="colorPrimaryDark">#0F0F23</item>
+        <item name="colorAccent">#FFD700</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+--- NEW ---
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+
+### chat 214 (2026-08-12) | work3/app/src/main/java/com/musicapp/app/MainActivity.java
+--- OLD ---
+            File file = new File(song.getPath());
+            Uri uri = android.support.v4.content.FileProvider.getUriForFile(
+                    this, getPackageName() + ".fileprovider", file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+--- NEW ---
+            File file = new File(song.getPath());
+            Uri uri = Uri.fromFile(file);
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("audio/*");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+
+### chat 214 (2026-08-12) | work3/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+import android.support.v4.app.NotificationCompat;
+import android.support.v4.media.app.NotificationCompat.MediaStyle;
+--- NEW ---
+
+
+### chat 214 (2026-08-12) | work3/app/src/main/java/com/musicapp/app/service/MusicService.java
+--- OLD ---
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setShowWhen(false)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT))
+                .setStyle(new MediaStyle()
+                        .setShowActionsInCompactView(0, 1, 2));
+
+        Notification notif = builder.build();
+--- NEW ---
+        Notification.Builder builder = new Notification.Builder(this)
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(title)
+                .setContentText(artist)
+                .setLargeIcon(art)
+                .setContentIntent(makeMainIntent())
+                .setOngoing(playing)
+                .setPriority(Notification.PRIORITY_LOW)
+                // כפתורים: קודם | הפסק/המשך | הבא
+                .addAction(android.R.drawable.ic_media_previous, "קודם",
+                        makeActionIntent(ACTION_PREV))
+                .addAction(playing ? android.R.drawable.ic_media_pause
+                                   : android.R.drawable.ic_media_play,
+                        playing ? "עצור" : "נגן",
+                        makeActionIntent(ACTION_PLAY_PAUSE))
+                .addAction(android.R.drawable.ic_media_next, "הבא",
+                        makeActionIntent(ACTION_NEXT));
+
+        Notification notif = builder.build();
+
+### chat 214 (2026-08-12) | work4/app/src/main/res/values/styles.xml
+--- OLD ---
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="colorPrimary">#0F0F23</item>
+        <item name="colorPrimaryDark">#0F0F23</item>
+        <item name="colorAccent">#FFD700</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+--- NEW ---
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#1A1A2E</item>
+        <item name="android:colorBackground">#1A1A2E</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAACC</item>
+        <item name="android:tabWidgetStyle">@style/TabWidgetStyle</item>
+    </style>
+
+### chat 214 (2026-08-12) | work4/app/src/main/java/com/musicapp/app/MainActivity.java
+--- OLD ---
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        prefs = new AppPreferences(this);
+        setupTabs();
+        setupNowPlayingViews();
+        loadMusic();
+        showCentralMenu();
+
+        Intent intent = new Intent(this, MusicService.class);
+        bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
+        startService(intent);
+
+        // טיפול בפתיחת קובץ אודיו מבחוץ (פתח באמצעות)
+        handleOpenWithIntent(getIntent());
+    }
+
+
+--- NEW ---
+    private static final int PERM_REQUEST_CODE = 1001;
+
+    private boolean hasStoragePermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
+        return checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void requestStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            java.util.List<String> perms = new java.util.ArrayList<>();
+            perms.add(android.Manifest.permission.READ_EXTERNAL_STORAGE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                perms.add(android.Manifest.permission.POST_NOTIFICATIONS);
+            }
+            requestPermissions(perms.toArray(new String[0]), PERM_REQUEST_CODE);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERM_REQUEST_CODE) {
+            loadMusic();
+            showCentralMenu();
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        prefs = new AppPreferences(this);
+        setupTabs();
+        setupNowPlayingViews();
+
+        if (hasStoragePermission()) {
+            loadMusic();
+            showCentralMenu();
+        } else {
+            requestStoragePermission();
+        }
+
+        Intent intent = new Intent(this, MusicService.class);
+        bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
+        startService(intent);
+
+        // טיפול בפתיחת קובץ אודיו מבחוץ (פתח באמצעות)
+        handleOpenWithIntent(getIntent());
+    }
+
+
+
+### chat 214 (2026-08-12) | work4/app/src/main/AndroidManifest.xml
+--- OLD ---
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.musicapp.app">
+--- NEW ---
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.musicapp.app"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+### chat 214 (2026-08-12) | newproj/KeyPhoneApp/app/src/main/AndroidManifest.xml
+--- OLD ---
+        <activity
+            android:name=".activities.MainActivity"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- מאפשר לאפליקציה לפעול כחייגן ברירת המחדל -->
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.RecentCallsActivity" android:label="@string/title_recent_calls" />
+        <activity android:name=".activities.CallDetailsActivity" android:label="@string/title_call_details" />
+--- NEW ---
+        <activity
+            android:name=".activities.MainActivity"
+            android:label="@string/app_name">
+            <!-- מאפשר לאפליקציה לפעול כחייגן ברירת המחדל -->
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activities.RecentCallsActivity"
+            android:label="@string/title_recent_calls">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.CallDetailsActivity" android:label="@string/title_call_details" />
+
+### chat 214 (2026-08-12) | newproj/KeyPhoneApp/app/src/main/java/com/keyphone/app/activities/ContactsActivity.kt
+--- OLD ---
+    override fun onDpadUp() {
+        if (adapter.selectedPosition > 0) {
+            adapter.selectedPosition--
+            adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onNavigateDown() {
+        if (adapter.selectedPosition < contacts.size - 1) {
+            adapter.selectedPosition++
+            adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onConfirm() {
+        // OK פותח את פרטי איש הקשר (סעיף 7) - כאן פשוט מציג חיוג ישיר
+        onGreenKey()
+    }
+--- NEW ---
+    override fun onConfirm() {
+        // OK פותח את פרטי איש הקשר (סעיף 7) - כאן פשוט מציג חיוג ישיר
+        onGreenKey()
+    }
+
+### chat 214 (2026-08-12) | newproj/KeyPhoneApp/app/src/main/java/com/keyphone/app/activities/SearchActivity.kt
+--- OLD ---
+    override fun onDpadUp() {
+        if (adapter.selectedPosition > 0) {
+            adapter.selectedPosition--
+            adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onNavigateDown() {
+        adapter.selectedPosition++
+        adapter.notifyDataSetChanged()
+    }
+
+    override fun onConfirm() { onGreenKey() }
+--- NEW ---
+    override fun onConfirm() { onGreenKey() }
+
+### chat 214 (2026-08-12) | newproj/KeyPhoneApp/app/src/main/java/com/keyphone/app/activities/RecentCallsActivity.kt
+--- OLD ---
+    override fun onDpadUp() {
+        if (adapter.selectedPosition > 0) {
+            adapter.selectedPosition--
+            adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onNavigateDown() {
+        if (adapter.selectedPosition < calls.size - 1) {
+            adapter.selectedPosition++
+            adapter.notifyDataSetChanged()
+        }
+    }
+
+    override fun onConfirm() {
+        openDetails(adapter.selectedPosition)
+--- NEW ---
+    override fun onConfirm() {
+        openDetails(adapter.selectedPosition)
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/AndroidManifest.xml
+--- OLD ---
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+--- NEW ---
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.songorganizer.app"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/java/com/songorganizer/app/MainActivity.java
+--- OLD ---
+            OrganizerEngine engine = new OrganizerEngine(new OrganizerEngine.Listener() {
+                @Override public void log(String line) { publishProgress("log", line); }
+                @Override public void progress(int value, int max) { publishProgress("progress", value, max); }
+            }, excluded, fuzzyMatching);
+--- NEW ---
+            OrganizerEngine engine = new OrganizerEngine(MainActivity.this, new OrganizerEngine.Listener() {
+                @Override public void log(String line) { publishProgress("log", line); }
+                @Override public void progress(int value, int max) { publishProgress("progress", value, max); }
+            }, excluded, fuzzyMatching);
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/java/com/songorganizer/app/OrganizerEngine.java
+--- OLD ---
+    private final Listener listener;
+    private final Set<String> excludedDirs; // canonical paths, see FolderPickerActivity/MainActivity
+    private final boolean fuzzyMatching;
+
+    public OrganizerEngine(Listener listener, List<String> excludedDirPaths, boolean fuzzyMatching) {
+        this.listener = listener;
+        this.fuzzyMatching = fuzzyMatching;
+        this.excludedDirs = new HashSet<>();
+        for (String p : excludedDirPaths) {
+            this.excludedDirs.add(canonical(p));
+        }
+    }
+--- NEW ---
+    private final Listener listener;
+    private final Set<String> excludedDirs; // canonical paths, see FolderPickerActivity/MainActivity
+    private final boolean fuzzyMatching;
+    private final Map<String, String> singerByWordPair; // "word1\u0001word2" (sorted) -> canonical singer display name
+
+    public OrganizerEngine(android.content.Context context, Listener listener, List<String> excludedDirPaths, boolean fuzzyMatching) {
+        this.listener = listener;
+        this.fuzzyMatching = fuzzyMatching;
+        this.excludedDirs = new HashSet<>();
+        for (String p : excludedDirPaths) {
+            this.excludedDirs.add(canonical(p));
+        }
+        this.singerByWordPair = loadSingerDatabase(context);
+    }
+
+    /** Loads assets/singers.txt (one Hebrew singer name per line, e.g. "עומר אדם")
+     *  and indexes every two-word singer name by its (sorted) word pair, so a
+     *  winning word-pair group from the existing grouping logic can be looked
+     *  up and, if it matches a known singer, named after that singer instead
+     *  of the raw two words. Singers with a name of a different word-count
+     *  (1 or 3+ words) are simply not indexed here - they don't participate
+     *  in this lookup, and grouping falls back to the engine's normal
+     *  word-pair behaviour for their songs, same as any unmatched song. Any
+     *  failure to read the file (missing asset, I/O error) also just leaves
+     *  the map empty, so the engine's default behaviour is unaffected. */
+    private static Map<String, String> loadSingerDatabase(android.content.Context context) {
+        Map<String, String> map = new HashMap<>();
+        if (context == null) return map;
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                new java.io.InputStreamReader(context.getAssets().open("singers.txt"), "UTF-8"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String name = line.trim();
+                if (name.isEmpty()) continue;
+                String[] words = name.split("\\s+");
+                if (words.length == 2) {
+                    String a = words[0].toLowerCase(Locale.ROOT);
+                    String b = words[1].toLowerCase(Locale.ROOT);
+                    String key = a.compareTo(b) <= 0 ? a + "\u0001" + b : b + "\u0001" + a;
+                    map.put(key, name);
+                }
+            }
+        } catch (IOException ignored) {
+            // אין מאגר זמינה או שגיאת קריאה - המנוע ממשיך לפעול לפי ברירת המחדל
+        }
+        return map;
+    }
+
+    /** Looks up whether a winning word-pair matches a known singer's name,
+     *  regardless of the two words' order in the title. Returns null if
+     *  there's no match - the caller then falls back to the default
+     *  (word-pair) folder name, unchanged. */
+    private String singerForPair(String key1, String key2) {
+        String a = key1.toLowerCase(Locale.ROOT);
+        String b = key2.toLowerCase(Locale.R
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/java/com/songorganizer/app/OrganizerEngine.java
+--- OLD ---
+        for (int pid : pairIdsOrdered) {
+            PairEntry pe = pairs.get(pid);
+            String folderName = sanitizeFileName(bestDisplay(pe.key1) + " " + bestDisplay(pe.key2));
+--- NEW ---
+        for (int pid : pairIdsOrdered) {
+            PairEntry pe = pairs.get(pid);
+            String display1 = bestDisplay(pe.key1);
+            String display2 = bestDisplay(pe.key2);
+            String singerName = singerForPair(display1, display2);
+            String folderName = sanitizeFileName(singerName != null ? singerName : (display1 + " " + display2));
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/java/com/songorganizer/app/OrganizerEngine.java
+--- OLD ---
+    public void run(File sourceDir, boolean moveMode) {
+        listener.log("סורק קבצי שמע ב-" + sourceDir.getPath() + " ...");
+--- NEW ---
+    public void run(File sourceDir, boolean moveMode) {
+        if (!singerByWordPair.isEmpty()) {
+            listener.log("מאגר זמרים נטען: " + singerByWordPair.size() + " שמות (זוגות-מילים).");
+        }
+        listener.log("סורק קבצי שמע ב-" + sourceDir.getPath() + " ...");
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+--- NEW ---
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:id="@+id/logText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+    </ScrollView>
+
+</LinearLayout>
+--- NEW ---
+    <TextView
+        android:id="@+id/logText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="#EFEDE6"
+        android:padding="6dp"
+        android:fontFamily="monospace"
+        android:textIsSelectable="true"
+        android:textSize="12sp" />
+
+</LinearLayout>
+</ScrollView>
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/res/layout/activity_main.xml
+--- OLD ---
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+--- NEW ---
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+### chat 214 (2026-08-12) | songorg/SongOrganizerAndroid/app/src/main/java/com/songorganizer/app/MainActivity.java
+--- OLD ---
+        logText = (TextView) findViewById(R.id.logText);
+        logScroll = (ScrollView) logText.getParent();
+--- NEW ---
+        logText = (TextView) findViewById(R.id.logText);
+        logScroll = (ScrollView) findViewById(R.id.mainScroll);
+

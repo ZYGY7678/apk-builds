@@ -1,0 +1,8 @@
+Project: VoiceLock
+Status: חלקי
+Last chat: 2026-12-03 | chats: 543(12-03)
+Files: 14 | unapplied edits: 0
+Chat titles: אפליקציית נעילה בזיהוי קול
+Last ZIP/APK sent by Claude (look for these on phone/PC): 
+Last ZIP/APK you uploaded: 
+Missing: מחלקה חסרה: .MainActivity

@@ -1,0 +1,7 @@
+Project: OfflineTts
+Status: שוחזר
+Last chat: 2026-12-03 | chats: 544(12-03), 552(12-03)
+Files: 16 | unapplied edits: 0
+Chat titles: הקראת טקסט אופליין באנדרואיד | בניית מודל דיבור בעברית
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-12-03:OfflineTts_stage1.zip
+Last ZIP/APK you uploaded: 

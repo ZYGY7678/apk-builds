@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">אנשי קשר</string>
+    <string name="title">אנשי קשר</string>
+    <string name="new_contact">+ חדש</string>
+    <string name="search_hint">חיפוש…</string>
+    <string name="empty">לא נמצאו אנשי קשר</string>
+    <string name="sms">הודעה</string>
+    <string name="edit">עריכה</string>
+    <string name="delete">מחיקה</string>
+    <string name="no_phones">אין מספר טלפון</string>
+    <string name="hint_keys">מקש אישור או התקשר = חיוג</string>
+    <string name="delete_title">מחיקת איש קשר</string>
+    <string name="delete_msg">למחוק את %1\$s?</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="cant_do">לא ניתן לבצע פעולה זו</string>
+</resources>

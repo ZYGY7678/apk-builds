@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1A1A2E">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="חיפוש מתקדם"
+        android:textColor="#FFD700"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:padding="10dp"
+        android:background="#0F0F23"/>
+
+    <!-- טקסט "פותח ע"י" - מוצג לפני החיפוש -->
+    <TextView
+        android:id="@+id/tv_branding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="פותח ע&#8220;י חייא שיאומי ממתמחים טופ!"
+        android:textColor="#FFD700"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:padding="8dp"
+        android:background="#16163A"
+        android:fontFamily="sans-serif-medium"/>
+
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="חפש שיר, אמן, אלבום, ז&#1468;אנר, שנה..."
+        android:textColorHint="#666688"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:background="#0F0F23"
+        android:padding="14dp"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:singleLine="true"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#FFD700"/>
+
+    <ListView
+        android:id="@+id/lv_results"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#2A2A4E"
+        android:dividerHeight="1dp"
+        android:scrollbars="vertical"
+        android:listSelector="@drawable/list_selector_native"
+        android:background="#1A1A2E"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="חץ מטה = מעבר לתוצאות  |  אמצע = בחר  |  חזור = ביטול"
+        android:textColor="#444466"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:padding="6dp"
+        android:background="#0F0F23"/>
+
+</LinearLayout>

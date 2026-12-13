@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">שומר מנהל מכשיר</string>
+    <string name="service_desc">מזהה פתיחה של מסך מנהלי המכשיר ומחזיר למסך הבית. אינו קורא תוכן מסך ואינו אוסף מידע.</string>
+</resources>

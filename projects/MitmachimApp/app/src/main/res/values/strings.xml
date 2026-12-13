@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">מתמחים</string>
+    <string name="nav_home">בית</string>
+    <string name="nav_recent">אחרונים</string>
+    <string name="nav_popular">פופולרי</string>
+    <string name="nav_search">חיפוש</string>
+    <string name="nav_login">התחברות</string>
+    <string name="offline_message">אין חיבור לאינטרנט</string>
+    <string name="loading">טוען...</string>
+    <string name="empty_list">אין פריטים להצגה</string>
+    <string name="error_generic">שגיאה בטעינה, נסה שוב</string>
+    <string name="search_hint">חיפוש במתמחים</string>
+    <string name="btn_search">חפש</string>
+    <string name="login_username">שם משתמש</string>
+    <string name="login_password">סיסמה</string>
+    <string name="btn_login">התחבר</string>
+    <string name="login_success">התחברת בהצלחה</string>
+    <string name="login_failed">ההתחברות נכשלה</string>
+</resources>

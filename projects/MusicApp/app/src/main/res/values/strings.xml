@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">מוזיקה</string>
+    <string name="settings">הגדרות</string>
+    <string name="search">חיפוש</string>
+    <string name="tab_music">שירים</string>
+    <string name="tab_artists">אמנים</string>
+    <string name="tab_albums">אלבומים</string>
+    <string name="tab_queue">תור</string>
+    <string name="tab_favorites">מועדפים</string>
+    <string name="tab_now_playing">מתנגן</string>
+    <string name="playing">מתנגן ▶</string>
+    <string name="paused">מושהה ‖</string>
+    <string name="added_to_favorites">נוסף למועדפים ★</string>
+    <string name="removed_from_favorites">הוסר ממועדפים</string>
+    <string name="no_songs">לא נמצאו שירים</string>
+
+    <!-- Playlists -->
+    <string name="tab_playlists">רשימות</string>
+    <string name="no_playlists">אין רשימות השמעה</string>
+    <string name="new_playlist">רשימה חדשה</string>
+    <string name="enter_playlist_name">הזן שם לרשימה</string>
+    <string name="playlist_created">הרשימה נוצרה</string>
+    <string name="playlist_deleted">הרשימה נמחקה</string>
+    <string name="empty_playlist">הרשימה ריקה</string>
+
+    <!-- Song long-press menu -->
+    <string name="song_menu_title">אפשרויות שיר</string>
+    <string name="menu_share">שתף</string>
+    <string name="menu_add_to_playlist">הוסף לרשימת השמעה</string>
+    <string name="menu_remove_from_playlist">הסר מהרשימה</string>
+    <string name="menu_delete">מחק</string>
+    <string name="menu_play">הפעל</string>
+    <string name="menu_play_next">נגן אחרי השיר הנוכחי</string>
+    <string name="menu_add_to_queue">הוסף לסוף התור</string>
+    <string name="menu_favorite_add">הוסף למועדפים</string>
+    <string name="menu_favorite_remove">הסר ממועדפים</string>
+    <string name="menu_edit_tags">ערוך תגיות</string>
+    <string name="menu_cancel">ביטול</string>
+    <string name="menu_select_all">בחר הכל</string>
+    <string name="menu_clear_selection">נקה בחירה</string>
+    <string name="menu_options">אפשרויות</string>
+    <string name="choose_playlist">בחר רשימת השמעה</string>
+    <string name="added_to_playlist">נוסף לרשימה</string>
+    <string name="removed_from_playlist">הוסר מהרשימה</string>
+    <string name="song_deleted">השיר נמחק</string>
+    <string name="delete_confirm_title">מחיקת שיר</string>
+    <string name="delete_confirm_message">למחוק את השיר לצמיתות מהמכשיר?</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="share_song_title">שתף שיר</string>
+    <string name="error_deleting_song">שגיאה במחיקת השיר</string>
+    <string name="menu_song_options">אפשרויות שיר</string>
+    <string name="playlist_rename">שנה שם</string>
+    <string name="playlist_renamed">השם שונה</string>
+</resources>

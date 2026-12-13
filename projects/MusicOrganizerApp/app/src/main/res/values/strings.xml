@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ארגן שירים</string>
+    <string name="app_title">ארגון אוטומטי של שירים</string>
+    <string name="description">בחר אם להעתיק או להעביר את השירים:\n\nהשירים יסודרו לפי אומן.\nאומנים עם שיר אחד בלבד ישמרו בתיקיית שונות לפי מקור הזיכרון.</string>
+    <string name="copy_option">העתקה (שמור את הקבצים המקוריים)</string>
+    <string name="move_option">העברה (מחק את המקור)</string>
+    <string name="start_button">התחל ארגון</string>
+    <string name="status_idle">בחר אפשרות והקלק התחל</string>
+</resources>

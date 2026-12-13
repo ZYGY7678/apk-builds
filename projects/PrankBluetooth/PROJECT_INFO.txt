@@ -1,0 +1,8 @@
+Project: PrankBluetooth
+Status: חלקי
+Last chat: 2026-07-02 | chats: 108(07-02), 109(07-02), 110(07-02)
+Files: 10 | unapplied edits: 4
+Chat titles: אפליקציית התחזוקה בבלוטוס לצחוק | Android build resource linking error
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-02:ORII.zip, 2026-07-02:BluePrank.zip, 2026-07-02:PrankBluetooth_fixed.zip, 2026-07-02:PrankBluetooth_fixed_sdk36.zip
+Last ZIP/APK you uploaded: 2026-07-02:PrankBluetooth (2).zip, 2026-07-02:PrankBluetooth_fixed.zip
+Files with unapplied edits: build.gradle x4

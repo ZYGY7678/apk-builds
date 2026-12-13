@@ -1,0 +1,9 @@
+Project: MusicApp
+Status: חלקי
+Last chat: 2026-08-14 | chats: 54(06-09), 56(06-09), 57(06-09), 58(06-09), 64(06-13), 65(06-13), 67(06-13), 74(06-16), 75(06-16), 83(06-20), 84(06-21), 85(06-21), 86(06-25), 87(06-25), 94(06-27), 105(07-02), 107(07-02), 148(07-15), 149(07-15), 215(08-12), 217(08-13), 218(08-13), 219(08-13), 220(08-13), 222(08-14)
+Files: 57 | unapplied edits: 164
+Chat titles: אפליקציית מוזיקה לאנדרואיד 4.4.4 | תיקון באגים באפליקציית מוזיקה | תיקון בעיות גלילה והמועדפים בזיפ | תיקון בעיית הנגן המהיר | שיפור ניווט וגלילה בנגן המוזיקה | בעיות בתפריט והנגן | שיפורים לרשימת השמעה והנגן | תיקיית מועדפים חוסמת גלילה | בעיית גלילה וגודל טורים בשירים | הוספת פיצרים לאפליקציה | בעיה בגלילה דרך המקשים הפיזיים | תיקיות גלילה תקועה | טיימר שינה עם אפשרויות שירים ודקות | הוספת אפשרויות התקנה ואייקון לאפליקציה | הוספת תכונות מוזיקה מבוקשות | תיקויות ותיקיות באפליקציה | תוסיף לי כמה דברים 1: בטור של ... | תיקון APK לא מותקן דרך ADB | עץ תיקיות בסייר קבצים | שיפורים לממשק נגן המוזיקה | עידכונים לנגן מוזיקה | בעיית גלילה בחיפוש | Your first chat with Claude | תיקון קובץ זיפ בלי חישובים מיותרים | כלי קימפו****ל
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-14:MusicApp.apk, 2026-08-14:MusicApp_source_fixed.zip, 2026-08-14:MusicApp_settings_powerpack.apk, 2026-08-14:MusicApp_settings_powerpack_fixed.zip
+Last ZIP/APK you uploaded: 2026-08-13:זיפ נגן מוזיקה לעידכון.zip, 2026-08-14:MusicApp_playback_engine.zip, 2026-08-14:MusicApp_settings_powerpack (1).zip
+Missing: drawable חסר: default_album_art
+Files with unapplied edits: MainActivity.java x122, MusicService.java x11, SongAdapter.java x7, AndroidManifest.xml x6, SearchActivity.java x5, AppPreferences.java x3, build.gradle x3, SleepTimerActivity.java x2

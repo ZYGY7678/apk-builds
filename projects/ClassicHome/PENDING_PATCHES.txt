@@ -1,0 +1,438 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuAdapter.java
+--- OLD ---
+import com.sprd.classichome.util.IconUtilities;
+import com.sprd.classichome.util.UtilitiesExt;
+import com.sprd.common.util.LogUtils;
+import com.sprd.simple.launcher.R;
+import com.sprd.simple.util.UnreadCountStyleUtil;
+import java.util.ArrayList;
+--- NEW ---
+import com.sprd.classichome.util.HiddenAppsUtil;
+import com.sprd.classichome.util.IconUtilities;
+import com.sprd.classichome.util.UtilitiesExt;
+import com.sprd.common.util.LogUtils;
+import com.sprd.simple.launcher.R;
+import com.sprd.simple.util.UnreadCountStyleUtil;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuAdapter.java
+--- OLD ---
+        public void notifyAppsUpdated() {
+            MainMenuAdapter.this.mMainMenuApps = LauncherModel.getMainMenuAppsList();
+            MainMenuAdapter.this.notifyDataSetChanged();
+        }
+    };
+
+    public MainMenuAdapter(GridView gridView) {
+        this.mMainMenuApps = new ArrayList<>();
+        this.mContext = gridView.getContext();
+        this.mGridView = gridView;
+        this.mMainMenuApps = LauncherModel.getMainMenuAppsList();
+        this.mInflater = (LayoutInflater) this.mContext.getSystemService("layout_inflater");
+        HomeApplication.getInstance().setHomeCallback(this.mCallback);
+    }
+--- NEW ---
+        public void notifyAppsUpdated() {
+            MainMenuAdapter.this.mMainMenuApps = LauncherModel.getMainMenuAppsList();
+            MainMenuAdapter.this.filterHiddenApps();
+            MainMenuAdapter.this.notifyDataSetChanged();
+        }
+    };
+
+    public MainMenuAdapter(GridView gridView) {
+        this.mMainMenuApps = new ArrayList<>();
+        this.mContext = gridView.getContext();
+        this.mGridView = gridView;
+        this.mMainMenuApps = LauncherModel.getMainMenuAppsList();
+        filterHiddenApps();
+        this.mInflater = (LayoutInflater) this.mContext.getSystemService("layout_inflater");
+        HomeApplication.getInstance().setHomeCallback(this.mCallback);
+    }
+
+    /** Removes apps the user chose to hide via the long-press menu. */
+    private void filterHiddenApps() {
+        if (this.mMainMenuApps == null) {
+            return;
+        }
+        Set<String> hidden = HiddenAppsUtil.getHiddenApps(this.mContext);
+        if (hidden.isEmpty()) {
+            return;
+        }
+        Iterator<AppItemInfo> it = this.mMainMenuApps.iterator();
+        while (it.hasNext()) {
+            AppItemInfo info = it.next();
+            if (hidden.contains(info.pkgName)) {
+                it.remove();
+            }
+        }
+    }
+
+    /** Called after the hidden-apps set changes so the grid refreshes immediately. */
+    public void refreshList() {
+        this.mMainMenuApps = LauncherModel.getMainMenuAppsList();
+        filterHiddenApps();
+        notifyDataSetChanged();
+    }
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuActivity.java
+--- OLD ---
+import android.app.EventRecordManager;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.GridView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import com.sprd.classichome.AppItemInfo;
+import com.sprd.classichome.BaseHomeActivity;
+import com.sprd.classichome.util.UtilitiesExt;
+import com.sprd.common.util.FeatureBarUtil;
+import com.sprd.common.util.Utilities;
+import com.sprd.simple.launcher.R;
+--- NEW ---
+import android.app.AlertDialog;
+import android.app.EventRecordManager;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.GridView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import android.widget.Toast;
+import com.sprd.classichome.AppItemInfo;
+import com.sprd.classichome.BaseHomeActivity;
+import com.sprd.classichome.util.HiddenAppsUtil;
+import com.sprd.classichome.util.UtilitiesExt;
+import com.sprd.common.util.FeatureBarUtil;
+import com.sprd.common.util.Utilities;
+import com.sprd.simple.launcher.R;
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuActivity.java
+--- OLD ---
+    @Override // android.widget.AdapterView.OnItemLongClickListener
+    public boolean onItemLongClick(AdapterView<?> adapterView, View view, int position, long id) {
+        Object tag = view.getTag();
+        if (tag == null) {
+            return false;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.fromParts("package", ((AppItemInfo) tag).pkgName, null));
+        intent.addFlags(268435456);
+        startActivity(intent);
+        return true;
+    }
+--- NEW ---
+    @Override // android.widget.AdapterView.OnItemLongClickListener
+    public boolean onItemLongClick(AdapterView<?> adapterView, View view, int position, long id) {
+        Object tag = view.getTag();
+        if (tag == null) {
+            return false;
+        }
+        final AppItemInfo appInfo = (AppItemInfo) tag;
+        final String pkgName = appInfo.pkgName;
+        final CharSequence[] items = {
+                getString(R.string.app_context_menu_app_details),
+                getString(R.string.app_context_menu_uninstall),
+                getString(R.string.app_context_menu_hide),
+                getString(R.string.app_context_menu_disable_root)
+        };
+        new AlertDialog.Builder(this)
+                .setTitle(appInfo.title)
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        switch (which) {
+                            case 0:
+                                showAppDetails(pkgName);
+                                break;
+                            case 1:
+                                uninstallApp(pkgName);
+                                break;
+                            case 2:
+                                hideApp(pkgName);
+                                break;
+                            case 3:
+                                disableAppViaRoot(pkgName);
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                })
+                .show();
+        return true;
+    }
+
+    private void showAppDetails(String pkgName) {
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.fromParts("package", pkgName, null));
+        intent.addFlags(268435456);
+        startActivity(intent);
+    }
+
+    private void uninstallApp(String pkgName) {
+        Intent intent = new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkgName, null));
+        intent.addFlags(268435456);
+        startActivity(intent);
+    }
+
+    private void hideApp(String pkgName) {
+        HiddenAppsUtil.hideApp(this, pkgName);
+        if (this.mAdapter != null) {
+            this.mAdapter.refreshList();
+        }
+        Toast.makeText(this, R.string.app_context_menu_hidden_toast, Toast.LENGTH_SHORT).show();
+    }
+
+    private void disableAppViaRoot(final String pkgName) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                final boolean success = HiddenAppsUtil.disableAppViaRoot(pkgName);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        int msgRes = success ? R.string.app_context_menu_disable_root_success
+                                : R.string.app_context_menu_disable_root_failed;
+       
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/apktool_out/res/values/strings.xml
+--- OLD ---
+    <string name="christmas_day" />
+</resources>
+--- NEW ---
+    <string name="christmas_day" />
+    <string name="app_context_menu_app_details">פרטי יישום</string>
+    <string name="app_context_menu_uninstall">הסר התקנה</string>
+    <string name="app_context_menu_hide">הסתר יישום זה</string>
+    <string name="app_context_menu_disable_root">השבת יישום זה (רוט)</string>
+    <string name="app_context_menu_hidden_toast">היישום הוסתר</string>
+    <string name="app_context_menu_disable_root_success">היישום הושבת בהצלחה</string>
+    <string name="app_context_menu_disable_root_failed">השבתה נכשלה - נדרשת הרשאת רוט</string>
+</resources>
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuActivity.java
+--- OLD ---
+        final CharSequence[] items = {
+                getString(R.string.app_context_menu_app_details),
+                getString(R.string.app_context_menu_uninstall),
+                getString(R.string.app_context_menu_hide),
+                getString(R.string.app_context_menu_disable_root)
+        };
+--- NEW ---
+        final CharSequence[] items = {
+                "פרטי יישום",
+                "הסר התקנה",
+                "הסתר יישום זה",
+                "השבת יישום זה (רוט)"
+        };
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuActivity.java
+--- OLD ---
+        HiddenAppsUtil.hideApp(this, pkgName);
+        if (this.mAdapter != null) {
+            this.mAdapter.refreshList();
+        }
+        Toast.makeText(this, R.string.app_context_menu_hidden_toast, Toast.LENGTH_SHORT).show();
+--- NEW ---
+        HiddenAppsUtil.hideApp(this, pkgName);
+        if (this.mAdapter != null) {
+            this.mAdapter.refreshList();
+        }
+        Toast.makeText(this, "היישום הוסתר", Toast.LENGTH_SHORT).show();
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/src/com/sprd/classichome/mainmenu/MainMenuActivity.java
+--- OLD ---
+                        int msgRes = success ? R.string.app_context_menu_disable_root_success
+                                : R.string.app_context_menu_disable_root_failed;
+                        Toast.makeText(MainMenuActivity.this, msgRes, Toast.LENGTH_SHORT).show();
+--- NEW ---
+                        String msg = success ? "היישום הושבת בהצלחה" : "השבתה נכשלה - נדרשת הרשאת רוט";
+                        Toast.makeText(MainMenuActivity.this, msg, Toast.LENGTH_SHORT).show();
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/apktool_out/res/values/strings.xml
+--- OLD ---
+    <string name="christmas_day" />
+    <string name="app_context_menu_app_details">פרטי יישום</string>
+    <string name="app_context_menu_uninstall">הסר התקנה</string>
+    <string name="app_context_menu_hide">הסתר יישום זה</string>
+    <string name="app_context_menu_disable_root">השבת יישום זה (רוט)</string>
+    <string name="app_context_menu_hidden_toast">היישום הוסתר</string>
+    <string name="app_context_menu_disable_root_success">היישום הושבת בהצלחה</string>
+    <string name="app_context_menu_disable_root_failed">השבתה נכשלה - נדרשת הרשאת רוט</string>
+</resources>
+--- NEW ---
+    <string name="christmas_day" />
+</resources>
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/res/values-nodpi-v4/arrays.xml
+--- OLD ---
+        <item>@android:drawable/default_wallpaper</item>
+--- NEW ---
+        <item>@*android:drawable/default_wallpaper</item>
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/res/values/styles.xml
+--- OLD ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BaseTheme" parent="@style/Theme.Holo.Light.NewUI" />
+--- NEW ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Theme.Holo.Light.NewUI does not exist in stock Android — it's a
+      Duoqin/Spreadtrum OEM theme (framework id 1, tools/framework/1.apk).
+      This is a local stand-in that inherits the closest public equivalent
+      so the project compiles with the standard SDK. The real device still
+      renders with the actual OEM theme when built via build_and_deploy.py
+      against the vendor framework — this local definition only affects
+      compiling/previewing inside Android Studio.
+    -->
+    <style name="Theme.Holo.Light.NewUI" parent="@android:style/Theme.Holo.Light" />
+    <style name="BaseTheme" parent="@style/Theme.Holo.Light.NewUI" />
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/res/values/dimens.xml
+--- OLD ---
+    <dimen name="unread_text_layout_margin">3.0dip</dimen>
+</resources>
+--- NEW ---
+    <dimen name="unread_text_layout_margin">3.0dip</dimen>
+
+    <!--
+      OEM (Duoqin) dimens that only existed in the vendor framework
+      (tools/framework/1.apk). Real values recovered from there so
+      layouts render identically when previewed/edited here.
+    -->
+    <dimen name="duoqin_list_padding_horizontal">12.0dip</dimen>
+    <dimen name="duoqin_text_size_medium">24.0sp</dimen>
+    <dimen name="duoqin_dimen_list_divider_height">1.0px</dimen>
+    <dimen name="duoqin_dimen_list_header_height">36.0dip</dimen>
+</resources>
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/res/values/colors.xml
+--- OLD ---
+    <color name="idle_sim_label_font_color">#ffffffff</color>
+</resources>
+--- NEW ---
+    <color name="idle_sim_label_font_color">#ffffffff</color>
+
+    <!-- OEM color recovered from tools/framework/1.apk -->
+    <color name="duoqin_color_button_bar_background">#ff646566</color>
+</resources>
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/java/com/duoqin/calendar/hebrew/datepicker/HebrewDatePicker.java
+--- OLD ---
+    private void reorderSpinners() {
+        this.mSpinners.removeAllViews();
+        String pattern = ICU.getBestDateTimePattern("yyyyMMMdd", Locale.getDefault().toString());
+        char[] order = ICU.getDateFormatOrder(pattern);
+        int spinnerCount = order.length;
+--- NEW ---
+    private void reorderSpinners() {
+        this.mSpinners.removeAllViews();
+        // NOTE: libcore.icu.ICU is an internal system-only class not
+        // accessible to app code (even though it decompiled fine from
+        // the framework). Replaced with the public equivalent,
+        // android.text.format.DateFormat.getBestDateTimePattern, which
+        // has existed since API 18 and returns the same kind of pattern
+        // string that ICU.getDateFormatOrder used to parse.
+        String pattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "yyyyMMMdd");
+        char[] order = extractFieldOrder(pattern);
+        int spinnerCount = order.length;
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/java/com/duoqin/calendar/hebrew/datepicker/HebrewDatePicker.java
+--- OLD ---
+import java.util.Locale;
+import libcore.icu.ICU;
+--- NEW ---
+import java.util.Locale;
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/java/com/duoqin/calendar/hebrew/datepicker/HebrewDatePicker.java
+--- OLD ---
+    private void reorderSpinners() {
+--- NEW ---
+    /**
+     * Local replacement for the internal libcore.icu.ICU.getDateFormatOrder:
+     * scans a date pattern (as returned by getBestDateTimePattern) and
+     * returns the order the y/M/d fields appear in, skipping single-quoted
+     * literal text the same way ICU's implementation does.
+     */
+    private char[] extractFieldOrder(String pattern) {
+        StringBuilder order = new StringBuilder();
+        boolean inQuote = false;
+        char lastAdded = 0;
+        for (int i = 0; i < pattern.length(); i++) {
+            char c = pattern.charAt(i);
+            if (c == '\'') {
+                inQuote = !inQuote;
+                continue;
+            }
+            if (inQuote) {
+                continue;
+            }
+            if ((c == 'y' || c == 'M' || c == 'd') && c != lastAdded) {
+                order.append(c);
+                lastAdded = c;
+            } else if (c != 'y' && c != 'M' && c != 'd') {
+                lastAdded = 0;
+            }
+        }
+        if (order.length() == 0) {
+            return new char[]{'y', 'M', 'd'};
+        }
+        char[] result = new char[order.length()];
+        order.getChars(0, order.length(), result, 0);
+        return result;
+    }
+
+    private void reorderSpinners() {
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/java/com/sprd/classichome/HomeApplication.java
+--- OLD ---
+import android.app.Application;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
+import com.sprd.classichome.model.HomeMonitorCallbacks;
+import com.sprd.classichome.model.LauncherModel;
+import com.sprd.common.util.LogUtils;
+import com.sprd.simple.launcher.R;
+--- NEW ---
+import android.app.Application;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
+import androidx.multidex.MultiDex;
+import com.sprd.classichome.model.HomeMonitorCallbacks;
+import com.sprd.classichome.model.LauncherModel;
+import com.sprd.common.util.LogUtils;
+import com.sprd.simple.launcher.R;
+
+### chat 193 (2026-08-06) | proj/ClassicHome-Launcher-Mod-main/AS_Project/app/src/main/java/com/sprd/classichome/HomeApplication.java
+--- OLD ---
+    public HomeApplication() {
+        INSTANCE = this;
+    }
+--- NEW ---
+    public HomeApplication() {
+        INSTANCE = this;
+    }
+
+    @Override // android.app.Application
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        // Needed because core library desugaring (java.time.* support used
+        // by JewishCalendar.java) requires multidex on minSdk 19.
+        MultiDex.install(this);
+    }
+

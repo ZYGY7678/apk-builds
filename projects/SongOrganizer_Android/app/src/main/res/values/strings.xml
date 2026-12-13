@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">מארגן שירים</string>
+    <string name="label_source_folder">בחר תיקייה לסריקה:</string>
+    <string name="no_folder_chosen">לא נבחרה תיקייה</string>
+    <string name="browse">בחר תיקייה...</string>
+    <string name="mode_copy">העתקה</string>
+    <string name="mode_move">העברה (מחק מקור)</string>
+    <string name="fuzzy_matching_label">זיהוי שמות דומים (שגיאות כתיב, למשל "אליצור"/"אלייצור")</string>
+    <string name="label_excluded_folders">תיקיות להחרגה מהסריקה (לא ייסרקו ולא יועתקו):</string>
+    <string name="add_excluded_folder">הוסף תיקייה...</string>
+    <string name="remove_selected">הסר נבחרת</string>
+    <string name="start">התחל ארגון שירים</string>
+    <string name="pick_folder_title">בחירת תיקייה</string>
+    <string name="select_this_folder">בחר תיקייה זו</string>
+    <string name="error_choose_folder">יש לבחור תיקייה לסריקה קודם</string>
+    <string name="error_max_excluded">הגעת למספר המרבי של תיקיות להחרגה</string>
+</resources>

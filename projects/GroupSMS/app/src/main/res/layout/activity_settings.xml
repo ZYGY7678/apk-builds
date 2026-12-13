@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Username -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/your_name" android:textStyle="bold" android:textSize="14sp"
+            android:layout_marginBottom="4dp"/>
+        <EditText android:id="@+id/etUsername"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/enter_name" android:inputType="textPersonName"
+            android:imeOptions="actionNext" android:focusable="true"
+            android:layoutDirection="rtl"
+            android:layout_marginBottom="20dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginBottom="16dp"/>
+
+        <!-- Dark mode -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/dark_mode" android:textSize="16sp"/>
+            <Switch android:id="@+id/switchDarkMode"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:focusable="true"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginBottom="16dp"/>
+
+        <!-- Font size -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/font_size" android:textStyle="bold" android:textSize="14sp"
+            android:layout_marginBottom="4dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+            <SeekBar android:id="@+id/seekFontSize"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:max="20" android:progress="6"
+                android:focusable="true"/>
+            <TextView android:id="@+id/tvFontSizeValue"
+                android:layout_width="50dp" android:layout_height="wrap_content"
+                android:gravity="center" android:text="16sp"/>
+        </LinearLayout>
+
+        <!-- Font type -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/font_type" android:textStyle="bold" android:textSize="14sp"
+            android:layout_marginBottom="4dp"/>
+        <Spinner android:id="@+id/spinnerFont"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:focusable="true" android:layout_marginBottom="16dp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginBottom="16dp"/>
+
+        <!-- Font color -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/font_color" android:textSize="16sp"/>
+            <View android:id="@+id/swatchFontColor"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:background="@drawable/circle_gray"
+                android:focusable="true" android:clickable="true"/>
+        </LinearLayout>
+
+        <!-- Background color -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/bg_color" android:textSize="16sp"/>
+            <View android:id="@+id/swatchBgColor"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:background="@drawable/circle_gray"
+                android:focusable="true" android:clickable="true"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/divider" android:layout_marginBottom="16dp"/>
+
+        <!-- Send sound -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="12dp" android:focusable="true" android:clickable="true">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/send_sound" android:textSize="16sp"/>
+            <TextView android:id="@+id/tvSendSound"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/sound_default" android:textColor="@color/colorPrimary"
+                android:focusable="true" android:clickable="true"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- Receive sound -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="20dp" android:focusable="true" android:clickable="true">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/receive_sound" android:textSize="16sp"/>
+            <TextView android:id="@+id/tvReceiveSound"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/sound_default" android:textColor="@color/colorPrimary"
+                android:focusable="true" android:clickable="true"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

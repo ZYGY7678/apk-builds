@@ -1,0 +1,8 @@
+Project: SimpleContacts
+Status: חלקי
+Last chat: 2026-10-11 | chats: 330(10-07), 331(10-07), 332(10-07), 338(10-07), 339(10-07), 340(10-07), 341(10-07), 342(10-07), 344(10-07), 345(10-07), 347(10-07), 349(10-07), 350(10-08), 353(10-08), 357(10-08), 363(10-08), 368(10-09), 380(10-11)
+Files: 125 | unapplied edits: 0
+Chat titles: שלום | בניית מסך שיחה חדש לשיאומי | סידור אייקון האפליקציה ותכפילה | הגדרות כפתורי שיחה לפי סוג טלפון | תיקונים בישום טלפוניה וממשק יומן שיחות | עיצוב ממשק החייגן והגדרות אנשי קשר | חיפוש חכם של אנשי קשר במקלדת מקשים | שיפור ממשק ייבוא אנשי קשר | בעיה בייבוא אנשי קשר | אפליקציית גיבוי אנדרואיד 4.4.4 | בעיית ניתוק בשיחות אחרי שתי שניות | ארגון תפריט אנשי קשר | עיצוב מסך הגדרות ממשק שיחות | תיאור פונקציות כפתורים בממשק השיחה | ? | האפליקציה קורסת בזמן שיחה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-08:Contacts_local_storage-digits-search.apk, 2026-10-09:SimpleContacts-fixed.apk, 2026-10-09:SimpleContacts-project.zip, 2026-10-11:SimpleContacts-hardened.apk
+Last ZIP/APK you uploaded: 2026-10-09:SimpleContacts-project.zip, 2026-10-11:SimpleContacts-fixed.apk, 2026-10-11:Contacts_012300.apk
+Missing: drawable חסר: btn_danger; drawable חסר: btn_neutral; מחלקה חסרה: .MainActivity

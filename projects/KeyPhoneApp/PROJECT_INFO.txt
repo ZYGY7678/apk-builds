@@ -1,0 +1,8 @@
+Project: KeyPhoneApp
+Status: חלקי
+Last chat: 2026-08-15 | chats: 214(08-12), 224(08-15)
+Files: 49 | unapplied edits: 28
+Chat titles: כלים לקימפול תקמפל | בנייה מהירה בחמש דקות
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-08-12:KeyPhoneApp.apk, 2026-08-12:SongOrganizer.apk, 2026-08-15:KeyPhoneApp_Android4.4.4_Source.zip, 2026-08-15:KeyPhone_MinimalProof_API19_signed.apk
+Last ZIP/APK you uploaded: 2026-08-12:מוזיקה_1.0_025042.apk, 2026-08-12:KeyPhoneApp_Android4.4.4_Source.zip, 2026-08-12:SongOrganizerAndroid.zip
+Files with unapplied edits: MainActivity.java x6, MusicService.java x6, styles.xml x4, AndroidManifest.xml x3, OrganizerEngine.java x3, activity_main.xml x3, ContactsActivity.kt x1, SearchActivity.kt x1

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- מזהים שמוזכרים ב-Nav.java אבל כבר לא מופיעים באף layout (הקוד בודק null) -->
+    <item name="btn_contacts" type="id" />
+    <item name="btn_dialer" type="id" />
+</resources>

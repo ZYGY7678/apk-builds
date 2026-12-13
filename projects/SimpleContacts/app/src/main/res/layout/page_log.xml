@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:layoutDirection="locale">
+    <ListView
+        android:id="@id/list"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:listSelector="@android:color/transparent"
+        android:drawSelectorOnTop="false"
+        android:cacheColorHint="#00000000"
+        android:divider="@null"
+        android:dividerHeight="0.0dip"
+        android:paddingTop="4.0dip"
+        android:paddingBottom="20.0dip"
+        android:clipToPadding="false"
+        android:scrollbarStyle="outsideOverlay"
+        android:fastScrollEnabled="true" />
+    <TextView
+        android:textSize="18.0sp"
+        android:textColor="@color/text_secondary"
+        android:gravity="center"
+        android:id="@id/empty"
+        android:visibility="gone"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:paddingBottom="60.0dip"
+        android:text="@string/empty_log" />
+</FrameLayout>

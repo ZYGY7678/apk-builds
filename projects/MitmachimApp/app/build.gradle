@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.mitmachim'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.mitmachim"
+        minSdk 19          // Android 4.4.4 (KitKat) — oldest supported device
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        // Needed so OkHttp/Retrofit's java.time-free but lambda-style code
+        // still runs on the older ART used by KitKat
+        coreLibraryDesugaringEnabled true
+    }
+}
+
+dependencies {
+    // AppCompat/Material versions below still support minSdk 19.
+    // (Material 1.9.0 is the last line with a KitKat-friendly floor;
+    // newer 1.10+ releases start requiring API 21.)
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.leanback:leanback:1.0.0' // D-Pad/key-focus helpers, useful beyond TV too
+
+    // Networking — OkHttp 4.x requires API 21+ for its TLS stack, so we pin
+    // to the last 3.x line, which runs fine down to KitKat.
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:3.12.13'
+    implementation 'com.squareup.okhttp3:logging-interceptor:3.12.13'
+
+    // Local cache (for offline browsing of already-loaded data)
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // Image loading (avatars) — Picasso 2.8 supports API 14+
+    implementation 'com.squareup.picasso:picasso:2.8'
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+}

@@ -1,0 +1,11 @@
+<resources>
+    <color name="colorPrimary">#5B2EFF</color>
+    <color name="colorPrimaryDark">#4321C9</color>
+    <color name="colorAccent">#00D9C0</color>
+    <color name="colorBackground">#F4F3FB</color>
+    <color name="colorCard">#FFFFFF</color>
+    <color name="colorTextDark">#241F45</color>
+    <color name="colorTextGray">#7A7690</color>
+    <color name="colorLogBg">#1E1B2E</color>
+    <color name="colorLogText">#B9F7E8</color>
+</resources>

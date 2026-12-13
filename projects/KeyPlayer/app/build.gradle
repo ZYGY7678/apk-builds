@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.keyplayer.app'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.keyplayer.app"
+        minSdk 19
+        targetSdk 28
+        versionCode 1
+        versionName "0.1-stage1"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        encoding "UTF-8"
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // בכוונה בלי ספריות חיצוניות: הכול על ה-framework של API 19
+}

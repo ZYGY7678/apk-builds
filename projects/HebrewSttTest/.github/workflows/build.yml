@@ -1,0 +1,128 @@
+name: Build Hebrew STT test (API 19)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_model:
+        description: "לצרף את המודל (~70MB) לתוך ה-APK? (false = להעתיק ידנית ל-/sdcard/sherpa-he/)"
+        required: false
+        default: "true"
+  push:
+    branches: [main, master]
+
+env:
+  # נעוץ לגרסה ספציפית של sherpa-onnx כדי שהבנייה תהיה ניתנת לשחזור
+  SHERPA_REF: b201102399ac1f70e2a3a87ac2e9c013b6752965
+  # NDK r25c: האחרון שתומך ב-API 19
+  NDK_VERSION: 25.2.9519653
+  MODEL_REPO: thewh1teagle/zipformer2-66m-streaming-he
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # כמה גרסאות onnxruntime. הישנות יותר נוטות להיות פחות "רעבות" לפונקציות
+        # חדשות של libc, אז יש סיכוי טוב יותר שיעבדו על אנדרואיד 4.
+        ort: ["1.17.1", "1.23.2", "1.28.2"]
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Checkout sherpa-onnx
+        uses: actions/checkout@v4
+        with:
+          repository: k2-fsa/sherpa-onnx
+          ref: ${{ env.SHERPA_REF }}
+          path: sherpa-onnx-src
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK r25c
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "ndk;${NDK_VERSION}" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build sherpa-onnx JNI for armeabi-v7a, API 19, static onnxruntime
+        working-directory: sherpa-onnx-src
+        run: |
+          set -ex
+          # הסקריפט הרשמי בונה ל-API 21. משנים ל-19.
+          sed -i 's/-DANDROID_PLATFORM=android-21/-DANDROID_PLATFORM=android-19/' build-android-armv7-eabi.sh
+          grep -n "ANDROID_PLATFORM" build-android-armv7-eabi.sh
+
+          export ANDROID_NDK="$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}"
+          export SHERPA_ONNX_ONNXRUNTIME_VERSION="${{ matrix.ort }}"
+          # סטטי: onnxruntime נקשר לתוך ה-.so. שגיאת סמל חסר תיכשל בבנייה ולא בטלפון.
+          export BUILD_SHARED_LIBS=OFF
+          export SHERPA_ONNX_ENABLE_TTS=OFF
+          export SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF
+          ./build-android-armv7-eabi.sh
+
+          ls -lh build-android-armv7-eabi-static/install/lib/
+
+      - name: Inspect native library
+        run: |
+          LIB=sherpa-onnx-src/build-android-armv7-eabi-static/install/lib/libsherpa-onnx-jni.so
+          READELF="$ANDROID_SDK_ROOT/ndk/${NDK_VERSION}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          ls -lh "$LIB"
+          echo "--- NEEDED ---"
+          "$READELF" -d "$LIB" | grep NEEDED || true
+
+      - name: Copy native lib and Kotlin API into app
+        run: |
+          set -ex
+          mkdir -p app/src/main/jniLibs/armeabi-v7a
+          cp sherpa-onnx-src/build-android-armv7-eabi-static/install/lib/libsherpa-onnx-jni.so app/src/main/jniLibs/armeabi-v7a/
+
+          mkdir -p app/src/main/java/com/k2fsa/sherpa/onnx
+          for f in FeatureConfig HomophoneReplacerConfig OnlineRecognizer OnlineStream QnnConfig WaveReader; do
+            cp "sherpa-onnx-src/sherpa-onnx/kotlin-api/$f.kt" app/src/main/java/com/k2fsa/sherpa/onnx/
+          done
+
+      - name: Download Hebrew model into assets
+        if: ${{ github.event.inputs.bundle_model != 'false' }}
+        run: |
+          set -ex
+          pip install -q huggingface_hub
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              "${{ env.MODEL_REPO }}",
+              allow_patterns=["sherpa-onnx/*"],
+              local_dir="hf-model",
+          )
+          PY
+          mkdir -p app/src/main/assets/model
+          for f in tokens.txt encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx; do
+            cp "hf-model/sherpa-onnx/$f" app/src/main/assets/model/
+          done
+          ls -lh app/src/main/assets/model
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK (release, debug-signed)
+        run: gradle --no-daemon assembleRelease
+
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/HebrewSTT-ort${{ matrix.ort }}.apk"
+          ls -lh out
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HebrewSTT-ort${{ matrix.ort }}
+          path: out/*.apk

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">עוגן פליי</string>
+    <string name="download_started">ההורדה החלה…</string>
+    <string name="download_complete">ההורדה הושלמה</string>
+    <string name="download_failed">ההורדה נכשלה</string>
+    <string name="downloading_from_app">הורדה מעוגן פליי</string>
+</resources>

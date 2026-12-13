@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_classic">#14141C</color>
+    <color name="text_classic">#F0F0F5</color>
+    <color name="bg_dark">#0A0A0F</color>
+    <color name="text_dark">#FFFFFF</color>
+    <color name="bg_light">#FAFAFC</color>
+    <color name="text_light">#14141C</color>
+    <color name="focus_highlight">#3A7BD5</color>
+    <color name="accent">#4A8FE7</color>
+    <color name="missed_call_color">#FF5A5F</color>
+    <color name="secondary_text">#9A9AB0</color>
+</resources>

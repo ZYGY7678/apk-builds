@@ -1,0 +1,8 @@
+Project: NavMaps
+Status: חלקי
+Last chat: 2026-10-31 | chats: 422(10-30), 423(10-30), 424(10-30), 427(10-31), 428(10-31), 429(10-31), 430(10-31), 431(10-31), 433(10-31)
+Files: 45 | unapplied edits: 6
+Chat titles: מפות לאפליקציית ניווט GPS | Gradle version build error | שדרוג עיצוב האפליקציה והוספת הגדרות | סמל כלי רכב במפה | עיצוב אפליקציית ניווט בסגנון וויז | עיצוב מודרני לאפליקציה | עיצוב מודרני לאפליקציה עם אנימציות | הגדרת מקש אפשרויות ומקשי כוכבית סולמית | הגדרת חישוב מסלול אופליין
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-31:NavMaps_v1_19.zip, 2026-10-31:NavMaps_v1_20.zip, 2026-10-31:NavMaps_v1_21.zip, 2026-10-31:NavMaps_v1_22.zip
+Last ZIP/APK you uploaded: 2026-10-31:NavMaps_v1_22.zip, 2026-10-31:NavMaps_v1_23.zip, 2026-10-31:NavMaps_v1_24.zip
+Files with unapplied edits: MainActivity.java x2, Prefs.java x1, build.gradle x1, Ui.java x1, SettingsActivity.java x1

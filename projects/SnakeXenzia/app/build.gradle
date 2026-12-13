@@ -1,0 +1,33 @@
+apply plugin: 'com.android.application'
+android {
+    compileSdkVersion 29
+    defaultConfig {
+        applicationId "com.snake.xenzia"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 2
+        versionName "2.0"
+    }
+    // Fixed signing key kept in the repo, so every GitHub build has the same
+    // certificate and a new APK installs over the old one without uninstalling.
+    signingConfigs {
+        release {
+            storeFile file('../release.keystore')
+            storePassword 'snakexenzia'
+            keyAlias 'snake'
+            keyPassword 'snakexenzia'
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

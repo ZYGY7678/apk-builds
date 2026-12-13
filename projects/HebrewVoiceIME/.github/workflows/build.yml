@@ -1,0 +1,87 @@
+name: Build HebrewVoiceIME (Android 4.4.4 / API 19)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    env:
+      ORT_VERSION: "1.17.3"        # onnxruntime version to build for API 19
+      SHERPA_VERSION: "v1.10.46"   # sherpa-onnx tag (change to match the JNI Java files if needed)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install NDK r25c (last NDK supporting API 19)
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r25c
+
+      - name: Download Hebrew model
+        run: |
+          D=app/src/main/assets/model
+          mkdir -p $D
+          B=https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he/resolve/main/sherpa-onnx
+          for f in encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt; do
+            curl -L --fail -o $D/$f $B/$f
+          done
+          ls -la $D
+
+      - name: Build onnxruntime for API 19
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake ninja-build python3-pip
+          pip3 install numpy packaging wheel
+          git clone --depth 1 --recursive --branch v${ORT_VERSION} https://github.com/microsoft/onnxruntime ort
+          cd ort
+          ./build.sh --android --android_sdk_path "$ANDROID_SDK_ROOT" \
+            --android_ndk_path "${{ steps.ndk.outputs.ndk-path }}" \
+            --android_abi armeabi-v7a --android_api 19 \
+            --config Release --build_shared_lib --parallel --skip_tests \
+            --cmake_extra_defines CMAKE_POLICY_VERSION_MINIMUM=3.5
+          mkdir -p $GITHUB_WORKSPACE/ortout/lib $GITHUB_WORKSPACE/ortout/include
+          cp build/Android/Release/libonnxruntime.so $GITHUB_WORKSPACE/ortout/lib/
+          cp include/onnxruntime/core/session/*.h $GITHUB_WORKSPACE/ortout/include/
+
+      - name: Build sherpa-onnx JNI for API 19
+        run: |
+          git clone --depth 1 --branch ${SHERPA_VERSION} https://github.com/k2-fsa/sherpa-onnx
+          cd sherpa-onnx
+          sed 's/android-21/android-19/g' build-android-armv7-eabi.sh > b19.sh
+          chmod +x b19.sh
+          export ANDROID_NDK="${{ steps.ndk.outputs.ndk-path }}"
+          export SHERPA_ONNXRUNTIME_LIB_DIR=$GITHUB_WORKSPACE/ortout/lib
+          export SHERPA_ONNXRUNTIME_INCLUDE_DIR=$GITHUB_WORKSPACE/ortout/include
+          SHERPA_ONNX_ENABLE_TTS=OFF SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF ./b19.sh
+          OUT=$GITHUB_WORKSPACE/app/src/main/jniLibs/armeabi-v7a
+          mkdir -p $OUT
+          cp build-android-armv7-eabi/install/lib/libsherpa-onnx-jni.so $OUT/
+          cp $GITHUB_WORKSPACE/ortout/lib/libonnxruntime.so $OUT/
+
+      - name: Check native libs are API 19 compatible
+        run: |
+          cd app/src/main/jniLibs/armeabi-v7a
+          if readelf --dyn-syms -W *.so | grep -E 'LIBC_N|ftello|fseeko|sched_getcpu'; then
+            echo "::warning::libs still import API 21+/24+ symbols"
+          fi
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "7.6.4"
+
+      - name: Install SDK platform
+        run: yes | sdkmanager "platforms;android-33" "build-tools;33.0.2" >/dev/null
+
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HebrewVoiceIME-debug
+          path: app/build/outputs/apk/debug/*.apk

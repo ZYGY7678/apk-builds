@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="4dp">
+
+        <TextView
+            android:id="@+id/tv_key_chip"
+            android:layout_width="48dp"
+            android:layout_height="32dp"
+            android:text="✱"
+            android:textColor="#CC99FF"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:background="@drawable/key_chip_bg" />
+
+        <TextView
+            android:layout_width="24dp"
+            android:layout_height="wrap_content"
+            android:text="→"
+            android:textColor="#5555AA"
+            android:textSize="14sp"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_key_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/keymap_star_action"
+                android:textColor="#C0C0E0"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_key_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/keymap_star_desc"
+                android:textColor="#6060A0"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Full key map table -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="4dp">
+
+        <!-- Arrow keys -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
+            <TextView android:layout_width="48dp" android:layout_height="28dp"
+                android:text="↑↓←→" android:textColor="#CC99FF" android:textSize="12sp"
+                android:gravity="center" android:background="@drawable/key_chip_bg"/>
+            <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                android:text="→" android:textColor="#5555AA" android:textSize="14sp" android:gravity="center"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/keymap_arrows" android:textColor="#C0C0E0" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- Enter -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
+            <TextView android:layout_width="48dp" android:layout_height="28dp"
+                android:text="Enter" android:textColor="#CC99FF" android:textSize="11sp"
+                android:gravity="center" android:background="@drawable/key_chip_bg"/>
+            <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                android:text="→" android:textColor="#5555AA" android:textSize="14sp" android:gravity="center"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/keymap_enter" android:textColor="#C0C0E0" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- Del -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
+            <TextView android:layout_width="48dp" android:layout_height="28dp"
+                android:text="Del" android:textColor="#CC99FF" android:textSize="11sp"
+                android:gravity="center" android:background="@drawable/key_chip_bg"/>
+            <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                android:text="→" android:textColor="#5555AA" android:textSize="14sp" android:gravity="center"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/keymap_del" android:textColor="#C0C0E0" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <!-- Fn + up -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
+            <TextView android:layout_width="48dp" android:layout_height="28dp"
+                android:text="Fn+↑" android:textColor="#CC99FF" android:textSize="11sp"
+                android:gravity="center" android:background="@drawable/key_chip_bg"/>
+            <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                android:text="→" android:textColor="#5555AA" android:textSize="14sp" android:gravity="center"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/keymap_fn_up" android:textColor="#C0C0E0" android:textSize="13sp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

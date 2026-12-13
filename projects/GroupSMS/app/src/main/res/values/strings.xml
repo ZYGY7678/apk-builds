@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">קבוצות SMS</string>
+    <string name="app_tagline">שלח לקבוצה, פשוט וחכם</string>
+    <string name="chat">שיחה</string>
+    <string name="create_group">יצירת קבוצה</string>
+    <string name="settings">הגדרות</string>
+    <string name="about">אודות</string>
+    <string name="send">שלח</string>
+    <string name="remove">הסר</string>
+
+    <string name="no_groups">אין קבוצות עדיין.\nלחץ על \'יצירת קבוצה\' להתחיל</string>
+    <string name="type_message">כתוב הודעה…</string>
+    <string name="group_name_hint">שם הקבוצה</string>
+    <string name="search_contacts">חיפוש איש קשר…</string>
+    <string name="selected_members">חברים שנבחרו:</string>
+    <string name="group_symbol">סימן הקבוצה:</string>
+    <string name="pick_image">בחירת תמונה</string>
+    <string name="enter_group_name">יש להזין שם לקבוצה</string>
+    <string name="add_members">יש להוסיף לפחות חבר אחד</string>
+    <string name="group_created">הקבוצה נוצרה בהצלחה!</string>
+    <string name="delete_group">מחיקת קבוצה</string>
+    <string name="max_groups">מקסימום קבוצות</string>
+    <string name="max_groups_msg">ניתן ליצור עד 4 קבוצות (לפי סימנים זמינים)</string>
+
+    <string name="your_name">השם שלך (יוצג בכל הודעה)</string>
+    <string name="enter_name">הזן שם…</string>
+    <string name="dark_mode">מצב לילה</string>
+    <string name="font_size">גודל גופן</string>
+    <string name="font_type">סוג גופן</string>
+    <string name="font_color">צבע גופן</string>
+    <string name="bg_color">צבע רקע</string>
+    <string name="send_sound">צליל שליחה</string>
+    <string name="receive_sound">צליל קבלה</string>
+    <string name="sound_set">הצליל הוגדר</string>
+
+    <string name="sound_default">ברירת מחדל</string>
+    <string name="sound_none">ללא</string>
+    <string name="sound_custom">בחר מהטלפון</string>
+
+    <string name="color_black">שחור</string>
+    <string name="color_white">לבן</string>
+    <string name="color_gray">אפור</string>
+    <string name="color_blue">כחול</string>
+    <string name="color_green">ירוק</string>
+    <string name="color_red">אדום</string>
+
+    <string name="set_username_title">הגדר שם</string>
+    <string name="set_username_msg">יש להגדיר שם משתמש בהגדרות לפני שליחת הודעה</string>
+    <string name="go_to_settings">להגדרות</string>
+
+    <string name="version">גרסה 1.0</string>
+    <string name="developed_by">פותח על ידי</string>
+    <string name="developer_credit">@חייא שיאומי</string>
+    <string name="developer_org">ממתמחים טופ</string>
+</resources>

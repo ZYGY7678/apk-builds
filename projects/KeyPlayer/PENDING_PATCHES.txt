@@ -1,0 +1,53 @@
+עריכות שנעשו בשיחות על קבצים שהבסיס שלהם לא נשמר בייצוא (נבנו על ZIP שהועלה). לא הוחלו.
+
+### chat 477 (2026-11-13) | claude-0/-home-claude/901ca0d0-481b-524c-ac74-0a1d544a32f7/scratchpad/proj/KeyPlayer/app/src/main/java/com/keyplayer/app/data/LibraryDb.java
+--- OLD ---
+    private static final int VERSION = 2;
+--- NEW ---
+    private static final int VERSION = 3;
+
+### chat 477 (2026-11-13) | claude-0/-home-claude/901ca0d0-481b-524c-ac74-0a1d544a32f7/scratchpad/proj/KeyPlayer/app/src/main/java/com/keyplayer/app/data/LibraryDb.java
+--- OLD ---
+        createStatsTables(db);
+    }
+
+    /**
+     * שלב 8:
+--- NEW ---
+        createStatsTables(db);
+        createPlaylistTables(db);
+    }
+
+    /**
+     * שלב 9: רשימות השמעה של המשתמש.
+     *  - playlists: שם (ייחודי, בלי רגישות לאותיות) וזמני יצירה/עדכון.
+     *  - playlist_songs: שיר ברשימה לפי songs._id (שיר מופיע ברשימה פעם אחת). position = הסדר ברשימה.
+     * שורה שהשיר שלה נעלם מ-songs נשארת בטבלה (כרטיס שנשלף) ופשוט לא מוצגת (JOIN).
+     */
+    private static void createPlaylistTables(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS playlists ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "name TEXT NOT NULL COLLATE NOCASE UNIQUE,"
+                + "created_at INTEGER NOT NULL,"
+                + "updated_at INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS playlist_songs ("
+                + "playlist_id INTEGER NOT NULL,"
+                + "song_id INTEGER NOT NULL,"
+                + "position INTEGER NOT NULL,"
+                + "added_at INTEGER NOT NULL,"
+                + "PRIMARY KEY (playlist_id, song_id))");
+        db.execSQL("CREATE INDEX IF NOT EXISTS playlist_songs_pos ON playlist_songs(playlist_id, position)");
+    }
+
+    /**
+     * שלב 8:
+
+### chat 477 (2026-11-13) | claude-0/-home-claude/901ca0d0-481b-524c-ac74-0a1d544a32f7/scratchpad/proj/KeyPlayer/app/src/main/java/com/keyplayer/app/data/LibraryDb.java
+--- OLD ---
+        if (oldVersion < 2) createStatsTables(db);   // שלב 8
+    }
+--- NEW ---
+        if (oldVersion < 2) createStatsTables(db);   // שלב 8
+        if (oldVersion < 3) createPlaylistTables(db);   // שלב 9
+    }
+

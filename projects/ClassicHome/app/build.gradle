@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sprd.simple.launcher.mod'
+    compileSdkVersion 19
+
+    defaultConfig {
+        applicationId "com.sprd.simple.launcher.mod"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 19
+        versionName "4.4.4-27"
+        multiDexEnabled true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        // JewishCalendar.java uses java.time.* (LocalDate etc.), which
+        // isn't part of API 19 natively. Core library desugaring lets D8
+        // backport it for minSdk 19 — matches what the original
+        // build_and_deploy.py toolchain (D8) already does for this app.
+        coreLibraryDesugaringEnabled true
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            debuggable false
+        }
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file("${rootDir}/debug.keystore")
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // The APK was decompiled/rebuilt with apktool; several resource
+    // qualifiers and IDs (see res/values/public.xml) are pinned to the
+    // original app's resource table. Keep aapt2 from renumbering them.
+    androidResources {
+        additionalParameters '--allow-reserved-package-id'
+    }
+}
+
+dependencies {
+    // The app uses several vendor/OEM hidden APIs (SystemProperties,
+    // EventRecordManager, FeatureBarHelper internals, etc.) that only
+    // exist in Duoqin/Spreadtrum's modified android.jar for API 19, not
+    // in the public Android SDK. That jar is bundled right here in the
+    // project (app/libs/android-19-vendor.jar) and put on the compile
+    // classpath below — no need to touch your global SDK installation.
+    compileOnly files('libs/android-19-vendor.jar')
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    // Also needed on the *compile* classpath: compileSdkVersion 19's
+    // android.jar predates java.time entirely, so javac can't resolve
+    // java.time.LocalDate (used by JewishCalendar.java) even though
+    // coreLibraryDesugaring above handles it for D8/dexing. This jar
+    // actually contains real java.time.* classes, so adding it here too
+    // lets javac compile against them directly.
+    compileOnly 'com.android.tools:desugar_jdk_libs:2.0.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
+}

@@ -1,0 +1,457 @@
+    // =====================================================================
+    //  אנימציות
+    // =====================================================================
+    public static final class Anim {
+        private Anim() {}
+
+        private static final WeakHashMap<View, Boolean> TARGET = new WeakHashMap<View, Boolean>();
+        static final TimeInterpolator DEC = new DecelerateInterpolator(1.7f);
+        static final TimeInterpolator ACC = new AccelerateInterpolator(1.4f);
+        static final TimeInterpolator OVER = new OvershootInterpolator(1.9f);
+
+        /** האם האנימציות פעילות (הגדרות > מראה > אנימציות). */
+        public static boolean on(Context c) { return Prefs.b(c, Prefs.ANIMS, true); }
+
+        /** אנימטור מוכן: מבטל אנימציה קודמת ומאפס עיכוב/מאזין שנשארו. */
+        static ViewPropertyAnimator pa(View v, long dur, long delay, TimeInterpolator ip) {
+            v.animate().cancel();
+            return v.animate().setDuration(dur).setStartDelay(delay).setInterpolator(ip).setListener(null);
+        }
+
+        private static void reset(View v) {
+            v.setAlpha(1f); v.setScaleX(1f); v.setScaleY(1f);
+            v.setTranslationX(0f); v.setTranslationY(0f);
+        }
+
+        // ----- מעבר בין מסכים -----
+        public static void open(Activity a) {
+            if (on(a)) a.overridePendingTransition(R.anim.nm_in, R.anim.nm_hold);
+            else a.overridePendingTransition(0, 0);
+        }
+
+        public static void close(Activity a) {
+            if (on(a)) a.overridePendingTransition(R.anim.nm_hold, R.anim.nm_out);
+            else a.overridePendingTransition(0, 0);
+        }
+
+        // ----- הצגה והסתרה בגלישה -----
+        /** מציג/מסתיר תצוגה עם גלישה + דעיכה (dx,dy ב-dp הם נקודת המוצא/היעד של התנועה). */
+        public static void vis(final View v, final boolean show, float dxDp, float dyDp) {
+            Context c = v.getContext();
+            Boolean was = TARGET.get(v);
+            boolean current = was != null ? was : v.getVisibility() == View.VISIBLE;
+            if (was != null && current == show && (v.getVisibility() == View.VISIBLE) == show) return;
+            if (was == null && current == show) { TARGET.put(v, show); return; }
+            TARGET.put(v, show);
+            if (!on(c) || v.getWindowToken() == null) {
+                v.animate().cancel();
+                reset(v);
+                v.setVisibility(show ? View.VISIBLE : View.GONE);
+                return;
+            }
+            float dx = dp(c, dxDp), dy = dp(c, dyDp);
+            if (show) {
+                if (v.getVisibility() != View.VISIBLE) {
+                    v.setAlpha(0f); v.setTranslationX(dx); v.setTranslationY(dy);
+                    v.setVisibility(View.VISIBLE);
+                }
+                pa(v, 300, 0, DEC).alpha(1f).translationX(0f).translationY(0f);
+            } else {
+                pa(v, 190, 0, ACC).alpha(0f).translationX(dx).translationY(dy).withEndAction(new Runnable() {
+                    public void run() {
+                        Boolean t = TARGET.get(v);
+                        if (t == null || !t) { v.setVisibility(View.GONE); reset(v); }
+                    }
+                });
+            }
+        }
+
+        /** כמו vis, אבל בקפיצה (הגדלה עם התקשחות) - לכפתורים. */
+        public static void popVis(final View v, final boolean show) {
+            Context c = v.getContext();
+            Boolean was = TARGET.get(v);
+            boolean current = was != null ? was : v.getVisibility() == View.VISIBLE;
+            if (was != null && current == show && (v.getVisibility() == View.VISIBLE) == show) return;
+            if (was == null && current == show) { TARGET.put(v, show); return; }
+            TARGET.put(v, show);
+            if (!on(c) || v.getWindowToken() == null) {
+                v.animate().cancel();
+                reset(v);
+                v.setVisibility(show ? View.VISIBLE : View.GONE);
+                return;
+            }
+            if (show) {
+                if (v.getVisibility() != View.VISIBLE) {
+                    v.setAlpha(0f); v.setScaleX(0.5f); v.setScaleY(0.5f);
+                    v.setVisibility(View.VISIBLE);
+                }
+                pa(v, 340, 0, OVER).alpha(1f).scaleX(1f).scaleY(1f);
+            } else {
+                pa(v, 150, 0, ACC).alpha(0f).scaleX(0.6f).scaleY(0.6f).withEndAction(new Runnable() {
+                    public void run() {
+                        Boolean t = TARGET.get(v);
+                        if (t == null || !t) { v.setVisibility(View.GONE); reset(v); }
+                    }
+                });
+            }
+        }
+
+        /** קפיצה קטנה (למשל כשהסמל של הפנייה מתחלף). */
+        public static void pop(View v) {
+            if (!on(v.getContext()) || v.getWindowToken() == null) return;
+            v.setScaleX(0.55f); v.setScaleY(0.55f);
+            pa(v, 360, 0, OVER).scaleX(1f).scaleY(1f);
+        }
+
+        /** כניסה עדינה מלמטה (לשורות ברשימה), עם עיכוב לפי הסדר. */
+        public static void enter(View v, long delay) {
+            if (!on(v.getContext())) return;
+            v.setAlpha(0f);
+            v.setTranslationY(dp(v.getContext(), 14));
+            pa(v, 320, delay, DEC).alpha(1f).translationY(0f);
+        }
+
+        /** כל הילדים של קבוצה נכנסים בזה אחר זה (עד 9 ראשונים). */
+        public static void stagger(ViewGroup g) {
+            if (!on(g.getContext())) return;
+            int n = Math.min(g.getChildCount(), 9);
+            for (int i = 0; i < n; i++) enter(g.getChildAt(i), 40L * i);
+        }
+
+        /** טקסט שמתחלף: מופיע בגלישה קצרה מלמעלה. */
+        public static void swapText(TextView t, CharSequence s) {
+            if (s.toString().contentEquals(t.getText())) return;
+            t.setText(s);
+            if (!on(t.getContext()) || t.getWindowToken() == null) return;
+            t.setAlpha(0.15f);
+            t.setTranslationY(-dp(t.getContext(), 6));
+            pa(t, 220, 0, DEC).alpha(1f).translationY(0f);
+        }
+
+        /** לחיצה: הכפתור מתכווץ ונקפץ חזרה. מחזיר false כדי שה-onClick ימשיך לעבוד. */
+        public static void press(View v) { press(v, 0.9f); }
+
+        public static void press(View v, final float to) {
+            v.setOnTouchListener(new View.OnTouchListener() {
+                public boolean onTouch(View x, MotionEvent e) {
+                    if (!on(x.getContext())) return false;
+                    int a = e.getActionMasked();
+                    if (a == MotionEvent.ACTION_DOWN) {
+                        pa(x, 90, 0, DEC).scaleX(to).scaleY(to);
+                    } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                        pa(x, 240, 0, OVER).scaleX(1f).scaleY(1f);
+                    }
+                    return false;
+                }
+            });
+        }
+    }
+
+    // =====================================================================
+    //  הודעה צפה (במקום Toast הישן)
+    // =====================================================================
+    private static WeakReference<View> snackRef;
+
+    public static void snack(Activity a, CharSequence text) { snack(a, text, 40); }
+
+    public static void snack(final Activity a, final CharSequence text, final int bottomDp) {
+        if (a == null || text == null) return;
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            a.runOnUiThread(new Runnable() { public void run() { snack(a, text, bottomDp); } });
+            return;
+        }
+        if (a.isFinishing()) return;
+        final ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
+        if (content == null) return;
+        View old = snackRef == null ? null : snackRef.get();
+        if (old != null && old.getParent() instanceof ViewGroup) {
+            old.animate().cancel();
+            ((ViewGroup) old.getParent()).removeView(old);
+        }
+        final TextView t = new TextView(a);
+        t.setText(text);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(14.5f);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setGravity(Gravity.CENTER);
+        t.setMaxLines(4);
+        t.setPadding(dp(a, 18), dp(a, 11), dp(a, 18), dp(a, 11));
+        t.setBackground(lifted(a, 0xF2202B38, 22, 0x33FFFFFF));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.bottomMargin = dp(a, bottomDp);
+        lp.leftMargin = dp(a, 20);
+        lp.rightMargin = dp(a, 20);
+        content.addView(t, lp);
+        snackRef = new WeakReference<View>(t);
+        boolean anim = Anim.on(a);
+        if (anim) {
+            t.setAlpha(0f);
+            t.setTranslationY(dp(a, 26));
+            t.setScaleX(0.94f); t.setScaleY(0.94f);
+            Anim.pa(t, 300, 0, Anim.OVER).alpha(1f).translationY(0f).scaleX(1f).scaleY(1f);
+        }
+        long hold = text.length() > 50 ? 4200 : 3000;
+        t.postDelayed(new Runnable() {
+            public void run() {
+                if (t.getParent() == null) return;
+                if (Anim.on(a)) {
+                    Anim.pa(t, 220, 0, Anim.ACC).alpha(0f).translationY(dp(a, 18)).withEndAction(new Runnable() {
+                        public void run() { if (t.getParent() instanceof ViewGroup) ((ViewGroup) t.getParent()).removeView(t); }
+                    });
+                } else if (t.getParent() instanceof ViewGroup) ((ViewGroup) t.getParent()).removeView(t);
+            }
+        }, hold);
+    }
+
+    // =====================================================================
+    //  דיאלוג מעוצב (במקום AlertDialog של Holo) - אותו API בערך
+    // =====================================================================
+    private static final class MaxScroll extends ScrollView {
+        private final int max;
+        MaxScroll(Context c, int max) { super(c); this.max = max; }
+        @Override
+        protected void onMeasure(int w, int h) {
+            super.onMeasure(w, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
+        }
+    }
+
+    public static class Dlg extends Dialog {
+        public static final int BUTTON_POSITIVE = DialogInterface.BUTTON_POSITIVE;
+        public static final int BUTTON_NEGATIVE = DialogInterface.BUTTON_NEGATIVE;
+        public static final int BUTTON_NEUTRAL = DialogInterface.BUTTON_NEUTRAL;
+
+        public static final class Builder {
+            final Activity act;
+            final Pal pal;
+            CharSequence title, message;
+            String[] items;
+            int checked = -1;
+            boolean single;
+            DialogInterface.OnClickListener itemL, posL, negL, neuL;
+            CharSequence pos, neg, neu;
+            View view;
+            boolean cancelable = true;
+
+            public Builder(Activity a, Pal p) { act = a; pal = p; }
+            public Builder setTitle(CharSequence t) { title = t; return this; }
+            public Builder setMessage(CharSequence m) { message = m; return this; }
+            public Builder setView(View v) { view = v; return this; }
+            public Builder setCancelable(boolean c) { cancelable = c; return this; }
+            public Builder setItems(String[] it, DialogInterface.OnClickListener l) { items = it; itemL = l; single = false; return this; }
+            public Builder setSingleChoiceItems(String[] it, int cur, DialogInterface.OnClickListener l) {
+                items = it; itemL = l; checked = cur; single = true; return this;
+            }
+            public Builder setPositiveButton(CharSequence t, DialogInterface.OnClickListener l) { pos = t; posL = l; return this; }
+            public Builder setNegativeButton(CharSequence t, DialogInterface.OnClickListener l) { neg = t; negL = l; return this; }
+            public Builder setNeutralButton(CharSequence t, DialogInterface.OnClickListener l) { neu = t; neuL = l; return this; }
+            public Dlg create() { return new Dlg(this); }
+            public Dlg show() { Dlg d = create(); d.show(); return d; }
+        }
+
+        private final Activity act;
+        private final Pal pal;
+        private final LinearLayout card;
+        private TextView bPos, bNeg, bNeu;
+        private View firstFocus;
+        private boolean closing;
+        private final boolean hasCustomView;
+
+        private Dlg(Builder b) {
+            super(b.act, android.R.style.Theme_Holo_Dialog_NoActionBar);
+            act = b.act;
+            pal = b.pal;
+            hasCustomView = b.view != null;
+            requestWindowFeature(Window.FEATURE_NO_TITLE);
+            final Context c = act;
+            Window w = getWindow();
+            w.setBackgroundDrawable(new ColorDrawable(0));
+            w.setLayout(-1, -1);
+            w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            w.setDimAmount(0.55f);
+            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+
+            FrameLayout frame = new FrameLayout(c);
+            frame.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            final boolean cancelable = b.cancelable;
+            setCancelable(cancelable);
+            frame.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { if (cancelable) cancel(); }
+            });
+
+            card = new LinearLayout(c);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackground(lifted(c, pal.card, 24, pal.stroke));
+            card.setPadding(0, dp(c, 6), 0, dp(c, 8));
+            card.setClickable(true);
+            int sw = c.getResources().getDisplayMetrics().widthPixels;
+            int cw = Math.min(sw - dp(c, 28), dp(c, 420));
+            frame.addView(card, new FrameLayout.LayoutParams(cw, -2, Gravity.CENTER));
+
+            if (b.title != null && b.title.length() > 0) {
+                TextView t = new TextView(c);
+                t.setText(b.title);
+                t.setTextColor(pal.text);
+                t.setTextSize(19);
+                t.setTypeface(Typeface.DEFAULT_BOLD);
+                t.setPadding(dp(22), dp(16), dp(22), dp(6));
+                card.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            }
+            if (b.message != null && b.message.length() > 0) {
+                TextView m = new TextView(c);
+                m.setText(b.message);
+                m.setTextColor(pal.sub);
+                m.setTextSize(15.5f);
+                m.setLineSpacing(0f, 1.12f);
+                m.setPadding(dp(22), dp(6), dp(22), dp(10));
+                card.addView(m, new LinearLayout.LayoutParams(-1, -2));
+            }
+            if (b.view != null) {
+                if (b.view.getParent() instanceof ViewGroup) ((ViewGroup) b.view.getParent()).removeView(b.view);
+                card.addView(b.view, new LinearLayout.LayoutParams(-1, -2));
+            }
+            if (b.items != null) buildItems(b);
+            buildButtons(b);
+            setContentView(frame);
+        }
+
+        private void buildItems(final Builder b) {
+            Context c = act;
+            int max = (int) (c.getResources().getDisplayMetrics().heightPixels * 0.56f);
+            MaxScroll sv = new MaxScroll(c, max);
+            sv.setVerticalScrollBarEnabled(false);
+            LinearLayout list = new LinearLayout(c);
+            list.setOrientation(LinearLayout.VERTICAL);
+            list.setPadding(dp(c, 8), dp(c, 4), dp(c, 8), dp(c, 4));
+            for (int i = 0; i < b.items.length; i++) {
+                final int idx = i;
+                boolean sel = b.single && i == b.checked;
+                LinearLayout row = new LinearLayout(c);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(c, 14), dp(c, 13), dp(c, 14), dp(c, 13));
+                row.setFocusable(true);
+                row.setClickable(true);
+                row.setBackground(stateBg(c, sel ? pal.chip : 0, pal.press, 14, 0));
+                TextView t = new TextView(c);
+                t.setText(b.items[i]);
+                t.setTextSize(16.5f);
+                t.setTextColor(sel ? pal.accent : pal.text);
+                if (sel) t.setTypeface(Typeface.DEFAULT_BOLD);
+                row.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+                if (sel) {
+                    Icon ck = new Icon(c, Icon.CHECK, pal.accent);
+                    row.addView(ck, new LinearLayout.LayoutParams(dp(c, 26), dp(c, 26)));
+                }
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        if (b.itemL != null) b.itemL.onClick(Dlg.this, idx);
+                        if (!b.single) dismiss();
+                    }
+                });
+                Anim.press(row, 0.97f);
+                if (firstFocus == null || sel) firstFocus = row;
+                list.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            }
+            sv.addView(list, new ScrollView.LayoutParams(-1, -2));
+            card.addView(sv, new LinearLayout.LayoutParams(-1, -2));
+        }
+
+        private TextView button(CharSequence text, boolean primary, boolean quiet, final int which,
+                                final DialogInterface.OnClickListener l) {
+            Context c = act;
+            TextView t = new TextView(c);
+            t.setText(text);
+            t.setGravity(Gravity.CENTER);
+            t.setTextSize(15.5f);
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+            t.setMaxLines(2);
+            t.setPadding(dp(c, 10), dp(c, 12), dp(c, 10), dp(c, 12));
+            t.setFocusable(true);
+            t.setClickable(true);
+            if (primary) {
+                t.setTextColor(0xFFFFFFFF);
+                t.setBackground(gradState(c, pal.accent2 == pal.accent ? pal.accent : (pal.dark ? pal.accent2 : pal.accent),
+                        pal.dark ? pal.accent : pal.accent2, 16));
+                if (!pal.dark) t.setBackground(gradState(c, pal.accent, 0xFF1380E6, 16));
+            } else {
+                t.setTextColor(quiet ? pal.sub : pal.accent);
+                t.setBackground(stateBg(c, 0, pal.press, 16, 0));
+            }
+            t.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (l != null) l.onClick(Dlg.this, which);
+                    dismiss();
+                }
+            });
+            Anim.press(t, 0.94f);
+            return t;
+        }
+
+        private void buildButtons(Builder b) {
+            if (b.pos == null && b.neg == null && b.neu == null) return;
+            Context c = act;
+            LinearLayout row = new LinearLayout(c);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            row.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 4));
+            if (b.pos != null) {
+                bPos = button(b.pos, true, false, DialogInterface.BUTTON_POSITIVE, b.posL);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+                lp.leftMargin = dp(c, 6);
+                row.addView(bPos, lp);
+                firstFocusIfNone(bPos);
+            }
+            if (b.neu != null) {
+                bNeu = button(b.neu, false, false, DialogInterface.BUTTON_NEUTRAL, b.neuL);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+                lp.leftMargin = dp(c, 6);
+                row.addView(bNeu, lp);
+                firstFocusIfNone(bNeu);
+            }
+            if (b.neg != null) {
+                bNeg = button(b.neg, false, true, DialogInterface.BUTTON_NEGATIVE, b.negL);
+                row.addView(bNeg, new LinearLayout.LayoutParams(0, -2, 1f));
+                firstFocusIfNone(bNeg);
+            }
+            card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        }
+
+        private void firstFocusIfNone(View v) { if (firstFocus == null && !hasCustomView) firstFocus = v; }
+
+        /** כמו AlertDialog.getButton: מחזיר את הכפתור (אפשר performClick). */
+        public TextView getButton(int which) {
+            if (which == DialogInterface.BUTTON_POSITIVE) return bPos;
+            if (which == DialogInterface.BUTTON_NEGATIVE) return bNeg;
+            return bNeu;
+        }
+
+        @Override
+        protected void onStart() {
+            super.onStart();
+            closing = false;
+            if (firstFocus != null) firstFocus.requestFocus();
+            if (Anim.on(act)) {
+                card.setAlpha(0f);
+                card.setScaleX(0.9f);
+                card.setScaleY(0.9f);
+                card.setTranslationY(dp(act, 14));
+                Anim.pa(card, 280, 0, Anim.OVER).alpha(1f).scaleX(1f).scaleY(1f).translationY(0f);
+            }
+        }
+
+        @Override
+        public void dismiss() {
+            if (closing) return;
+            if (!isShowing()) { super.dismiss(); return; }
+            closing = true;
+            if (!Anim.on(act) || act.isFinishing()) { realDismiss(); return; }
+            Anim.pa(card, 140, 0, Anim.ACC).alpha(0f).scaleX(0.94f).scaleY(0.94f).withEndAction(new Runnable() {
+                public void run() { realDismiss(); }
+            });
+        }
+
+        private void realDismiss() {
+            try { super.dismiss(); } catch (Throwable ignored) {}
+        }
+    }
+}

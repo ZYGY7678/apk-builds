@@ -1,0 +1,7 @@
+Project: NinjaRunner
+Status: שוחזר
+Last chat: 2026-11-03 | chats: 432(10-31), 442(11-03), 443(11-03), 444(11-03)
+Files: 13 | unapplied edits: 0
+Chat titles: משחק בסגנון סאבווי סרפרס | עיצוב מחדש של ממשק האפליקציה | ברכה לשלום | משחק ריצה נינג'ה - שיפור ממשק
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-10-31:NinjaRunner.zip, 2026-11-03:NinjaRunner.zip, 2026-11-03:NinjaRunner_v2.zip
+Last ZIP/APK you uploaded: 2026-11-03:NinjaRunner.zip, 2026-11-03:NinjaRunner (1).zip, 2026-11-03:NinjaRunner (1).zip

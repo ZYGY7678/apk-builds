@@ -1,0 +1,8 @@
+Project: MitmachimApp
+Status: חלקי
+Last chat: 2026-07-20 | chats: 159(07-20), 160(07-20), 161(07-20), 162(07-20), 163(07-20)
+Files: 68 | unapplied edits: 8
+Chat titles: אפליקציה אופלין למיתמחים טופ | המשך מהחשבון הקודם | Unable to load class 'org.grad... | האתר לא מוצג כראוי באפליקציה | הבעיה באםליקציה שהיא מיסתמכת ל...
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-07-20:MitmachimApp.zip, 2026-07-20:MitmachimApp.zip, 2026-07-20:MitmachimApp_fixed.zip, 2026-07-20:MitmachimApp_fixed.zip
+Last ZIP/APK you uploaded: 2026-07-20:MitmachimApp (2).zip, 2026-07-20:MitmachimApp_fixed (5).zip, 2026-07-20:MitmachimApp_fixed (9).zip
+Files with unapplied edits: MainActivity.java x5, build.gradle x2, AndroidManifest.xml x1

@@ -1,0 +1,5 @@
+package android.app;
+public class Activity extends android.content.Context { protected void onCreate(android.os.Bundle b){} protected void onPause(){} protected void onResume(){} protected void onDestroy(){}
+ public android.view.Window getWindow(){return null;} public void setContentView(android.view.View v){} public void runOnUiThread(Runnable r){ r.run(); } public boolean isFinishing(){return false;} public void finish(){}
+ public int checkSelfPermission(String p){return 0;} public void requestPermissions(String[] p,int c){} public void onRequestPermissionsResult(int c,String[] p,int[] r){} public void onBackPressed(){} public boolean dispatchKeyEvent(android.view.KeyEvent e){return false;}
+ public android.content.SharedPreferences getSharedPreferences(String n,int m){return new android.content.MemPrefs();} public Object getSystemService(String n){return null;} public android.content.res.AssetManager getAssets(){return null;} public java.io.File getFilesDir(){return null;} public java.io.File getExternalFilesDir(String t){return null;} public android.content.res.Resources getResources(){return new android.content.res.Resources();} }

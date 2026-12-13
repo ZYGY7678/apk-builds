@@ -1,0 +1,7 @@
+Project: HebrewVoiceIME
+Status: שוחזר
+Last chat: 2026-11-04 | chats: 449(11-04), 450(11-04)
+Files: 8 | unapplied edits: 0
+Chat titles: אפליקציית הקלדה קולית אופליין בעברית | הידור מהיר והורדת כלי בנייה
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-11-04:HebrewVoiceIME.zip, 2026-11-04:HebrewVoiceIME-debug.apk, 2026-11-04:HebrewVoiceIME-github.zip
+Last ZIP/APK you uploaded: 2026-11-04:HebrewVoiceIME.zip

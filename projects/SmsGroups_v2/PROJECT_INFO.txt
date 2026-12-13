@@ -1,0 +1,8 @@
+Project: SmsGroups_v2
+Status: חלקי
+Last chat: 2026-06-16 | chats: 34(05-30), 78(06-16), 79(06-16)
+Files: 78 | unapplied edits: 5
+Chat titles: אפליקציית קבוצות SMS עם תכונות מתקדמות | Gradle dependency handler method not fou
+Last ZIP/APK sent by Claude (look for these on phone/PC): 2026-06-16:SmsGroups_fixed3.zip, 2026-06-16:SmsGroups_fixed4.zip, 2026-06-16:SmsGroups_fixed5.zip, 2026-06-16:SmsGroups_fixed6.zip
+Last ZIP/APK you uploaded: 2026-06-16:SmsGroups_updated (8).zip, 2026-06-16:SmsGroups_fixed.zip
+Files with unapplied edits: build.gradle x5

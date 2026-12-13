@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- כותרת -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚙ הגדרות"
+            android:textSize="20sp"
+            android:textColor="#e94560"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="12dp"/>
+
+        <!-- === זמן קפיצה === -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⏩ כמה שניות לקפוץ (מקש 4 ו-6):"
+            android:textColor="#ffffff"
+            android:textSize="14sp"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/etJumpSeconds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:textColor="#ffffff"
+            android:background="#0f3460"
+            android:padding="10dp"
+            android:hint="לדוגמה: 10"
+            android:textColorHint="#aaaaaa"
+            android:layout_marginTop="8dp"/>
+
+        <!-- === צבע טקסט === -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎨 צבע טקסט שירים:"
+            android:textColor="#ffffff"
+            android:textSize="14sp"
+            android:layout_marginTop="20dp"/>
+
+        <LinearLayout
+            android:id="@+id/colorPicker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <!-- צבעים יוגדרו בקוד -->
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvColorPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="דוגמה לטקסט בצבע נבחר"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:gravity="center"
+            android:layout_marginTop="4dp"/>
+
+        <!-- === גודל גופן === -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔤 גודל גופן שירים:"
+            android:textColor="#ffffff"
+            android:textSize="14sp"
+            android:layout_marginTop="20dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnFontSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="קטן (12)"
+                android:textColor="#ffffff"
+                android:background="#0f3460"
+                android:layout_margin="2dp"/>
+
+            <Button
+                android:id="@+id/btnFontMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="בינוני (14)"
+                android:textColor="#ffffff"
+                android:background="#0f3460"
+                android:layout_margin="2dp"/>
+
+            <Button
+                android:id="@+id/btnFontLarge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="גדול (18)"
+                android:textColor="#ffffff"
+                android:background="#0f3460"
+                android:layout_margin="2dp"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFontPreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="דוגמה לגודל גופן"
+            android:textColor="#ffffff"
+            android:padding="8dp"
+            android:gravity="center"
+            android:layout_marginTop="4dp"/>
+
+        <!-- === שמור === -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💾 שמור הגדרות"
+            android:textColor="#ffffff"
+            android:background="#e94560"
+            android:layout_marginTop="24dp"
+            android:padding="12dp"/>
+
+    </LinearLayout>
+</ScrollView>
